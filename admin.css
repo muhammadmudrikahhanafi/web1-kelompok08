@@ -1,0 +1,2 @@
+:root{--bs-primary:#2878b8;--bs-primary-rgb:40,120,184;--bs-link-color:#2878b8}
+body{background:#f4f7fb}.sidebar{min-height:calc(100vh - 56px);background:#142b4a}.sidebar a{display:block;color:#dce8f5;padding:11px 16px;border-radius:7px;margin:4px 0}.sidebar a:hover,.sidebar a.active{background:#2878b8;color:#fff}.admin-brand{font-weight:800;color:#fff}.stat{border:0;border-left:4px solid #2878b8}.table thead{white-space:nowrap}.content-wrap{padding:24px}
