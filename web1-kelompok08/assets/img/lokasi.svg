@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="385" viewBox="0 0 640 385">
+  <rect width="640" height="385" fill="#efefe9"/>
+  <path stroke="#fff" fill="none" stroke-width="36" d="M-10 95H650M-10 291H650M93 0V390M522 -4V390M12 213H92M517 194H658"/>
+  <path stroke="#fff" stroke-width="58" d="M323 0V385"/>
+  <rect x="134" y="129" width="137" height="134" rx="14" fill="#d3e2c8"/>
+  <rect x="369" y="317" width="249" height="56" rx="9" fill="#dfd5c2"/>
+  <rect x="136" y="12" width="137" height="56" rx="9" fill="#2452bf"/>
+  <g fill="#789574">
+    <circle cx="168" cy="169" r="14"/><circle cx="209" cy="157" r="15"/><circle cx="240" cy="171" r="13"/>
+  </g>
+  <path fill="none" stroke="#ab5b2c" stroke-width="6" stroke-dasharray="9 7" d="M366 344H323V44H283"/>
+  <path d="M296 33L280 44L296 55M313 205L323 190L333 205" fill="none" stroke="#ab5b2c" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="366" cy="344" r="9" fill="#ab5b2c" stroke="white" stroke-width="3"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#263b2f" font-size="22" font-weight="bold">
+    <text x="204" y="48" fill="#fff">CR7kos</text>
+    <text x="205" y="225">Taman</text>
+    <text x="493" y="353">Kampus Kenari</text>
+    <text x="434" y="202" font-size="21" font-weight="normal" transform="rotate(-90 434 202)">Jl. Kenari Teduh</text>
+    <text x="279" y="194" font-size="17" transform="rotate(-90 279 194)" fill="#93451f">400 m</text>
+    <text x="586" y="33" font-size="18">U</text>
+  </g>
+  <path fill="#263b2f" d="M586 40L574 70L586 64L598 70Z"/>
+</svg>

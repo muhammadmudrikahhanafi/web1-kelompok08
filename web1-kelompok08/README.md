@@ -1,0 +1,87 @@
+# CR7kos • Rumah Kos Mahasiswa
+
+Bahan belajar Tugas Akhir Pemrograman Web 1 (TIF1303), kelas 3A, Kelompok 08, tema 8. CR7kos adalah rumah kos fiktif berisi 12 kamar di Banjarmasin Utara. Mahasiswa bisa membandingkan kamar dan menyusun rencana survei. Pengelola memeriksa hunian serta sewa untuk satu bulan contoh, Desember 2026.
+
+## Mulai dari sini
+
+1. Ekstrak ZIP. Buka folder **web1-kelompok08** di VS Code melalui **File → Open Folder**.
+2. Jalankan **Open with Live Server** pada `index.html`. Alternatif jika Python tersedia, jalankan `python -m http.server 8000 --bind 127.0.0.1` di folder ini lalu buka [Beranda lokal](http://127.0.0.1:8000/).
+3. Buka **Kamar & Harga**, pilih satu tipe, lalu coba survei. Tautan **Admin** ada di bawah setiap halaman publik. Dari dashboard pilih **Situs publik** untuk kembali.
+4. Tanpa server, berkas HTML juga dapat dibuka langsung untuk melihat tata letak. Gunakan alamat HTTP yang sama di semua tab agar perubahan data dibagikan antarhalaman. Semua aset termasuk Bootstrap dan font tersedia lokal.
+
+Ini simulasi antarmuka. Tidak ada autentikasi, basis data, transaksi uang, atau pengiriman pesan. Hanya gunakan data fiktif. Perubahan disimpan di `localStorage` browser, tidak dibagikan ke perangkat lain. Bila penyimpanan ditolak, dashboard menampilkan peringatan dan perubahan hanya berlaku pada halaman saat ini. Untuk mengembalikan contoh, hapus hanya kunci `cr7kos-penghuni-v1` di DevTools → Application → Local Storage lalu muat ulang.
+
+## Peta halaman
+
+| Alamat | Yang bisa dicoba |
+| --- | --- |
+| [Beranda](index.html) | Enam foto dengan tombol perbesar dan panah, kartu kamar |
+| [Kamar & Harga](kamar.html) | Filter, detail, tabel harga, pilihan tipe otomatis ke survei |
+| [Tentang](tentang.html) | Galeri, denah kamar, audio jadwal survei dengan transkrip, aturan tinggal |
+| [Kontak](kontak.html) | Lokasi fiktif, validasi nama, email, tanggal dan jam WITA |
+| [Ringkasan](admin/index.html) | Kartu jumlah, grafik proporsi sewa, daftar tunggakan, denah interaktif |
+| [Data penghuni](admin/data.html) | Cari, filter, urutkan, tambah, ubah, hapus, peringatan, notifikasi sukses |
+| [Laporan](admin/laporan.html) | Total dan rincian per tipe kamar, cetak atau simpan PDF dari browser |
+
+## Anggota dan usulan tugas
+
+Kode A, B, C mengikuti urutan anggota Kelompok 08 pada daftar kelas. Nama dan NIM asli tidak dimasukkan dalam contoh publik. Konfirmasikan pembagian dengan tim dan lengkapi identitas sesuai arahan dosen pada saluran pengumpulan yang sesuai.
+
+| Anggota | Publik | Dashboard | Bagian JavaScript yang dipelajari |
+| --- | --- | --- | --- |
+| A • ketua yang diusulkan | Beranda dan navigasi | Ringkasan | Galeri dan denah kamar |
+| B | Tentang, Kamar & Harga | Laporan | Filter kamar dan rekap sewa |
+| C | Kontak | Data penghuni | Validasi, modal, pencarian dan filter |
+
+## Bagaimana data bekerja
+
+- `assets/js/kos.js` mendefinisikan harga dan kapasitas. Nomor A01–A04 untuk Hemat, B01–B05 untuk Nyaman, C01–C03 untuk Lega. Satu entri berisi nama fiktif, nomor unik, dan status lunas. Kamar tanpa entri berarti kosong.
+- `assets/js/main.js` menangani interaksi publik. `admin/js/data.js` menghitung ringkasan dan membuat baris tabel dengan DOM. Menghapus penghuni juga menghapus tagihannya dari simulasi ini.
+- `assets/css/style.css` memakai Box Model, Flexbox, Grid, sticky, serta label absolute pada wadah relative. `admin/css/admin.css` dimuat setelah Bootstrap 5.3.8. Navbar berukuran 64 piksel. Di desktop sidebar berukuran 240 piksel. Di ponsel menu membuka offcanvas. Tombol C7 → Admin Kos memuat pengalih tema.
+
+Jika dibuka pada alamat dan profil browser yang sama, CR7kos mencoba menyalin data penghuni yang valid dari versi sebelumnya saat pertama dibuka. Data lama tidak dihapus.
+
+## Galeri dan materi praktikum
+
+- Pilih satu dari enam gambar kecil di Beranda. Tombol perbesar membuka foto utuh. Di [galeri halaman Tentang](tentang.html#galeri), pilih foto untuk langsung memperbesarnya. Gunakan tombol panah untuk berpindah dan Escape untuk menutup.
+- Periksa berkas CSS bersama. Aturan box-sizing membuat padding dan border ikut dihitung dalam lebar elemen. Flexbox mengatur posisi teks dan foto di .hero serta enam tombol di .miniatur. Grid membagi .album menjadi tiga kolom di desktop dan dua di ponsel. Posisi relative pada .galeri menjadi acuan tombol perbesar dan keterangan yang memakai absolute.
+- Di assets/js/main.js, fungsi tampilkanFoto memperbarui gambar, teks alt, keterangan dan nomor urut. Jumlah foto mengikuti banyak tombol dengan kelas .pilih-foto pada halaman aktif.
+
+## Latihan verifikasi
+
+Cari “Bima” dan pilih “Belum lunas”. Uji penolakan nomor A01 yang terisi. Masukkan nama fiktif baru pada A03 dengan status belum lunas. Kamar kosong berubah dari 4 ke 3. Ubah menjadi lunas, lalu cek penerimaan berubah dari Rp4.600.000 ke Rp5.250.000. Hapus entri uji untuk kembali ke contoh awal.
+
+## Dokumentasi dan pengumpulan
+
+- [Proposal dua halaman](docs/proposal.pdf) dan [sumber yang dapat disunting](docs/proposal.html).
+- [Draf laporan](docs/laporan.pdf) dan [sumber yang dapat disunting](docs/laporan.html). Edit teks di VS Code, buka HTML dokumen, pilih Cetak → Simpan sebagai PDF, kertas A4, skala 100%, tanpa margin serta header/footer browser, cetak latar. Periksa pemenggalan halaman setelah mengedit.
+- [Logbook mingguan](docs/logbook.md), [panduan demo dan Git](docs/presentasi.md), [hasil pengujian](docs/pengujian.md).
+- Repositori dan GitHub Pages belum diterbitkan. Isi tautan nyata setelah publikasi. Bentuk alamat Pages adalah `https://NAMA-AKUN.github.io/web1-kelompok08/`.
+- Tautan video YouTube belum tersedia. Tambahkan setelah kelompok merekam presentasi sendiri.
+
+## Sumber dan lisensi
+
+- Konsep praktikum dari modul Pertemuan 5 tentang Box Model, Flexbox dan Positioning serta spesifikasi tugas akhir TIF1303 oleh Saidi. Keduanya diberikan bersama tugas.
+- [Bootstrap 5.3.8](https://www.npmjs.com/package/bootstrap/v/5.3.8) lokal dalam `admin/vendor/`, [lisensi MIT](admin/vendor/license.txt). Pola interaksi dari [dokumentasi Bootstrap 5.3](https://getbootstrap.com/docs/5.3/), khususnya navbar, offcanvas, modal dan toast.
+- [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) dari [Fontsource](https://www.npmjs.com/package/@fontsource-variable/plus-jakarta-sans/v/5.3.1), [SIL OFL 1.1](assets/fonts/ofl.txt).
+- Logo, ikon, [denah 12 kamar](assets/img/denah.svg) dan [peta jalan](assets/img/lokasi.svg) digambar dalam SVG untuk simulasi ini. Nomor kamar, ukuran, harga, lokasi dan fasilitas merupakan data contoh.
+- [Audio jadwal kunjungan](assets/media/jadwal.mp3) berdurasi sekitar 12 detik. Naskah bahasa Inggris dibacakan dengan suara sintetis Microsoft Zira Desktop dan dikonversi ke MP3 menggunakan FFmpeg. [Halaman Tentang](tentang.html#judul-audio) memuat jadwal dalam bahasa Indonesia dan transkrip bahasa Inggris. Pengunjung dapat memutar dan menjeda audio sendiri sesuai butir S4.
+
+### Asal gambar
+
+| Pemakaian | Berkas yang diberikan untuk revisi |
+| --- | --- |
+| [Halaman kos](assets/img/gedung.jpg) | Graha Bapontar _ Kost Cirebon _ Indekost Cirebon.jpg |
+| [Hemat](assets/img/hemat.jpg) | 1099863540291318724.jpg |
+| [Nyaman](assets/img/nyaman.jpg) | 806918458287881901.jpg |
+| [Lega](assets/img/lega.jpg) | Kumpulan Desain Kamar Tidur 4 x 4 M Kamar Mandi Dalam.jpg. Foto memuat penanda Homeshabby.com dan Kartika’s Home. |
+| [Kamar mandi](assets/img/mandi.jpg) | codex-clipboard-19cd0ab6-318e-4467-b25e-a47bbaf549bf.jpg |
+| [Sudut dapur](assets/img/dapur.jpg) | codex-clipboard-edce09e7-ea14-4d18-bf45-b1aa92ee40ea.jpg |
+
+Enam gambar adalah salinan dari lampiran pengguna, masing-masing di bawah 300 KB. Berkas asli dan tanda air dipertahankan. Nama berkas dan penanda gambar belum membuktikan kepemilikan atau lisensi. Gambar digunakan di sini untuk menunjukkan rancangan CR7kos yang fiktif. Lokasi pada peta bukan lokasi bangunan di foto.
+
+**Sebelum publikasi atau pengumpulan**, pastikan foto adalah milik tim atau berlisensi bebas sesuai ketentuan dosen. Lengkapi sumber asli dan bukti lisensi. Jika tidak tersedia, ganti foto dengan aset yang memenuhi syarat dan perbarui galeri, tangkapan layar, proposal dan laporan yang memuatnya.
+
+### Penggunaan AI
+
+- Prototipe, kode, dokumentasi dan uji berbantuan OpenAI Codex. Pedoman akademik bagian 7.2 membatasi bantuan AI pada pemahaman, diagnosis dan contoh kecil. Prototipe lengkap ini adalah referensi belajar, melampaui contoh kecil. Kembangkan implementasi tim sendiri, catat bantuan secara jujur, dan konfirmasikan pemakaian yang diizinkan sebelum mengumpulkan.
