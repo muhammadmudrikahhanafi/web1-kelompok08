@@ -236,7 +236,24 @@ if (cari) {
     }, { once: true });
   }
 
+  function bersihkanGalat() {
+    peringatan.hidden = true;
+    for (const input of [nama, kamar]) {
+      input.classList.remove("is-invalid");
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+  }
+
+  editor.addEventListener("input", event => {
+    if (event.target.hasAttribute("aria-invalid")) bersihkanGalat();
+  });
+
   function kesalahan(teks, input) {
+    bersihkanGalat();
+    input.classList.add("is-invalid");
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "peringatan");
     peringatan.textContent = teks;
     peringatan.hidden = false;
     input.focus();
@@ -247,14 +264,18 @@ if (cari) {
     nomorAwal = event.relatedTarget?.dataset.nomor;
     const orang = penghuni.find(item => item.kamar === nomorAwal);
     isiTeks("judul-editor", orang ? "Ubah penghuni" : "Tambah penghuni");
-    peringatan.hidden = true;
+    bersihkanGalat();
     nama.value = orang?.nama || "";
     bayar.value = orang?.lunas ? "lunas" : "belum";
     kamar.replaceChildren(new Option("Pilih kamar", ""));
     const kosong = kamarKosong();
     for (const id of semuaKamar) {
-      const status = kosong.includes(id) ? "kosong" : "terisi";
-      kamar.add(new Option(id + " · " + tipeDari(id).nama + " · " + status, id));
+      const saatIni = id === nomorAwal;
+      const tersedia = kosong.includes(id);
+      const status = saatIni ? "kamar saat ini" : tersedia ? "kosong" : "terisi";
+      const pilihan = new Option(id + " · " + tipeDari(id).nama + " · " + status, id);
+      pilihan.disabled = !saatIni && !tersedia;
+      kamar.add(pilihan);
     }
     kamar.value = nomorAwal || event.relatedTarget?.dataset.kosong || "";
     if (!orang && !kosong.length) kesalahan("Semua kamar sudah terisi.", kamar);
@@ -269,9 +290,9 @@ if (cari) {
     if (kamar.value !== nomorAwal && !kamarKosong().includes(kamar.value)) {
       return kesalahan("Kamar " + kamar.value + " sudah terisi. Pilih kamar kosong.", kamar);
     }
-    const ganda = penghuni.some(orang => orang.kamar !== nomorAwal &&
-      orang.nama.toLowerCase() === bersih.toLowerCase());
-    if (ganda) return kesalahan("Nama sudah terdaftar. Periksa kembali data penghuni.", nama);
+    const ganda = penghuni.find(orang => orang.kamar !== nomorAwal &&
+      orang.nama.trim().replace(/\s+/g, " ").toLowerCase() === bersih.toLowerCase());
+    if (ganda) return kesalahan("Nama sudah terdaftar di kamar " + ganda.kamar + ". Periksa kembali nama penghuni.", nama);
 
     const baru = { nama: bersih, kamar: kamar.value, lunas: bayar.value === "lunas" };
     if (nomorAwal) {
