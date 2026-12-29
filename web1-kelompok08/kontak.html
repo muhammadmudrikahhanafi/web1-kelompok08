@@ -54,12 +54,13 @@
           <label for="email">Email</label>
           <input id="email" type="email" required maxlength="100" placeholder="nara@example.com" autocomplete="off">
           <label for="pilihan">Tipe kamar</label>
-          <select id="pilihan">
+          <select id="pilihan" aria-describedby="info-kamar">
             <option value="semua">Lihat semua tipe</option>
             <option value="A">Hemat</option>
             <option value="B">Nyaman</option>
             <option value="C">Lega</option>
           </select>
+          <p id="info-kamar" class="info-kamar" role="status"></p>
           <div class="pasangan">
             <div><label for="tanggal">Tanggal survei</label><input id="tanggal" type="date" required></div>
             <div>
@@ -78,6 +79,7 @@
         <div id="hasil-survei" role="status" tabindex="-1" hidden>
           <h3>Rencana survei dibuat</h3>
           <p id="ringkasan"></p>
+          <p id="info-hasil" class="info-kamar"></p>
           <p>Ini simulasi. Belum ada pesan atau reservasi yang dikirim.</p>
           <button class="tombol" type="button" id="ubah">Ubah rencana</button>
         </div>

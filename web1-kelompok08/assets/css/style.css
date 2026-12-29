@@ -280,6 +280,16 @@ address .ikon { color: var(--utama); }
 .form-panel { border: 1px solid var(--garis); border-radius: 15px; padding: clamp(1.25rem, 3vw, 2rem); }
 .form-panel h2 { font-size: 1.65rem; }
 .form-panel p { font-size: .93rem; }
+.form-panel .info-kamar {
+  margin-top: .65rem;
+  padding: .6rem .85rem;
+  border-radius: 9px;
+  background: #eaf7f1;
+  color: #0b553e;
+  font-size: .86rem;
+  font-weight: 650;
+}
+.info-kamar.penuh { background: #fff1df; color: #863d12; }
 label { display: block; font-size: .88rem; margin: 1rem 0 .35rem; color: var(--gelap); font-weight: 700; }
 input, select, textarea { min-width: 0; width: 100%; display: block; background: white; border: 1px solid #aab7ca; border-radius: 8px; padding: .6rem; }
 textarea { resize: vertical; }
