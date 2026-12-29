@@ -253,7 +253,7 @@ if (cari) {
   }
 
   editor.addEventListener("input", event => {
-    if (event.target.hasAttribute("aria-invalid")) bersihkanGalat();
+    if (!pilih("simpan").disabled && event.target.hasAttribute("aria-invalid")) bersihkanGalat();
   });
 
   function kesalahan(teks, input) {
@@ -268,6 +268,7 @@ if (cari) {
 
   // relatedTarget menunjuk tombol pemicu, termasuk tombol pada baris baru.
   editor.addEventListener("show.bs.modal", event => {
+    pilih("simpan").disabled = false;
     nomorAwal = event.relatedTarget?.dataset.nomor;
     const orang = penghuni.find(item => item.kamar === nomorAwal);
     isiTeks("judul-editor", orang ? "Ubah penghuni" : "Tambah penghuni");
@@ -291,6 +292,7 @@ if (cari) {
 
   pilih("form-data").addEventListener("submit", event => {
     event.preventDefault();
+    if (pilih("simpan").disabled) return;
     const bersih = nama.value.trim().replace(/\s+/g, " ");
     if (bersih.length < 2) return kesalahan("Nama minimal dua karakter.", nama);
     if (!kamar.value) return kesalahan("Pilih nomor kamar.", kamar);
@@ -315,6 +317,8 @@ if (cari) {
   });
 
   hapus.addEventListener("show.bs.modal", event => {
+    pilih("setuju").disabled = false;
+    pilih("peringatan-hapus").hidden = true;
     const nomor = event.relatedTarget.dataset.nomor;
     targetHapus = penghuni.find(orang => orang.kamar === nomor);
     isiTeks("konfirmasi", "Hapus " + targetHapus.nama + " dari kamar " + nomor +
@@ -341,15 +345,25 @@ if (cari) {
 perbarui();
 function muatUlang() {
   if (!penyimpananAktif) return;
-  penghuni = bacaPenghuni();
+  const terbaru = bacaPenghuni();
+  if (JSON.stringify(terbaru) === JSON.stringify(penghuni)) return;
+  penghuni = terbaru;
   perbarui();
+
+  // Biarkan isian terlihat, tetapi jangan timpa data yang baru disimpan di tab lain.
+  const modal = document.querySelector("#editor.show, #hapus.show");
+  if (!modal) return;
+  const menghapus = modal.id === "hapus";
+  const tombol = pilih(menghapus ? "setuju" : "simpan");
+  if (document.activeElement === tombol) modal.querySelector(".btn-close").focus();
+  tombol.disabled = true;
+  const pesan = pilih(menghapus ? "peringatan-hapus" : "peringatan");
+  pesan.textContent = "Data berubah di tab lain. Tutup jendela ini dan periksa kembali daftar penghuni.";
+  pesan.hidden = false;
 }
 window.addEventListener("pageshow", event => {
   if (event.persisted) muatUlang();
 });
 window.addEventListener("storage", event => {
-  if (event.key === kunci || event.key === null) {
-    document.querySelectorAll(".modal.show").forEach(modal => bootstrap.Modal.getInstance(modal).hide());
-    muatUlang();
-  }
+  if (event.key === kunci || event.key === null) muatUlang();
 });

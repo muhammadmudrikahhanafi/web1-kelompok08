@@ -136,7 +136,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-          <button class="btn btn-primary" type="submit">Simpan</button>
+          <button class="btn btn-primary" id="simpan" type="submit">Simpan</button>
         </div>
       </form>
     </div>
@@ -149,7 +149,10 @@
           <h2 class="modal-title fs-5" id="judul-hapus">Hapus penghuni?</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body" id="konfirmasi"></div>
+        <div class="modal-body">
+          <p class="mb-0" id="konfirmasi"></p>
+          <p class="alert alert-warning mt-3 mb-0" id="peringatan-hapus" role="alert" hidden></p>
+        </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
           <button type="button" class="btn btn-danger" id="setuju">Ya, hapus</button>
