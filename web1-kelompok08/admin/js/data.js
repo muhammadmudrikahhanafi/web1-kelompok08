@@ -132,12 +132,12 @@ function nilaiUrut(orang) {
 }
 
 function tampilkanTabel() {
-  const kata = cari.value.toLowerCase().trim();
+  const kata = cari.value.toLowerCase().trim().split(/\s+/);
   const hasil = penghuni.filter(orang => {
     const teks = [orang.nama, orang.kamar, tipeDari(orang.kamar).nama].join(" ").toLowerCase();
     const status = orang.lunas ? "lunas" : "belum";
     const sesuai = statusBayar.value === "semua" || statusBayar.value === status;
-    return teks.includes(kata) && sesuai;
+    return sesuai && kata.every(bagian => teks.includes(bagian));
   });
   hasil.sort((a, b) => {
     const x = nilaiUrut(a);
@@ -181,6 +181,8 @@ function tampilkanTabel() {
 function resetFilter() {
   cari.value = "";
   statusBayar.value = "semua";
+  kolomUrut = "kamar";
+  arah = 1;
   if (location.search) history.replaceState(null, "", location.pathname);
   tampilkanTabel();
 }

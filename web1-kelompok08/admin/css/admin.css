@@ -132,6 +132,9 @@ th { white-space: nowrap; }
 .table th button { background: none; color: inherit; font-weight: 700; border: 0; padding: .2rem 0; }
 .table th .ikon { width: 15px; height: 15px; }
 [aria-sort] button { color: var(--warna); }
+[aria-sort] .ikon { display: none; }
+[aria-sort="ascending"] button::after { content: "↑"; }
+[aria-sort="descending"] button::after { content: "↓"; }
 .table .badge { font-size: .78rem; padding: .55em .75em; }
 .table td { overflow-wrap: anywhere; min-width: 70px; }
 .table td:last-child { white-space: nowrap; }
