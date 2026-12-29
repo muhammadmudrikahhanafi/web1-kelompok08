@@ -138,14 +138,14 @@
         <h2>Pencarian, status, dan modal</h2>
         <div class="screens"><figure><img src="bukti/admin-data1280.webp" width="1280" height="900" alt="Data penghuni pada lebar 1280 piksel"><figcaption>Data penghuni · 1280 px</figcaption></figure><figure><img src="bukti/admin-data375.webp" width="375" height="812" alt="Data penghuni pada lebar 375 piksel"><figcaption>Data penghuni · 375 px</figcaption></figure></div>
         <h3>Menggabungkan dua syarat</h3>
-        <p>Fungsi tampilkanTabel membaca kata kunci dan status. Setiap penghuni harus cocok dengan keduanya. Hanya hasil yang lolos yang diurutkan dan ditulis ke tbody. Contoh berikut diambil dari admin/js/data.js.</p>
+        <p>Fungsi tampilkanTabel di admin/js/data.js memeriksa status dan setiap kata. “A02 Bima” dan “Bima A02” menemukan baris yang sama bila status cocok.</p>
         <pre>const sesuai = statusBayar.value === "semua" || statusBayar.value === status;
-return teks.includes(kata) &amp;&amp; sesuai;</pre>
+return sesuai &amp;&amp; kata.every(bagian =&gt; teks.includes(bagian));</pre>
         <h3>Memilih baris yang tepat saat menghapus</h3>
         <pre>const nomor = event.relatedTarget.dataset.nomor;
 targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
-        <p>Bootstrap mengirim tombol pemicu pada event show.bs.modal. Nomor kamar dari tombol itu mengidentifikasi penghuni, termasuk ketika tabel sudah diurutkan ulang. Membatalkan modal mempertahankan data. Setelah konfirmasi, fungsi simpan memperbarui penyimpanan, tabel dan notifikasi.</p>
-        <p class="note">Penyimpanan yang tidak tersedia ditangani dengan try dan catch. Pengguna tetap bisa mencoba interaksi pada halaman aktif. Peringatan menjelaskan bahwa perpindahan halaman akan menghilangkan perubahan.</p>
+        <p>Saat dialog dibuka, event.relatedTarget menunjuk tombol Hapus. Nomor kamar pada tombol tetap menunjuk penghuni yang sama setelah tabel diurutkan. Data baru dihapus setelah konfirmasi.</p>
+        <p class="note">Bila tab lain memperbarui data, isian tetap terlihat. Tombol Simpan atau Ya, hapus dinonaktifkan. Pengelola perlu menutup formulir dan memeriksa daftar terbaru.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>05 / 09</strong></footer>
     </div>
@@ -215,21 +215,21 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
       <div class="isi">
         <div class="label">06–07 · Kolaborasi dan refleksi</div>
         <h2>Catatan yang diisi kelompok</h2>
-        <p class="lead">Pembagian berikut masih berupa usulan. Sesuaikan dengan halaman, fitur, dan kode yang benar-benar dikembangkan oleh tiap anggota.</p>
+        <p class="lead">Tabel ini merangkum rencana kerja Kelompok 08. Cocokkan pembagian ini dengan kode, logbook dan ulasan rekan sebelum pengumpulan.</p>
         <table>
           <thead><tr><th scope="col">Peran</th><th scope="col">Halaman publik</th><th scope="col">Dashboard</th><th scope="col">Interaksi dan tanggung jawab</th></tr></thead>
           <tbody>
-            <tr><td>A · Ketua</td><td>Beranda</td><td>Ringkasan</td><td>Galeri, denah, navigasi, integrasi Git dan Pages</td></tr>
-            <tr><td>B · Situs</td><td>Tentang, Kamar &amp; Harga</td><td>Laporan</td><td>Filter, audio, tabel, tata letak dan cetak rekap</td></tr>
-            <tr><td>C · Data</td><td>Kontak</td><td>Data penghuni</td><td>Validasi, cari, modal, toast dan uji browser</td></tr>
+            <tr><td>A · Ketua</td><td>Beranda, Kontak</td><td>Data penghuni</td><td>Survei, validasi, filter, modal, integrasi dan uji</td></tr>
+            <tr><td>B</td><td>Tentang</td><td>Laporan</td><td>Aturan, galeri, audio dan cetak rekap sewa</td></tr>
+            <tr><td>C</td><td>Kamar &amp; Harga</td><td>Ringkasan</td><td>Filter tipe, detail kamar, statistik dan denah</td></tr>
           </tbody>
         </table>
         <h3>Bukti kontribusi</h3>
-        <p>Tambahkan jumlah commit bermakna dan tautan utama dari masing-masing akun. Cocokkan dengan logbook mingguan dan ulasan pull request.</p>
+        <p>Hitungan sementara A sampai 08a04ce mencakup dua cabang fitur di luar commit awal. Periksa kontribusi dan ulasan tiap anggota sebelum menilai hasil akhir.</p>
         <table>
           <thead><tr><th scope="col">Anggota</th><th scope="col">Jumlah commit</th><th scope="col">Tautan commit atau pull request</th><th scope="col">Uji silang</th></tr></thead>
           <tbody>
-            <tr><td>A</td><td>Belum diisi</td><td>Belum diisi</td><td>Belum diisi</td></tr>
+            <tr><td>A</td><td>10 di dua cabang</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/6d88439b8c4634b5ba7eec92d109565599619b10">Survei</a> · <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/f7cc47183538daa3219c6830ad400b4bb80b2ef0">Validasi</a> · <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/6f6d98acb5e45fe033497b715452fdffe69f77e5">Dua tab</a></td><td>Belum dicatat</td></tr>
             <tr><td>B</td><td>Belum diisi</td><td>Belum diisi</td><td>Belum diisi</td></tr>
             <tr><td>C</td><td>Belum diisi</td><td>Belum diisi</td><td>Belum diisi</td></tr>
           </tbody>
@@ -240,7 +240,7 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
         <p class="refleksi"><strong>Anggota B</strong> · Belum diisi.</p>
         <p class="refleksi"><strong>Anggota C</strong> · Belum diisi.</p>
         <h3>Tautan pengumpulan</h3>
-        <p>Repositori, GitHub Pages, dan video presentasi belum tersedia. Lengkapi setelah publikasi tim. Pastikan tautan di README dan e-learning sesuai dengan hasil akhir.</p>
+        <p><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08">Repositori Kelompok 08</a> · Lengkapi tautan GitHub Pages dan video setelah publikasi. Uji kedua tautan sebelum pengumpulan.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>08 / 09</strong></footer>
     </div>
@@ -255,7 +255,7 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
         <p>OpenAI Codex membantu membaca spesifikasi, menyusun rancangan, membuat prototipe tujuh halaman, menulis contoh kode, menjalankan uji lokal, serta membuat draf proposal dan laporan. Enam foto kiriman digunakan di galeri.</p>
         <h3>Contoh permintaan</h3>
         <p class="note">“Jelaskan terlebih dahulu proyek yang harus dibuat, kemudian bantu buat proyek rumah kos mahasiswa untuk Kelompok 8 sesuai tugas akhir dan modul.”</p>
-        <p>Kalimat di atas merangkum permintaan awal. Dalam revisi CR7kos, Codex membuat logo dan denah SVG, menyusun galeri enam foto, menambahkan tampilan foto utuh, menyiapkan audio dan transkrip, serta menyesuaikan filter kamar.</p>
+        <p>Ringkasan permintaan awal di atas dilanjutkan dengan revisi. Codex menyusun galeri, denah, logo, audio dan transkrip, menulis perubahan survei serta data penghuni, menjalankan uji otomatis dan membuat commit.</p>
         <h3>Bagian yang perlu dilengkapi oleh tim</h3>
         <p>Pedoman 7.2 menjelaskan penggunaan AI untuk memahami konsep, mencari penyebab error, dan meminta contoh kecil. Prototipe lengkap ini melampaui contoh kecil. Gunakan sebagai rujukan belajar. Pastikan penggunaan yang diizinkan dengan dosen sebelum mengumpulkan.</p>
         <p><strong>Perubahan oleh anggota</strong> · Belum diisi. Catat bagian yang ditulis sendiri, saran AI yang dipilih atau ditolak, alasan perubahan, dan bukti pengujian.</p>

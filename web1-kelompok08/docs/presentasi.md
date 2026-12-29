@@ -17,8 +17,12 @@ Untuk menerbitkan situs statis, pilih sumber GitHub Pages dari cabang `main` dan
 | --- | --- | --- |
 | 00.00–01.00 | A | Tema, pengguna dan kebutuhan pencarian kos |
 | 01.00–02.00 | A | Peta halaman serta kontribusi nyata setiap anggota |
-| 02.00–04.30 | B | Galeri foto, audio dan transkrip, tabel harga, filter kamar mandi dalam, validasi survei dan tampilan 375 px |
-| 04.30–07.30 | C | Sidebar ponsel, filter dan pencarian, tambah A03, tolak nomor ganda, perbarui pembayaran, konfirmasi hapus dan toast |
+| 02.00–03.15 | B | Galeri, aturan kos, audio dan transkrip pada lebar 375 px |
+| 03.15–04.00 | C | Tabel harga, filter kamar mandi dalam dan pilihan kamar |
+| 04.00–04.30 | A | Validasi survei dan sisa kamar |
+| 04.30–05.15 | C | Sidebar ponsel, ringkasan dan denah |
+| 05.15–06.45 | A | Cari dan filter, tolak nama ganda, tambah A03, ubah pembayaran, hapus dan perlihatkan toast |
+| 06.45–07.30 | B | Periksa total sewa dan tampilkan pratinjau cetak |
 | 07.30–08.30 | A | Jelaskan kode sendiri dan satu bagian kode B |
 | 08.30–09.30 | B | Jelaskan kode sendiri dan satu bagian kode C |
 | 09.30–10.30 | C | Jelaskan kode sendiri dan satu bagian kode A |
@@ -33,6 +37,6 @@ Pertanyaan latihan untuk tim
 
 ## Sesudah merekam
 
-Gunakan alamat GitHub Pages yang terlihat, resolusi minimal 720p, suara masing-masing, dan sedikitnya dua menit bicara per anggota. Rekam alur fitur sampai selesai tanpa memotong langkah di tengah. Tampilkan nama dan NIM pembicara sesuai ketentuan video dari dosen. Tutup notifikasi dan jendela pribadi. Video tur kos 20 detik di halaman publik terpisah dari video presentasi kelompok.
+Gunakan alamat GitHub Pages yang terlihat, resolusi minimal 720p, suara masing-masing, dan sedikitnya dua menit bicara per anggota. Rekam alur fitur sampai selesai tanpa memotong langkah di tengah. Tampilkan nama dan NIM pembicara sesuai ketentuan video dari dosen. Tutup notifikasi dan jendela pribadi.
 
 Unggah dari akun ketua dengan visibilitas **Tidak publik (Unlisted)** dan judul **[Web1-TIF1303] Kelompok 08 – CR7kos**. Lengkapi deskripsi dengan nama, NIM, peran, tautan situs, repositori, dan penanda waktu aktual sesuai ketentuan. Uji tautan di jendela penyamaran. Cantumkan di README dan e-learning. Periksa tanggal pasti pada pengumuman dosen.
