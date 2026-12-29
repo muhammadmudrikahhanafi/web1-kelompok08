@@ -226,13 +226,18 @@ if (cari) {
     });
   });
 
-  function simpan(modal, pesan) {
+  function simpan(modal, pesan, nomorUbah) {
     simpanPenghuni();
     bootstrap.Modal.getInstance(modal).hide();
     modal.addEventListener("hidden.bs.modal", () => {
       perbarui();
-      const tujuan = pilih("tambah").disabled ? "info-kapasitas" : "tambah";
-      pilih(tujuan).focus();
+      let tujuan = pilih("tambah").disabled ? pilih("info-kapasitas") : pilih("tambah");
+      if (nomorUbah) {
+        const tombol = document.querySelector('.ubah[data-nomor="' + nomorUbah + '"]');
+        tujuan = tombol || pilih("reset");
+        if (!tombol) pesan += " Tekan Reset untuk melihatnya kembali.";
+      }
+      tujuan.focus();
       isiTeks("isi-toast", pesan);
       bootstrap.Toast.getOrCreateInstance(pilih("sukses")).show();
     }, { once: true });
@@ -301,11 +306,12 @@ if (cari) {
       const indeks = penghuni.findIndex(orang => orang.kamar === nomorAwal);
       if (indeks < 0) return kesalahan("Data telah berubah. Tutup dan buka kembali formulir.", kamar);
       penghuni[indeks] = baru;
+      simpan(editor, "Data penghuni diperbarui.", baru.kamar);
     } else {
       penghuni.push(baru);
       resetFilter();
+      simpan(editor, "Penghuni berhasil ditambahkan.");
     }
-    simpan(editor, nomorAwal ? "Data penghuni diperbarui." : "Penghuni berhasil ditambahkan.");
   });
 
   hapus.addEventListener("show.bs.modal", event => {
@@ -313,6 +319,9 @@ if (cari) {
     targetHapus = penghuni.find(orang => orang.kamar === nomor);
     isiTeks("konfirmasi", "Hapus " + targetHapus.nama + " dari kamar " + nomor +
       "? Kamar akan menjadi kosong dan tagihannya dihapus dari laporan.");
+  });
+  hapus.addEventListener("shown.bs.modal", () => {
+    hapus.querySelector(".modal-footer [data-bs-dismiss]").focus();
   });
   pilih("setuju").addEventListener("click", () => {
     penghuni = penghuni.filter(orang => orang !== targetHapus);
