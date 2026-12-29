@@ -1,0 +1,36 @@
+﻿CR7kos | Kelompok 08 | Muhammad Athaya Zidani
+Kamar & Harga dan Ringkasan
+
+File acuan dari proyek awal
+- kamar.html
+- admin/index.html
+- assets/js/main.js
+
+1. Kamar & Harga
+   Branch fitur/athaya-kamar
+   Cari tombol "Kamar mandi dalam" di kamar.html. Tambahkan pilihan
+   "Kamar mandi luar". Sesuaikan fungsi tampilkanKamar() di bagian
+   filter assets/js/main.js. Gunakan tabel perbandingan sebagai acuan.
+
+2. Ringkasan
+   Branch fitur/athaya-kode-kamar
+   Di admin/index.html, cari bagian "Ketersediaan kamar". Tambahkan
+   keterangan awalan nomor kamar. A untuk Hemat, B untuk Nyaman dan
+   C untuk Lega. Sertakan contoh arti satu nomor dan gunakan gaya
+   Bootstrap yang sudah tersedia.
+
+Uji khusus
+[ ] Filter baru menampilkan satu tipe, yaitu Hemat.
+[ ] Filter dalam menampilkan Nyaman dan Lega.
+[ ] Tombol Semua mengembalikan ketiga tipe.
+[ ] Keterangan kode kamar terlihat pada tema gelap dan terang.
+
+Cara mulai
+Gunakan folder file-acuan untuk membaca kode awal. Jalankan dan uji
+perubahan di proyek lengkap dari ketua atau repositori bersama.
+Salinan ini tidak memuat semua gambar, gaya atau dependensi.
+
+Kerjakan setiap fitur di branch dari main terbaru. File main.js dipakai
+bersama, jadi sunting bagianmu saja. Jangan commit salinan awal sebagai
+pekerjaan sendiri. Periksa hasil di 375, 768 dan 1280 px, ajukan pull
+request dan catat hasil kerja di logbook. Siapkan penjelasan kodemu.

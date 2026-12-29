@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Dashboard Admin CR7kos">
+
+    <title>Dashboard Admin | CR7kos</title>
+
+    <link rel="icon" href="../assets/img/logo.svg">
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="../assets/js/kos.js" defer></script>
+    <script src="js/data.js" defer></script>
+
+    <style>
+        :root {
+            --navy: #172b4d;
+            --blue: #2563eb;
+            --background: #f5f7fb;
+            --border: #e8edf4;
+        }
+
+        body {
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: #263449;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 72px;
+            background: white;
+        }
+
+        .merek {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .merek span span {
+            color: var(--blue);
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            background: #e8efff;
+            color: var(--blue);
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* LAYOUT */
+        .rangka {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+
+        #sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 25px 18px;
+        }
+
+        #sidebar .nav {
+            gap: 9px;
+        }
+
+        #sidebar .nav-link {
+            color: #64748b;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        #sidebar .nav-link:hover {
+            background: #f0f5ff;
+            color: var(--blue);
+        }
+
+        #sidebar .nav-link.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* JUDUL */
+        .judul h1 {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .judul p {
+            color: #8491a5;
+            font-size: 14px;
+        }
+
+        /* CARD */
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(23, 43, 77, 0.035);
+        }
+
+        .angka {
+            transition: 0.2s;
+        }
+
+        .angka:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(23, 43, 77, 0.08);
+        }
+
+        .angka .card-body {
+            padding: 21px;
+        }
+
+        .ikon-kartu {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .ikon-biru {
+            background: #e8efff;
+            color: #2563eb;
+        }
+
+        .ikon-hijau {
+            background: #e5f7ec;
+            color: #16a34a;
+        }
+
+        .ikon-ungu {
+            background: #f0eaff;
+            color: #7c3aed;
+        }
+
+        .ikon-kuning {
+            background: #fff5db;
+            color: #d97706;
+        }
+
+        .angka h2 {
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .angka p {
+            font-size: 13px;
+            color: #8491a5;
+            margin-bottom: 8px;
+        }
+
+        /* PEMBAYARAN */
+        .donat {
+            width: 125px;
+            height: 125px;
+        }
+
+        .donat text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nominal h4,
+        .nominal h5 {
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        .tautan {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .tautan:hover {
+            text-decoration: underline;
+        }
+
+        /* TOMBOL */
+        .btn-primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            border-radius: 8px;
+            padding: 10px 17px;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        /* FOOTER */
+        footer {
+            color: #94a3b8;
+            border-top: 1px solid var(--border);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .rangka {
+                display: block;
+            }
+
+            #sidebar {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .judul h1 {
+                font-size: 23px;
+            }
+
+            .angka .card-body {
+                padding: 15px;
+            }
+
+            .angka h2 {
+                font-size: 23px;
+            }
+
+            .donat {
+                width: 105px;
+                height: 105px;
+            }
+        }
+
+        /* MODE GELAP */
+        [data-bs-theme="dark"] body,
+        [data-bs-theme="dark"] main {
+            background: #111827;
+            color: #f1f5f9;
+        }
+
+        [data-bs-theme="dark"] .navbar,
+        [data-bs-theme="dark"] #sidebar,
+        [data-bs-theme="dark"] .card {
+            background: #1f2937;
+            color: #f1f5f9;
+            border-color: #374151;
+        }
+
+        [data-bs-theme="dark"] .judul h1,
+        [data-bs-theme="dark"] .angka h2,
+        [data-bs-theme="dark"] .nominal h4,
+        [data-bs-theme="dark"] .nominal h5 {
+            color: #f1f5f9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar sticky-top border-bottom px-3 px-md-4">
+
+        <button class="alat d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sidebar"
+            aria-label="Buka menu">
+            ☰
+        </button>
+
+        <a href="index.html" class="merek">
+            <img src="../assets/img/logo.svg" width="40" height="40" alt="">
+            <span>CR7<span>kos</span></span>
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+
+            <a href="data.html?status=belum"
+                class="alat text-decoration-none"
+                id="lonceng"
+                aria-label="Pembayaran belum lunas">
+                🔔
+                <span class="badge rounded-pill" id="jumlah-belum"></span>
+            </a>
+
+            <div class="dropdown">
+
+                <button class="btn btn-light d-flex align-items-center gap-2"
+                    data-bs-toggle="dropdown">
+
+                    <span class="avatar">C7</span>
+                    <span class="d-none d-sm-inline">Admin Kos</span>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <button class="dropdown-item" id="tema" type="button">
+                            Mode gelap
+                        </button>
+                    </li>
+
+                    <li>
+                        <a href="../index.html" class="dropdown-item">
+                            Situs publik
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="rangka">
+
+        <!-- SIDEBAR -->
+        <aside class="offcanvas-lg offcanvas-start"
+            tabindex="-1"
+            id="sidebar">
+
+            <div class="offcanvas-header">
+                <h5>Menu Navigasi</h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas">
+                </button>
+            </div>
+
+            <div class="offcanvas-body">
+
+                <nav class="nav nav-pills flex-column">
+
+                    <p class="text-secondary small fw-bold px-3 mt-2">
+                        MENU UTAMA
+                    </p>
+
+                    <a href="index.html" class="nav-link active">
+                        ▦ &nbsp; Ringkasan
+                    </a>
+
+                    <a href="data.html" class="nav-link">
+                        👥 &nbsp; Data Penghuni
+                    </a>
+
+                    <a href="laporan.html" class="nav-link">
+                        📊 &nbsp; Laporan
+                    </a>
+
+                    <hr>
+
+                    <a href="../index.html" class="nav-link">
+                        ↗ &nbsp; Situs Publik
+                    </a>
+
+                </nav>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="container-fluid p-3 p-md-4 p-xl-5" id="utama">
+
+            <!-- JUDUL -->
+            <div class="judul d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h1 class="mb-1">Ringkasan</h1>
+                    <p class="mb-0">
+                        Selamat datang di dashboard admin CR7kos.
+                    </p>
+                </div>
+
+                <a href="data.html" class="btn btn-primary">
+                    + Kelola Penghuni
+                </a>
+
+            </div>
+
+            <p class="alert alert-warning" id="penyimpanan" hidden>
+                Penyimpanan browser tidak tersedia.
+            </p>
+
+            <!-- STATISTIK -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-biru">▤</div>
+
+                            <p>Total Kamar</p>
+                            <h2 id="total">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-hijau">♙</div>
+
+                            <p>Kamar Terisi</p>
+                            <h2 id="isi">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-ungu">⌂</div>
+
+                            <p>Kamar Kosong</p>
+                            <h2 id="kosong">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-kuning">◷</div>
+
+                            <p>Belum Lunas</p>
+                            <h2 id="belum">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+
+            <!-- PEMBAYARAN DAN TAGIHAN -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-7">
+
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-4">
+                                Pembayaran Sewa
+                            </h5>
+
+                            <div class="d-flex align-items-center gap-4 flex-wrap">
+
+                                <svg class="donat" viewBox="0 0 120 120"
+                                    role="img"
+                                    aria-labelledby="ket-grafik">
+
+                                    <title id="ket-grafik">
+                                        Persentase sewa yang diterima
+                                    </title>
+
+                                    <circle cx="60" cy="60" r="50"
+                                        fill="none"
+                                        stroke="var(--lintasan)"
+                                        stroke-width="12"/>
+
+                                    <circle id="busur"
+                                        cx="60" cy="60" r="50"
+                                        fill="none"
+                                        stroke="var(--warna)"
+                                        stroke-width="12"
+                                        transform="rotate(-90 60 60)"
+                                        stroke-dasharray="0 315"/>
+
+                                    <text id="persen"
+                                        x="60" y="66"
+                                        text-anchor="middle"
+                                        fill="currentColor">
+                                        0%
+                                    </text>
+
+                                </svg>
+
+                                <div class="nominal">
+
+                                    <p class="text-secondary small mb-1">
+                                        Sudah Diterima
+                                    </p>
+
+                                    <h4 id="diterima">Rp0</h4>
+
+                                    <p class="text-secondary small mb-1">
+                                        Belum Dibayar
+                                    </p>
+
+                                    <h5 id="sisa">Rp0</h5>
+
+                                </div>
+
+                            </div>
+
+                            <a href="laporan.html" class="tautan d-inline-block mt-3">
+                                Lihat laporan →
+                            </a>
+
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-3">
+                                Tagihan Belum Lunas
+                            </h5>
+
+                            <ul class="list-group list-group-flush mb-3"
+                                id="tagihan">
+                            </ul>
+
+                            <a href="data.html?status=belum" class="tautan">
+                                Lihat semua tagihan →
+                            </a>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </div>
+
+            <!-- KETERSEDIAAN KAMAR -->
+            <section class="card mb-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+
+                        <h5 class="fw-bold mb-0">
+                            Ketersediaan Kamar
+                        </h5>
+
+                    </div>
+
+                    <p class="text-secondary small">
+                        Pilih nomor kamar untuk melihat penghuni atau menambahkan data.
+                    </p>
+
+                    <div id="denah"></div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="pt-3 small">
+                CR7kos · Simulasi Pengelolaan Kos · Kelompok 08
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
