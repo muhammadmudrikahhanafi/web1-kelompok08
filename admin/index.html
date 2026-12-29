@@ -1,154 +1,594 @@
+
 <!DOCTYPE html>
 <html lang="id" data-bs-theme="light">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dashboard simulasi pengelolaan rumah kos mahasiswa CR7kos.">
-  <title>Ringkasan | Admin CR7kos</title>
-  <link rel="icon" href="../assets/img/logo.svg">
-  <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/admin.css">
-  <script src="vendor/bootstrap.bundle.min.js" defer></script>
-  <script src="../assets/js/kos.js" defer></script>
-  <script src="js/data.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Dashboard Admin CR7kos">
+
+    <title>Dashboard Admin | CR7kos</title>
+
+    <link rel="icon" href="../assets/img/logo.svg">
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="../assets/js/kos.js" defer></script>
+    <script src="js/data.js" defer></script>
+
+    <style>
+        :root {
+            --navy: #172b4d;
+            --blue: #2563eb;
+            --background: #f5f7fb;
+            --border: #e8edf4;
+        }
+
+        body {
+            background: var(--background);
+            font-family: Arial, sans-serif;
+            color: #263449;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            height: 72px;
+            background: white;
+        }
+
+        .merek {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .merek span span {
+            color: var(--blue);
+        }
+
+        .avatar {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            background: #e8efff;
+            color: var(--blue);
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* LAYOUT */
+        .rangka {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+
+        #sidebar {
+            width: 240px;
+            flex-shrink: 0;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 25px 18px;
+        }
+
+        #sidebar .nav {
+            gap: 9px;
+        }
+
+        #sidebar .nav-link {
+            color: #64748b;
+            padding: 13px 15px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        #sidebar .nav-link:hover {
+            background: #f0f5ff;
+            color: var(--blue);
+        }
+
+        #sidebar .nav-link.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* JUDUL */
+        .judul h1 {
+            color: var(--navy);
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .judul p {
+            color: #8491a5;
+            font-size: 14px;
+        }
+
+        /* CARD */
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 3px 12px rgba(23, 43, 77, 0.035);
+        }
+
+        .angka {
+            transition: 0.2s;
+        }
+
+        .angka:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(23, 43, 77, 0.08);
+        }
+
+        .angka .card-body {
+            padding: 21px;
+        }
+
+        .ikon-kartu {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .ikon-biru {
+            background: #e8efff;
+            color: #2563eb;
+        }
+
+        .ikon-hijau {
+            background: #e5f7ec;
+            color: #16a34a;
+        }
+
+        .ikon-ungu {
+            background: #f0eaff;
+            color: #7c3aed;
+        }
+
+        .ikon-kuning {
+            background: #fff5db;
+            color: #d97706;
+        }
+
+        .angka h2 {
+            font-size: 27px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .angka p {
+            font-size: 13px;
+            color: #8491a5;
+            margin-bottom: 8px;
+        }
+
+        /* PEMBAYARAN */
+        .donat {
+            width: 125px;
+            height: 125px;
+        }
+
+        .donat text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .nominal h4,
+        .nominal h5 {
+            color: var(--navy);
+            font-weight: bold;
+        }
+
+        .tautan {
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .tautan:hover {
+            text-decoration: underline;
+        }
+
+        /* TOMBOL */
+        .btn-primary {
+            background: var(--navy);
+            border-color: var(--navy);
+            border-radius: 8px;
+            padding: 10px 17px;
+        }
+
+        .btn-primary:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+        }
+
+        /* FOOTER */
+        footer {
+            color: #94a3b8;
+            border-top: 1px solid var(--border);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 991px) {
+            .rangka {
+                display: block;
+            }
+
+            #sidebar {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .judul h1 {
+                font-size: 23px;
+            }
+
+            .angka .card-body {
+                padding: 15px;
+            }
+
+            .angka h2 {
+                font-size: 23px;
+            }
+
+            .donat {
+                width: 105px;
+                height: 105px;
+            }
+        }
+
+        /* MODE GELAP */
+        [data-bs-theme="dark"] body,
+        [data-bs-theme="dark"] main {
+            background: #111827;
+            color: #f1f5f9;
+        }
+
+        [data-bs-theme="dark"] .navbar,
+        [data-bs-theme="dark"] #sidebar,
+        [data-bs-theme="dark"] .card {
+            background: #1f2937;
+            color: #f1f5f9;
+            border-color: #374151;
+        }
+
+        [data-bs-theme="dark"] .judul h1,
+        [data-bs-theme="dark"] .angka h2,
+        [data-bs-theme="dark"] .nominal h4,
+        [data-bs-theme="dark"] .nominal h5 {
+            color: #f1f5f9;
+        }
+    </style>
 </head>
+
 <body>
-  <a class="visually-hidden-focusable p-2" href="#utama">Lewati navigasi</a>
-  <!-- Pola navbar, collapse, dropdown dan offcanvas dari dokumentasi Bootstrap 5.3. -->
-  <header class="navbar navbar-expand-lg sticky-top border-bottom bg-body">
-    <div class="container-fluid px-3 px-md-4">
-      <button class="alat d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka navigasi"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <a class="merek" href="index.html"><img src="../assets/img/logo.svg" alt="" width="40" height="40"><span>CR7<span>kos</span></span></a>
-      <a class="alat ms-auto order-lg-2 me-2 posisi-bel" href="data.html?status=belum" id="lonceng" aria-label="Pembayaran belum lunas">
-        <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17q2-2 2-7a7 7 0 1 1 14 0q0 5 2 7ZM10 20q2 3 4 0"/></svg><span class="badge rounded-pill" id="jumlah-belum"></span>
-      </a>
-      <button class="alat d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#akun" aria-expanded="false" aria-controls="akun" aria-label="C7, menu akun"><span class="avatar">C7</span></button>
-      <div class="collapse navbar-collapse order-lg-3" id="akun">
-        <div class="navbar-nav align-items-lg-center">
-          <div class="nav-item dropdown">
-            <button class="nav-link dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
-              <span class="avatar d-none d-lg-grid">C7</span> Admin Kos
-            </button>
-            <ul class="dropdown-menu dropdown-menu-lg-end">
-              <li><button class="dropdown-item" id="tema" type="button"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14a9.5 9.5 0 0 1-11-11 9.3 9.3 0 1 0 11 11Z"/></svg> <span>Mode gelap</span></button></li>
-              <li><a class="dropdown-item" href="../index.html"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-8H9v8H3Z"/></svg> Situs publik</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
 
-  <div class="rangka">
-    <aside class="offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Navigasi dasbor">
-      <div class="offcanvas-header">
-        <strong>Menu</strong>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup navigasi"></button>
-      </div>
-      <div class="offcanvas-body">
-        <nav class="nav nav-pills flex-column" aria-label="Menu utama">
-          <a href="index.html" class="nav-link active" aria-current="page"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Ringkasan</a>
-            <a href="data.html" class="nav-link"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21a8 7 0 0 1 16 0m0-17a4 4 0 0 1 0 8m1 3q3 2 3 6"/></svg>Data penghuni</a>
-            <a href="laporan.html" class="nav-link"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 16v-5m5 5V6m5 10V9"/></svg>Laporan</a>
-          <a class="nav-link mt-auto" href="../index.html"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg> Situs publik</a>
-        </nav>
-      </div>
-    </aside>
+    <!-- NAVBAR -->
+    <header class="navbar sticky-top border-bottom px-3 px-md-4">
 
-    <main class="container-fluid p-3 p-md-4 p-xl-4" id="utama">
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-        <div>
-          <h1 class="fw-bold mb-2">Ringkasan</h1>
-          <p class="periode mb-0 text-body-secondary"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Desember 2026</p>
-        </div>
-        <a href="data.html" class="btn btn-primary">Kelola penghuni <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-      <p class="alert alert-warning" id="penyimpanan" hidden>Penyimpanan browser tidak tersedia. Perubahan hanya berlaku di halaman ini.</p>
+        <button class="alat d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sidebar"
+            aria-label="Buka menu">
+            ☰
+        </button>
 
-      <div class="row row-cols-2 row-cols-xl-4 g-3 mb-4">
-        <div class="col">
-          <section class="card angka h-100">
-            <div class="card-body">
-              <span class="lencana biru"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V5m0 11h20v3m0-3v-4a3 3 0 0 0-3-3h-8v7M8.5 10.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg></span>
-              <h2 class="small text-body-secondary mb-1">Total kamar</h2>
-              <p class="fs-3 fw-bold mb-0" id="total">0</p>
-            </div>
-          </section>
-        </div>
-        <div class="col">
-          <section class="card angka h-100">
-            <div class="card-body">
-              <span class="lencana hijau"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21a8 7 0 0 1 16 0m0-17a4 4 0 0 1 0 8m1 3q3 2 3 6"/></svg></span>
-              <h2 class="small text-body-secondary mb-1">Kamar terisi</h2>
-              <p class="fs-3 fw-bold mb-0" id="isi">0</p>
-            </div>
-          </section>
-        </div>
-        <div class="col">
-          <section class="card angka h-100">
-            <div class="card-body">
-              <span class="lencana ungu"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 21V3h12v18M14 13h.1"/></svg></span>
-              <h2 class="small text-body-secondary mb-1">Kamar kosong</h2>
-              <p class="fs-3 fw-bold mb-0" id="kosong">0</p>
-            </div>
-          </section>
-        </div>
-        <div class="col">
-          <section class="card angka h-100">
-            <div class="card-body">
-              <span class="lencana kuning"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2"/></svg></span>
-              <h2 class="small text-body-secondary mb-1">Belum lunas</h2>
-              <p class="fs-3 fw-bold mb-0" id="belum">0</p>
-            </div>
-          </section>
-        </div>
-      </div>
+        <a href="index.html" class="merek">
+            <img src="../assets/img/logo.svg" width="40" height="40" alt="">
+            <span>CR7<span>kos</span></span>
+        </a>
 
-      <div class="row g-4 mb-4">
-        <div class="col-xl-7">
-          <section class="card h-100">
-            <div class="card-body">
-              <h2>Pembayaran sewa</h2>
-              <div class="d-flex align-items-center gap-4 flex-wrap my-4">
-                <svg class="donat" viewBox="0 0 120 120" role="img" aria-labelledby="ket-grafik">
-                  <title id="ket-grafik">Persentase sewa yang diterima</title>
-                  <circle cx="60" cy="60" r="50" fill="none" stroke="var(--lintasan)" stroke-width="12"/>
-                  <circle id="busur" cx="60" cy="60" r="50" fill="none" stroke="var(--warna)" stroke-width="12" transform="rotate(-90 60 60)" stroke-dasharray="0 315"/>
-                  <text id="persen" x="60" y="66" text-anchor="middle" fill="currentColor">0%</text>
-                </svg>
-                <div class="nominal">
-                  <p class="small text-body-secondary mb-1">Sudah diterima</p>
-                  <p class="fw-bold fs-4 mb-3" id="diterima">Rp0</p>
-                  <p class="small text-body-secondary mb-1">Belum dibayar</p>
-                  <p class="fw-bold mb-0" id="sisa">Rp0</p>
+        <div class="ms-auto d-flex align-items-center gap-3">
+
+            <a href="data.html?status=belum"
+                class="alat text-decoration-none"
+                id="lonceng"
+                aria-label="Pembayaran belum lunas">
+                🔔
+                <span class="badge rounded-pill" id="jumlah-belum"></span>
+            </a>
+
+            <div class="dropdown">
+
+                <button class="btn btn-light d-flex align-items-center gap-2"
+                    data-bs-toggle="dropdown">
+
+                    <span class="avatar">C7</span>
+                    <span class="d-none d-sm-inline">Admin Kos</span>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <button class="dropdown-item" id="tema" type="button">
+                            Mode gelap
+                        </button>
+                    </li>
+
+                    <li>
+                        <a href="../index.html" class="dropdown-item">
+                            Situs publik
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="rangka">
+
+        <!-- SIDEBAR -->
+        <aside class="offcanvas-lg offcanvas-start"
+            tabindex="-1"
+            id="sidebar">
+
+            <div class="offcanvas-header">
+                <h5>Menu Navigasi</h5>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas">
+                </button>
+            </div>
+
+            <div class="offcanvas-body">
+
+                <nav class="nav nav-pills flex-column">
+
+                    <p class="text-secondary small fw-bold px-3 mt-2">
+                        MENU UTAMA
+                    </p>
+
+                    <a href="index.html" class="nav-link active">
+                        ▦ &nbsp; Ringkasan
+                    </a>
+
+                    <a href="data.html" class="nav-link">
+                        👥 &nbsp; Data Penghuni
+                    </a>
+
+                    <a href="laporan.html" class="nav-link">
+                        📊 &nbsp; Laporan
+                    </a>
+
+                    <hr>
+
+                    <a href="../index.html" class="nav-link">
+                        ↗ &nbsp; Situs Publik
+                    </a>
+
+                </nav>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="container-fluid p-3 p-md-4 p-xl-5" id="utama">
+
+            <!-- JUDUL -->
+            <div class="judul d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                <div>
+                    <h1 class="mb-1">Ringkasan</h1>
+                    <p class="mb-0">
+                        Selamat datang di dashboard admin CR7kos.
+                    </p>
                 </div>
-              </div>
-              <a href="laporan.html" class="tautan">Lihat laporan <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </div>
-          </section>
-        </div>
-        <div class="col-xl-5">
-          <section class="card h-100">
-            <div class="card-body">
-              <h2>Belum lunas</h2>
-              <ul class="list-group list-group-flush my-2" id="tagihan"></ul>
-              <a class="tautan" href="data.html?status=belum">Lihat semua <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            </div>
-          </section>
-        </div>
-      </div>
 
-      <section class="card">
-        <div class="card-body">
-          <h2>Ketersediaan kamar</h2>
-          <p class="small text-body-secondary">Pilih nomor kamar untuk melihat penghuni atau menambahkan data.</p>
-          <div id="denah"></div>
-        </div>
-      </section>
+                <a href="data.html" class="btn btn-primary">
+                    + Kelola Penghuni
+                </a>
 
-      <footer class="mt-auto pt-4 small text-body-secondary">CR7kos · Simulasi pengelolaan kos · Kelompok 08</footer>
-    </main>
-  </div>
+            </div>
+
+            <p class="alert alert-warning" id="penyimpanan" hidden>
+                Penyimpanan browser tidak tersedia.
+            </p>
+
+            <!-- STATISTIK -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-biru">▤</div>
+
+                            <p>Total Kamar</p>
+                            <h2 id="total">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-hijau">♙</div>
+
+                            <p>Kamar Terisi</p>
+                            <h2 id="isi">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-ungu">⌂</div>
+
+                            <p>Kamar Kosong</p>
+                            <h2 id="kosong">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-6 col-xl-3">
+                    <section class="card angka h-100">
+                        <div class="card-body">
+
+                            <div class="ikon-kartu ikon-kuning">◷</div>
+
+                            <p>Belum Lunas</p>
+                            <h2 id="belum">0</h2>
+
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+
+            <!-- PEMBAYARAN DAN TAGIHAN -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-7">
+
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-4">
+                                Pembayaran Sewa
+                            </h5>
+
+                            <div class="d-flex align-items-center gap-4 flex-wrap">
+
+                                <svg class="donat" viewBox="0 0 120 120"
+                                    role="img"
+                                    aria-labelledby="ket-grafik">
+
+                                    <title id="ket-grafik">
+                                        Persentase sewa yang diterima
+                                    </title>
+
+                                    <circle cx="60" cy="60" r="50"
+                                        fill="none"
+                                        stroke="var(--lintasan)"
+                                        stroke-width="12"/>
+
+                                    <circle id="busur"
+                                        cx="60" cy="60" r="50"
+                                        fill="none"
+                                        stroke="var(--warna)"
+                                        stroke-width="12"
+                                        transform="rotate(-90 60 60)"
+                                        stroke-dasharray="0 315"/>
+
+                                    <text id="persen"
+                                        x="60" y="66"
+                                        text-anchor="middle"
+                                        fill="currentColor">
+                                        0%
+                                    </text>
+
+                                </svg>
+
+                                <div class="nominal">
+
+                                    <p class="text-secondary small mb-1">
+                                        Sudah Diterima
+                                    </p>
+
+                                    <h4 id="diterima">Rp0</h4>
+
+                                    <p class="text-secondary small mb-1">
+                                        Belum Dibayar
+                                    </p>
+
+                                    <h5 id="sisa">Rp0</h5>
+
+                                </div>
+
+                            </div>
+
+                            <a href="laporan.html" class="tautan d-inline-block mt-3">
+                                Lihat laporan →
+                            </a>
+
+                        </div>
+                    </section>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <section class="card h-100">
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-3">
+                                Tagihan Belum Lunas
+                            </h5>
+
+                            <ul class="list-group list-group-flush mb-3"
+                                id="tagihan">
+                            </ul>
+
+                            <a href="data.html?status=belum" class="tautan">
+                                Lihat semua tagihan →
+                            </a>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </div>
+
+            <!-- KETERSEDIAAN KAMAR -->
+            <section class="card mb-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+
+                        <h5 class="fw-bold mb-0">
+                            Ketersediaan Kamar
+                        </h5>
+
+                    </div>
+
+                    <p class="text-secondary small">
+                        Pilih nomor kamar untuk melihat penghuni atau menambahkan data.
+                    </p>
+
+                    <div id="denah"></div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="pt-3 small">
+                CR7kos · Simulasi Pengelolaan Kos · Kelompok 08
+            </footer>
+
+        </main>
+    </div>
 
 </body>
 </html>
