@@ -1,172 +1,946 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bandingkan harga, fasilitas, dan jumlah kamar yang tersedia di CR7kos.">
-  <title>Kamar &amp; harga | CR7kos</title>
-  <link rel="icon" href="assets/img/logo.svg">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta.woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/kos.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Bandingkan harga, fasilitas, dan jumlah kamar yang tersedia di CR7kos.">
+
+    <title>Kamar & Harga | CR7kos</title>
+
+    <link rel="icon" href="assets/img/logo.svg">
+
+    <link
+        rel="preload"
+        as="font"
+        type="font/woff2"
+        href="assets/fonts/jakarta.woff2"
+        crossorigin
+    >
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script src="assets/js/kos.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+
+    <style>
+        /* DASAR */
+        :root {
+            --navy: #172b4d;
+            --biru: #2563eb;
+            --abu: #64748b;
+            --putih: #ffffff;
+            --latar: #f6f8fc;
+            --garis: #e8edf4;
+        }
+
+        body {
+            background: var(--latar);
+            color: #263449;
+        }
+
+        .wadah {
+            width: min(1120px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        .bagian {
+            padding-top: 55px;
+            padding-bottom: 55px;
+        }
+
+        /* NAVBAR */
+        .kepala {
+            background: white;
+            border-bottom: 1px solid var(--garis);
+        }
+
+        .kepala .baris {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .merek {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .merek span span {
+            color: var(--biru);
+        }
+
+        nav #navigasi {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav #navigasi a {
+            color: var(--abu);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav #navigasi a:hover,
+        nav #navigasi a[aria-current="page"] {
+            color: var(--biru);
+        }
+
+        #menu {
+            display: none;
+        }
+
+        .tombol {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 19px;
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .tombol:hover {
+            background: var(--biru);
+            border-color: var(--biru);
+            color: white;
+        }
+
+        .ikon {
+            width: 19px;
+            height: 19px;
+            vertical-align: middle;
+        }
+
+        /* JUDUL */
+        h1 {
+            color: var(--navy);
+            font-size: clamp(28px, 4vw, 36px);
+            margin-bottom: 10px;
+        }
+
+        .ringkas {
+            color: var(--abu);
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* FILTER */
+        .alat-filter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .filter {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .filter button {
+            padding: 9px 16px;
+            border: 1px solid var(--garis);
+            background: white;
+            color: var(--abu);
+            border-radius: 7px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .filter button:hover,
+        .filter button[aria-pressed="true"] {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: white;
+        }
+
+        #hasil {
+            color: var(--abu);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* KARTU KAMAR */
+        .kisi {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 23px;
+        }
+
+        .kartu {
+            background: white;
+            border: 1px solid var(--garis);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .2s;
+        }
+
+        .kartu:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 25px rgba(23, 43, 77, .08);
+        }
+
+        .foto {
+            height: 245px;
+            position: relative;
+            overflow: hidden;
+            background: #e8edf4;
+        }
+
+        .foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .3s;
+        }
+
+        .kartu:hover .foto img {
+            transform: scale(1.035);
+        }
+
+        .sisa {
+            position: absolute;
+            left: 13px;
+            top: 13px;
+            padding: 7px 11px;
+            background: white;
+            color: var(--navy);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .kartu > .baris {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 18px 5px;
+        }
+
+        .kartu h2 {
+            color: var(--navy);
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .detail {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--garis);
+            background: white;
+            color: var(--navy);
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .detail:hover {
+            background: var(--navy);
+            color: white;
+        }
+
+        .fitur {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 18px;
+            color: var(--abu);
+            font-size: 12px;
+        }
+
+        .fitur .ikon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .harga {
+            padding: 0 18px 18px;
+            margin: 0;
+            color: var(--abu);
+            font-size: 13px;
+        }
+
+        .harga strong {
+            color: var(--biru);
+            font-size: 21px;
+        }
+
+        /* TABEL PERBANDINGAN */
+        .pembanding {
+            background: white;
+            border: 1px solid var(--garis);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pembanding h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .pembanding table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .pembanding caption {
+            text-align: left;
+            color: var(--abu);
+            padding-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .pembanding th,
+        .pembanding td {
+            padding: 15px 12px;
+            border-bottom: 1px solid var(--garis);
+            font-size: 13px;
+        }
+
+        .pembanding thead th {
+            background: #f3f6fc;
+            color: var(--navy);
+        }
+
+        .pembanding tbody th {
+            color: var(--navy);
+        }
+
+        .pembanding tbody td {
+            color: var(--abu);
+        }
+
+        .pembanding > p {
+            color: var(--abu);
+            font-size: 13px;
+            margin: 20px 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: white;
+            border-top: 1px solid var(--garis);
+            padding: 25px 0;
+        }
+
+        footer .baris {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        footer span,
+        footer a:last-child {
+            color: var(--abu);
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        /* DIALOG DETAIL */
+        .detail-kamar {
+            width: min(850px, calc(100% - 30px));
+            max-height: 90vh;
+            padding: 0;
+            border: none;
+            border-radius: 14px;
+            overflow: auto;
+        }
+
+        .detail-kamar::backdrop {
+            background: rgba(15, 23, 42, .65);
+        }
+
+        .rincian {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .rincian > img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+        }
+
+        .rincian .isi {
+            padding: 35px;
+        }
+
+        .isi h2 {
+            color: var(--navy);
+            font-size: 25px;
+        }
+
+        .isi p,
+        .isi li {
+            color: var(--abu);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .isi ul {
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+
+        .bulat {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: white;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .isi .harga {
+            padding: 0;
+            margin-bottom: 15px;
+        }
+
+        .isi .tombol {
+            margin-top: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .kisi {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .survei {
+                display: none;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .kepala .baris {
+                min-height: 68px;
+            }
+
+            #menu {
+                display: grid;
+                place-items: center;
+                order: 3;
+                width: 38px;
+                height: 38px;
+                border: 1px solid var(--garis);
+                background: white;
+                border-radius: 7px;
+            }
+
+            .kepala nav {
+                position: relative;
+            }
+
+            nav #navigasi {
+                display: none;
+                position: absolute;
+                z-index: 10;
+                top: 45px;
+                right: 0;
+                width: 190px;
+                padding: 15px;
+                background: white;
+                border: 1px solid var(--garis);
+                border-radius: 9px;
+                box-shadow: 0 8px 20px rgba(0,0,0,.08);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+            }
+
+            nav #navigasi.buka {
+                display: flex;
+            }
+
+            .bagian {
+                padding-top: 35px;
+                padding-bottom: 35px;
+            }
+
+            .kisi {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .foto {
+                height: 250px;
+            }
+
+            .pembanding {
+                padding: 18px;
+                overflow-x: auto;
+            }
+
+            .pembanding table {
+                min-width: 540px;
+            }
+
+            .rincian {
+                grid-template-columns: 1fr;
+            }
+
+            .rincian > img {
+                height: 250px;
+                min-height: 0;
+            }
+
+            .rincian .isi {
+                padding: 24px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <a href="#utama" class="lewati">Lewati navigasi</a>
-  <header class="kepala">
-    <div class="wadah baris">
-      <a class="merek" href="index.html"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span>CR7<span>kos</span></span></a>
-      <nav aria-label="Navigasi utama">
-        <button id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="navigasi"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-        <div id="navigasi">
-          <a href="index.html">Beranda</a>
-          <a href="kamar.html" aria-current="page">Kamar & Harga</a>
-          <a href="tentang.html">Tentang</a>
-          <a href="kontak.html">Kontak</a>
+
+    <!-- NAVIGASI -->
+    <a href="#utama" class="lewati">Lewati navigasi</a>
+
+    <header class="kepala">
+        <div class="wadah baris">
+
+            <a class="merek" href="index.html">
+                <img src="assets/img/logo.svg" alt="" width="40" height="40">
+                <span>CR7<span>kos</span></span>
+            </a>
+
+            <nav aria-label="Navigasi utama">
+
+                <button
+                    id="menu"
+                    type="button"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="navigasi">
+
+                    <svg class="ikon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round">
+                        <path d="M3 6h18M3 12h18M3 18h18"/>
+                    </svg>
+                </button>
+
+                <div id="navigasi">
+                    <a href="index.html">Beranda</a>
+                    <a href="kamar.html" aria-current="page">Kamar & Harga</a>
+                    <a href="tentang.html">Tentang</a>
+                    <a href="kontak.html">Kontak</a>
+                </div>
+
+            </nav>
+
+            <a class="tombol survei" href="kontak.html#survei">
+                Jadwalkan survei
+            </a>
+
         </div>
-      </nav>
-      <a class="tombol survei" href="kontak.html#survei"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Jadwalkan survei</a>
-    </div>
-  </header>
+    </header>
 
-  <main id="utama">
-    <section class="wadah bagian">
-      <h1>Kamar &amp; harga</h1>
-      <p class="ringkas">Pilih foto untuk melihat kamar secara utuh beserta fasilitasnya.</p>
-      <div class="baris alat-filter">
-        <div class="filter" role="group" aria-label="Filter kamar">
-          <button data-filter="semua" aria-pressed="true">Semua</button>
-          <button data-filter="hemat" aria-pressed="false">Di bawah Rp1 juta</button>
-          <button data-filter="dalam" aria-pressed="false">Kamar mandi dalam</button>
-          <button data-filter="kosong" aria-pressed="false">Tersedia</button>
+    <main id="utama">
+
+        <!-- DAFTAR KAMAR -->
+        <section class="wadah bagian">
+
+            <h1>Kamar & Harga</h1>
+
+            <p class="ringkas">
+                Temukan kamar yang sesuai dengan kebutuhan dan anggaranmu.
+            </p>
+
+            <!-- FILTER -->
+            <div class="baris alat-filter">
+
+                <div class="filter" role="group" aria-label="Filter kamar">
+                    <button data-filter="semua" aria-pressed="true">Semua</button>
+                    <button data-filter="hemat" aria-pressed="false">Di bawah Rp1 juta</button>
+                    <button data-filter="dalam" aria-pressed="false">Kamar mandi dalam</button>
+                    <button data-filter="kosong" aria-pressed="false">Tersedia</button>
+                </div>
+
+                <p id="hasil" aria-live="polite"></p>
+
+            </div>
+
+            <!-- KARTU KAMAR -->
+            <div class="kisi">
+
+                <!-- KAMAR HEMAT -->
+                <article class="kartu" data-tipe="A">
+
+                    <div class="foto">
+                        <img
+                            src="assets/img/hemat.jpg"
+                            width="736"
+                            height="1305"
+                            alt="Kamar Hemat dengan kasur lantai">
+
+                        <span class="sisa" data-sisa="A"></span>
+                    </div>
+
+                    <div class="baris">
+                        <h2>Kamar Hemat</h2>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-A"
+                            aria-label="Lihat detail Kamar Hemat">
+
+                            <svg class="ikon" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M6 18 18 6M7 6h11v11"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="fitur">
+                        3 × 3 m <span>·</span> Kamar mandi luar
+                    </p>
+
+                    <p class="harga">
+                        <strong>Rp650.000</strong> / bulan
+                    </p>
+
+                </article>
+
+                <!-- KAMAR NYAMAN -->
+                <article class="kartu" data-tipe="B">
+
+                    <div class="foto">
+                        <img
+                            src="assets/img/nyaman.jpg"
+                            width="736"
+                            height="981"
+                            alt="Kamar Nyaman dengan ranjang tunggal dan meja">
+
+                        <span class="sisa" data-sisa="B"></span>
+                    </div>
+
+                    <div class="baris">
+                        <h2>Kamar Nyaman</h2>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-B"
+                            aria-label="Lihat detail Kamar Nyaman">
+
+                            <svg class="ikon" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M6 18 18 6M7 6h11v11"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="fitur">
+                        3 × 4 m <span>·</span> Kamar mandi dalam
+                    </p>
+
+                    <p class="harga">
+                        <strong>Rp900.000</strong> / bulan
+                    </p>
+
+                </article>
+
+                <!-- KAMAR LEGA -->
+                <article class="kartu" data-tipe="C">
+
+                    <div class="foto">
+                        <img
+                            src="assets/img/lega.jpg"
+                            width="736"
+                            height="736"
+                            alt="Kamar Lega dengan kasur lebar dan televisi">
+
+                        <span class="sisa" data-sisa="C"></span>
+                    </div>
+
+                    <div class="baris">
+                        <h2>Kamar Lega</h2>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-C"
+                            aria-label="Lihat detail Kamar Lega">
+
+                            <svg class="ikon" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M6 18 18 6M7 6h11v11"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p class="fitur">
+                        4 × 4 m <span>·</span> Kamar mandi dalam
+                    </p>
+
+                    <p class="harga">
+                        <strong>Rp1.250.000</strong> / bulan
+                    </p>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PERBANDINGAN -->
+        <section class="wadah pembanding" id="harga">
+
+            <h2>Perbandingan Kamar</h2>
+
+            <table>
+
+                <caption>
+                    Tarif bulanan untuk satu penghuni per kamar
+                </caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Fasilitas</th>
+                        <th scope="col">Hemat</th>
+                        <th scope="col">Nyaman</th>
+                        <th scope="col">Lega</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <th scope="row">Luas kamar</th>
+                        <td>9 m²</td>
+                        <td>12 m²</td>
+                        <td>16 m²</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Kasur</th>
+                        <td>Lantai</td>
+                        <td>Tunggal</td>
+                        <td>Ganda</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Kamar mandi</th>
+                        <td>Luar</td>
+                        <td>Dalam</td>
+                        <td>Dalam</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Televisi</th>
+                        <td>Tidak</td>
+                        <td>Tidak</td>
+                        <td>Ya</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Harga sewa</th>
+                        <td>Rp650.000</td>
+                        <td>Rp900.000</td>
+                        <td>Rp1.250.000</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <p>
+                Semua tipe sudah termasuk Wi-Fi dan air.
+                Listrik dibayar sesuai pemakaian.
+            </p>
+
+            <a class="tombol" href="kontak.html#survei">
+                Jadwalkan survei →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="wadah baris">
+
+            <a class="merek" href="index.html">
+                <img src="assets/img/logo.svg" alt="" width="40" height="40">
+                <span>CR7<span>kos</span></span>
+            </a>
+
+            <span>© 2026 CR7kos · Proyek fiktif Kelompok 08</span>
+
+            <a href="admin/index.html">
+                Admin →
+            </a>
+
         </div>
-        <p id="hasil" aria-live="polite"></p>
-      </div>
-      <div class="kisi">
-        <article class="kartu" data-tipe="A">
-          <div class="foto">
-            <img src="assets/img/hemat.jpg" width="736" height="1305" alt="Kasur lantai bercorak kuning dan abu-abu di sebelah pintu bertirai">
-            <span class="sisa" data-sisa="A"></span>
-          </div>
-          <div class="baris">
-            <h2>Kamar Hemat</h2>
-            <button type="button" class="detail" data-buka="detail-A" aria-label="Lihat detail Kamar Hemat"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
-          </div>
-          <p class="fitur"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 9h6v6H9z"/></svg> 3 × 3 m <span>·</span> Kamar mandi luar</p>
-          <p class="harga"><strong>Rp650.000</strong> / bulan</p>
-        </article>
-        <article class="kartu" data-tipe="B">
-          <div class="foto">
-            <img src="assets/img/nyaman.jpg" width="736" height="981" alt="Kamar dengan ranjang tunggal, meja kayu, lemari, dan pintu kamar mandi">
-            <span class="sisa" data-sisa="B"></span>
-          </div>
-          <div class="baris">
-            <h2>Kamar Nyaman</h2>
-            <button type="button" class="detail" data-buka="detail-B" aria-label="Lihat detail Kamar Nyaman"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
-          </div>
-          <p class="fitur"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 9h6v6H9z"/></svg> 3 × 4 m <span>·</span> Kamar mandi dalam</p>
-          <p class="harga"><strong>Rp900.000</strong> / bulan</p>
-        </article>
-        <article class="kartu" data-tipe="C">
-          <div class="foto">
-            <img src="assets/img/lega.jpg" width="736" height="736" alt="Kasur lebar bermotif polkadot, televisi, dan rak di Kamar Lega">
-            <span class="sisa" data-sisa="C"></span>
-          </div>
-          <div class="baris">
-            <h2>Kamar Lega</h2>
-            <button type="button" class="detail" data-buka="detail-C" aria-label="Lihat detail Kamar Lega"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></button>
-          </div>
-          <p class="fitur"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M9 9h6v6H9z"/></svg> 4 × 4 m <span>·</span> Kamar mandi dalam</p>
-          <p class="harga"><strong>Rp1.250.000</strong> / bulan</p>
-        </article>
-      </div>
-    </section>
+    </footer>
 
-    <section class="wadah bagian pembanding" id="harga">
-      <h2>Bandingkan kamar</h2>
-      <table>
-        <caption>Tarif bulanan untuk satu penghuni per kamar</caption>
-        <thead>
-          <tr><th scope="col">Rincian</th><th scope="col">Hemat</th><th scope="col">Nyaman</th><th scope="col">Lega</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Luas</th><td>9 m²</td><td>12 m²</td><td>16 m²</td></tr>
-          <tr><th scope="row">Kasur</th><td>Lantai</td><td>Tunggal</td><td>Ganda</td></tr>
-          <tr><th scope="row">Kamar mandi</th><td>Luar</td><td>Dalam</td><td>Dalam</td></tr>
-          <tr><th scope="row">Televisi</th><td>Tidak</td><td>Tidak</td><td>Ya</td></tr>
-          <tr><th scope="row">Sewa</th><td>Rp650.000</td><td>Rp900.000</td><td>Rp1.250.000</td></tr>
-        </tbody>
-      </table>
-      <p>Semua tipe sudah termasuk Wi-Fi dan air. Listrik dibayar sesuai pemakaian.</p>
-      <a class="tombol" href="kontak.html#survei">Jadwalkan survei <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-    </section>
-  </main>
+    <!-- DETAIL KAMAR A -->
+    <dialog class="detail-kamar" id="detail-A" aria-labelledby="judul-A">
 
-  <footer>
-    <div class="wadah baris">
-      <a class="merek" href="index.html"><img src="assets/img/logo.svg" alt="" width="40" height="40"><span>CR7<span>kos</span></span></a>
-      <span>© 2026 CR7kos · Proyek fiktif Kelompok 08</span>
-      <a href="admin/index.html">Admin <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
-    </div>
-  </footer>
-  <dialog class="detail-kamar" id="detail-A" aria-labelledby="judul-A">
-    <button class="bulat tutup" aria-label="Tutup detail"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <div class="rincian">
-      <img src="assets/img/hemat.jpg" alt="Kasur lantai bercorak kuning dan abu-abu di sebelah pintu bertirai" width="736" height="1305">
-      <div class="isi">
-        <h2 id="judul-A">Kamar Hemat</h2>
-        <p class="harga"><strong>Rp650.000</strong> / bulan</p>
-        <p>Untuk kamu yang membawa perabot sendiri. Kamar ini dilengkapi kasur lantai dan menggunakan kamar mandi bersama.</p>
-        <ul>
-          <li>3 × 3 m · Kasur lantai</li>
-          <li>Kamar mandi luar</li>
-          <li>Wi-Fi dan air sudah termasuk</li>
-          <li>Listrik sesuai pemakaian</li>
-        </ul>
-        <p class="stok" data-sisa="A"></p>
-        <a href="kontak.html?tipe=A#survei" class="tombol">Jadwalkan survei <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </dialog>
+        <button class="bulat tutup" type="button" aria-label="Tutup detail">
+            ✕
+        </button>
 
-  <dialog class="detail-kamar" id="detail-B" aria-labelledby="judul-B">
-    <button class="bulat tutup" aria-label="Tutup detail"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <div class="rincian">
-      <img src="assets/img/nyaman.jpg" alt="Kamar dengan ranjang tunggal, meja kayu, lemari, dan pintu kamar mandi" width="736" height="981">
-      <div class="isi">
-        <h2 id="judul-B">Kamar Nyaman</h2>
-        <p class="harga"><strong>Rp900.000</strong> / bulan</p>
-        <p>Ada meja untuk belajar, lemari untuk menyimpan barang, dan kamar mandi pribadi di samping tempat tidur.</p>
-        <ul>
-          <li>3 × 4 m · Kasur tunggal</li>
-          <li>Kamar mandi dalam</li>
-          <li>Wi-Fi dan air sudah termasuk</li>
-          <li>Listrik sesuai pemakaian</li>
-        </ul>
-        <p class="stok" data-sisa="B"></p>
-        <a href="kontak.html?tipe=B#survei" class="tombol">Jadwalkan survei <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </dialog>
+        <div class="rincian">
 
-  <dialog class="detail-kamar" id="detail-C" aria-labelledby="judul-C">
-    <button class="bulat tutup" aria-label="Tutup detail"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <div class="rincian">
-      <img src="assets/img/lega.jpg" alt="Kasur lebar bermotif polkadot, televisi, dan rak di Kamar Lega" width="736" height="736">
-      <div class="isi">
-        <h2 id="judul-C">Kamar Lega</h2>
-        <p class="harga"><strong>Rp1.250.000</strong> / bulan</p>
-        <p>Tempat tidur lebih lebar dengan ruang untuk bergerak di kedua sisinya. Tersedia televisi, rak penyimpanan, dan kamar mandi pribadi.</p>
-        <ul>
-          <li>4 × 4 m · Kasur ganda</li>
-          <li>Kamar mandi dalam</li>
-          <li>Wi-Fi dan air sudah termasuk</li>
-          <li>Listrik sesuai pemakaian</li>
-        </ul>
-        <p class="stok" data-sisa="C"></p>
-        <a href="kontak.html?tipe=C#survei" class="tombol">Jadwalkan survei <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </dialog>
+            <img src="assets/img/hemat.jpg" alt="Kamar Hemat">
+
+            <div class="isi">
+
+                <h2 id="judul-A">Kamar Hemat</h2>
+
+                <p class="harga">
+                    <strong>Rp650.000</strong> / bulan
+                </p>
+
+                <p>
+                    Pilihan ekonomis dengan kasur lantai dan
+                    kamar mandi bersama.
+                </p>
+
+                <ul>
+                    <li>3 × 3 m · Kasur lantai</li>
+                    <li>Kamar mandi luar</li>
+                    <li>Wi-Fi dan air termasuk</li>
+                    <li>Listrik sesuai pemakaian</li>
+                </ul>
+
+                <p class="stok" data-sisa="A"></p>
+
+                <a href="kontak.html?tipe=A#survei" class="tombol">
+                    Jadwalkan survei →
+                </a>
+
+            </div>
+        </div>
+    </dialog>
+
+    <!-- DETAIL KAMAR B -->
+    <dialog class="detail-kamar" id="detail-B" aria-labelledby="judul-B">
+
+        <button class="bulat tutup" type="button" aria-label="Tutup detail">
+            ✕
+        </button>
+
+        <div class="rincian">
+
+            <img src="assets/img/nyaman.jpg" alt="Kamar Nyaman">
+
+            <div class="isi">
+
+                <h2 id="judul-B">Kamar Nyaman</h2>
+
+                <p class="harga">
+                    <strong>Rp900.000</strong> / bulan
+                </p>
+
+                <p>
+                    Kamar dengan meja belajar, lemari,
+                    dan kamar mandi pribadi.
+                </p>
+
+                <ul>
+                    <li>3 × 4 m · Kasur tunggal</li>
+                    <li>Kamar mandi dalam</li>
+                    <li>Wi-Fi dan air termasuk</li>
+                    <li>Listrik sesuai pemakaian</li>
+                </ul>
+
+                <p class="stok" data-sisa="B"></p>
+
+                <a href="kontak.html?tipe=B#survei" class="tombol">
+                    Jadwalkan survei →
+                </a>
+
+            </div>
+        </div>
+    </dialog>
+
+    <!-- DETAIL KAMAR C -->
+    <dialog class="detail-kamar" id="detail-C" aria-labelledby="judul-C">
+
+        <button class="bulat tutup" type="button" aria-label="Tutup detail">
+            ✕
+        </button>
+
+        <div class="rincian">
+
+            <img src="assets/img/lega.jpg" alt="Kamar Lega">
+
+            <div class="isi">
+
+                <h2 id="judul-C">Kamar Lega</h2>
+
+                <p class="harga">
+                    <strong>Rp1.250.000</strong> / bulan
+                </p>
+
+                <p>
+                    Kamar lebih luas dengan kasur ganda,
+                    televisi, dan kamar mandi pribadi.
+                </p>
+
+                <ul>
+                    <li>4 × 4 m · Kasur ganda</li>
+                    <li>Kamar mandi dalam</li>
+                    <li>Wi-Fi dan air termasuk</li>
+                    <li>Listrik sesuai pemakaian</li>
+                </ul>
+
+                <p class="stok" data-sisa="C"></p>
+
+                <a href="kontak.html?tipe=C#survei" class="tombol">
+                    Jadwalkan survei →
+                </a>
+
+            </div>
+        </div>
+    </dialog>
+
 </body>
 </html>
