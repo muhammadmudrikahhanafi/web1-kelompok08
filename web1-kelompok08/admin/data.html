@@ -61,7 +61,10 @@
           <h1 class="fw-bold mb-2">Data penghuni</h1>
           <p class="periode mb-0 text-body-secondary"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Desember 2026</p>
         </div>
-        <button type="button" id="tambah" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editor"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Tambah penghuni</button>
+        <div>
+          <button type="button" id="tambah" aria-describedby="info-kapasitas" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editor"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Tambah penghuni</button>
+          <p id="info-kapasitas" class="small mt-2 mb-0 text-body-secondary" role="status" tabindex="-1"></p>
+        </div>
       </div>
       <p class="alert alert-warning" id="penyimpanan" hidden>Penyimpanan browser tidak tersedia. Perubahan hanya berlaku di halaman ini.</p>
 

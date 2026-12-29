@@ -189,7 +189,15 @@ function perbarui() {
   ringkasan();
   if (pilih("denah")) tampilkanDenah();
   if (pilih("rekap")) tampilkanLaporan();
-  if (cari) tampilkanTabel();
+  if (cari) {
+    // Hitung semua kamar, termasuk yang tersembunyi oleh filter tabel.
+    const kosong = kamarKosong().length;
+    pilih("tambah").disabled = kosong === 0;
+    isiTeks("info-kapasitas", kosong
+      ? kosong + " dari " + semuaKamar.length + " kamar kosong."
+      : "Semua kamar terisi. Kosongkan kamar sebelum menambah penghuni.");
+    tampilkanTabel();
+  }
 }
 
 // Modal tambah, ubah, dan hapus hanya diperlukan pada halaman data.
@@ -221,7 +229,8 @@ if (cari) {
     bootstrap.Modal.getInstance(modal).hide();
     modal.addEventListener("hidden.bs.modal", () => {
       perbarui();
-      pilih("tambah").focus();
+      const tujuan = pilih("tambah").disabled ? "info-kapasitas" : "tambah";
+      pilih(tujuan).focus();
       isiTeks("isi-toast", pesan);
       bootstrap.Toast.getOrCreateInstance(pilih("sukses")).show();
     }, { once: true });
