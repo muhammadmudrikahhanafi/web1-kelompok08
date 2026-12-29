@@ -1,0 +1,186 @@
+// Navigasi ponsel
+const menu = document.querySelector("#menu");
+const navigasi = document.querySelector("#navigasi");
+
+function bukaMenu(buka) {
+  navigasi.classList.toggle("terbuka", buka);
+  menu.setAttribute("aria-expanded", String(buka));
+  menu.setAttribute("aria-label", buka ? "Tutup menu" : "Buka menu");
+}
+
+menu.addEventListener("click", () => bukaMenu(!navigasi.classList.contains("terbuka")));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navigasi.classList.contains("terbuka")) {
+    bukaMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest("nav")) bukaMenu(false);
+});
+
+// Beranda dan Tentang menggunakan urutan foto yang sama dengan tombol di HTML.
+const pilihanFoto = document.querySelectorAll(".pilih-foto");
+const layarFoto = document.querySelector("#foto-utuh");
+if (layarFoto) {
+  const fotoUtama = document.querySelector("#utama-foto");
+  const fotoBesar = layarFoto.querySelector("img");
+  const jumlah = pilihanFoto.length;
+  let indeks = 0;
+
+  function salinFoto(tujuan, sumber) {
+    tujuan.src = sumber.getAttribute("src");
+    tujuan.alt = sumber.alt;
+  }
+
+  function tampilkanFoto(nomor) {
+    // Setelah foto terakhir, kembali ke foto pertama dan sebaliknya.
+    indeks = (nomor + jumlah) % jumlah;
+    const tombol = pilihanFoto[indeks];
+    const sumber = tombol.querySelector("img");
+    const judul = tombol.dataset.judul;
+    salinFoto(fotoBesar, sumber);
+    document.querySelector("#keterangan").textContent = judul;
+
+    if (fotoUtama) {
+      salinFoto(fotoUtama, sumber);
+      document.querySelector("#nama-foto").textContent = judul;
+      document.querySelector("#urutan").textContent =
+        String(indeks + 1).padStart(2, "0") + " / " + String(jumlah).padStart(2, "0");
+      pilihanFoto.forEach((item, i) => item.setAttribute("aria-pressed", String(i === indeks)));
+    }
+  }
+
+  pilihanFoto.forEach((tombol, i) => {
+    tombol.addEventListener("click", () => {
+      tampilkanFoto(i);
+      if (!fotoUtama) layarFoto.showModal();
+    });
+  });
+
+  if (fotoUtama) {
+    document.querySelector("#mundur").addEventListener("click", () => tampilkanFoto(indeks - 1));
+    document.querySelector("#maju").addEventListener("click", () => tampilkanFoto(indeks + 1));
+  }
+  document.querySelector("#kiri").addEventListener("click", () => tampilkanFoto(indeks - 1));
+  document.querySelector("#kanan").addEventListener("click", () => tampilkanFoto(indeks + 1));
+  layarFoto.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") tampilkanFoto(indeks - 1);
+    if (event.key === "ArrowRight") tampilkanFoto(indeks + 1);
+  });
+}
+
+// Dialog bawaan mengelola fokus dan mendukung tombol Escape.
+document.querySelectorAll("[data-buka]").forEach(tombol => {
+  tombol.addEventListener("click", () => {
+    document.getElementById(tombol.dataset.buka).showModal();
+  });
+});
+document.querySelectorAll("dialog").forEach(dialog => {
+  dialog.querySelector(".tutup").addEventListener("click", () => dialog.close());
+});
+
+// Ketersediaan dan filter di katalog
+const filter = document.querySelectorAll("[data-filter]");
+let kategori = "semua";
+function tampilkanKamar() {
+  const kosong = kamarKosong();
+  document.querySelectorAll("[data-sisa]").forEach(label => {
+    const sisa = kosong.filter(kamar => kamar[0] === label.dataset.sisa).length;
+    label.textContent = sisa ? sisa + " kamar tersedia" : "Penuh";
+    label.classList.toggle("penuh", sisa === 0);
+  });
+
+  let total = 0;
+  document.querySelectorAll("[data-tipe]").forEach(kartu => {
+    const kode = kartu.dataset.tipe;
+    const cocok = kategori === "semua" ||
+      (kategori === "hemat" && tipeKamar[kode].harga < 1000000) ||
+      (kategori === "dalam" && kode !== "A") ||
+      (kategori === "kosong" && kosong.some(kamar => kamar[0] === kode));
+    kartu.hidden = !cocok;
+    if (cocok) total++;
+  });
+
+  const hasil = document.querySelector("#hasil");
+  if (hasil) hasil.textContent = total ? total + " tipe kamar" : "Semua kamar sedang terisi.";
+}
+
+filter.forEach(tombol => {
+  tombol.addEventListener("click", () => {
+    kategori = tombol.dataset.filter;
+    filter.forEach(item => item.setAttribute("aria-pressed", String(item === tombol)));
+    tampilkanKamar();
+  });
+});
+
+window.addEventListener("pageshow", () => {
+  penghuni = bacaPenghuni();
+  tampilkanKamar();
+});
+window.addEventListener("storage", event => {
+  if (event.key === kunci || event.key === null) {
+    penghuni = bacaPenghuni();
+    tampilkanKamar();
+  }
+});
+tampilkanKamar();
+
+// Formulir hanya menyusun rencana, tanpa mengirim atau menyimpan identitas.
+const form = document.querySelector("#form-survei");
+if (form) {
+  const nama = form.querySelector("#nama");
+  const email = form.querySelector("#email");
+  const tanggal = form.querySelector("#tanggal");
+  const jam = form.querySelector("#jam");
+  const tipe = form.querySelector("#pilihan");
+  const pesan = form.querySelector("#pesan");
+  const galat = form.querySelector("#galat");
+  const hasil = document.querySelector("#hasil-survei");
+  const pilihan = new URLSearchParams(location.search).get("tipe");
+  if (Object.hasOwn(tipeKamar, pilihan)) tipe.value = pilihan;
+  // WITA adalah UTC+8 sepanjang tahun.
+  tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+
+  function beriGalat(input, teks) {
+    galat.textContent = teks;
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "galat");
+    input.focus();
+  }
+
+  function bersihkan() {
+    galat.textContent = "";
+    form.querySelectorAll("[aria-invalid]").forEach(input => {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    });
+  }
+
+  form.addEventListener("input", bersihkan);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    bersihkan();
+    if (nama.value.trim().length < 2) return beriGalat(nama, "Isi nama minimal dua karakter.");
+    if (!email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+      return beriGalat(email, "Masukkan email lengkap, misalnya nara@example.com.");
+    }
+    if (!tanggal.validity.valid) return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
+    if (!jam.value) return beriGalat(jam, "Pilih jam kunjungan.");
+    const waktu = new Date(tanggal.value + "T" + jam.value.replace(".", ":") + ":00+08:00");
+    if (waktu.getTime() <= Date.now()) return beriGalat(jam, "Jam sudah lewat. Pilih waktu lain.");
+    const hari = waktu.toLocaleDateString("id-ID", { dateStyle: "long", timeZone: "Asia/Makassar" });
+    const kamar = tipe.value === "semua" ? "semua tipe kamar" : "Kamar " + tipeKamar[tipe.value].nama;
+    document.querySelector("#ringkasan").textContent =
+      nama.value.trim() + " akan melihat " + kamar + " pada " + hari + " pukul " + jam.value +
+      " WITA. " + (pesan.value.trim() ? "Catatan kunjungan — " + pesan.value.trim() : "");
+    form.hidden = true;
+    hasil.hidden = false;
+    hasil.focus();
+  });
+  document.querySelector("#ubah").addEventListener("click", () => {
+    hasil.hidden = true;
+    form.hidden = false;
+    nama.focus();
+  });
+}
