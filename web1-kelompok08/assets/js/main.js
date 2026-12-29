@@ -139,8 +139,11 @@ if (form) {
   const hasil = document.querySelector("#hasil-survei");
   const pilihan = new URLSearchParams(location.search).get("tipe");
   if (Object.hasOwn(tipeKamar, pilihan)) tipe.value = pilihan;
-  // WITA adalah UTC+8 sepanjang tahun.
-  tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  function aturTanggalMinimum() {
+    // WITA adalah UTC+8 sepanjang tahun.
+    tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  }
+  aturTanggalMinimum();
 
   function beriGalat(input, teks) {
     galat.textContent = teks;
@@ -165,6 +168,7 @@ if (form) {
     if (!email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
       return beriGalat(email, "Masukkan email lengkap, misalnya nara@example.com.");
     }
+    aturTanggalMinimum();
     if (!tanggal.validity.valid) return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
     if (!jam.value) return beriGalat(jam, "Pilih jam kunjungan.");
     const waktu = new Date(tanggal.value + "T" + jam.value.replace(".", ":") + ":00+08:00");
