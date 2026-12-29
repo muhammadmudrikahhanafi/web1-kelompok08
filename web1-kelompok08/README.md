@@ -4,7 +4,7 @@ Bahan belajar Tugas Akhir Pemrograman Web 1 (TIF1303), kelas 3A, Kelompok 08, te
 
 ## Mulai dari sini
 
-1. Ekstrak ZIP. Buka folder **web1-kelompok08** di VS Code melalui **File → Open Folder**.
+1. Clone [repositori kelompok](https://github.com/muhammadmudrikahhanafi/web1-kelompok08) atau ekstrak ZIP. Di VS Code, buka folder yang langsung memuat `index.html`, `admin/` dan `assets/`. Pada hasil clone, folder itu berada di `web1-kelompok08/` di dalam repositori.
 2. Jalankan **Open with Live Server** pada `index.html`. Alternatif jika Python tersedia, jalankan `python -m http.server 8000 --bind 127.0.0.1` di folder ini lalu buka [Beranda lokal](http://127.0.0.1:8000/).
 3. Buka **Kamar & Harga**, pilih satu tipe, lalu coba survei. Tautan **Admin** ada di bawah setiap halaman publik. Dari dashboard pilih **Situs publik** untuk kembali.
 4. Tanpa server, berkas HTML juga dapat dibuka langsung untuk melihat tata letak. Gunakan alamat HTTP yang sama di semua tab agar perubahan data dibagikan antarhalaman. Semua aset termasuk Bootstrap dan font tersedia lokal.
@@ -18,7 +18,7 @@ Ini simulasi antarmuka. Tidak ada autentikasi, basis data, transaksi uang, atau 
 | [Beranda](index.html) | Enam foto dengan tombol perbesar dan panah, kartu kamar |
 | [Kamar & Harga](kamar.html) | Filter, detail, tabel harga, pilihan tipe otomatis ke survei |
 | [Tentang](tentang.html) | Galeri, denah kamar, audio jadwal survei dengan transkrip, aturan tinggal |
-| [Kontak](kontak.html) | Lokasi fiktif, validasi nama, email, tanggal dan jam WITA |
+| [Kontak](kontak.html) | Lokasi fiktif, sisa kamar sesuai pilihan tipe, validasi nama, email, tanggal dan jam WITA |
 | [Ringkasan](admin/index.html) | Kartu jumlah, grafik proporsi sewa, daftar tunggakan, denah interaktif |
 | [Data penghuni](admin/data.html) | Cari, filter, urutkan, tambah, ubah, hapus, peringatan, notifikasi sukses |
 | [Laporan](admin/laporan.html) | Total dan rincian per tipe kamar, cetak atau simpan PDF dari browser |
@@ -56,7 +56,7 @@ Cari “Bima” dan pilih “Belum lunas”. Uji penolakan nomor A01 yang terisi
 - [Proposal dua halaman](docs/proposal.pdf) dan [sumber yang dapat disunting](docs/proposal.html).
 - [Draf laporan](docs/laporan.pdf) dan [sumber yang dapat disunting](docs/laporan.html). Edit teks di VS Code, buka HTML dokumen, pilih Cetak → Simpan sebagai PDF, kertas A4, skala 100%, tanpa margin serta header/footer browser, cetak latar. Periksa pemenggalan halaman setelah mengedit.
 - [Logbook mingguan](docs/logbook.md), [panduan demo dan Git](docs/presentasi.md), [hasil pengujian](docs/pengujian.md).
-- Repositori dan GitHub Pages belum diterbitkan. Isi tautan nyata setelah publikasi. Bentuk alamat Pages adalah `https://NAMA-AKUN.github.io/web1-kelompok08/`.
+- GitHub Pages belum diverifikasi. Tambahkan tautan situs setelah memastikan halaman awal, navigasi dan aset dapat dibuka dari ponsel.
 - Tautan video YouTube belum tersedia. Tambahkan setelah kelompok merekam presentasi sendiri.
 
 ## Sumber dan lisensi
