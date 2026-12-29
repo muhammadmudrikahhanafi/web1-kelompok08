@@ -1,5 +1,24 @@
 # Pengujian lokal CR7kos
 
+## 29 Desember 2026 · Data penghuni dan survei
+
+Codex menjalankan pengujian otomatis di Chrome 159.0.8154.113 dengan data fiktif. Uji lintas halaman memakai salinan lokal gabungan `fitur/mudrikah-data` (6f6d98a) dan `fitur/mudrikah-survei` (310da2d). Kedua cabang tetap terpisah di Git. Bukti tampilan Data penghuni tersedia untuk [375 px](bukti/admin-data375.webp) dan [1280 px](bukti/admin-data1280.webp).
+
+| Langkah uji | Hasil |
+| --- | --- |
+| Cari “a02 angKasa Hemat” dan pilih Belum lunas, kemudian Lunas. Urutkan menurut sewa, lalu tekan Reset. | Hasil berubah dari 1 menjadi 0. Reset mengembalikan 8 baris dari A01 dan urutan kamar naik. |
+| Buka Tambah saat 8 kamar ditempati. Pilih A03 dan masukkan “DARa   Widuri”. | Delapan nomor terisi tidak dapat dipilih. Peringatan menunjukkan A01. Fokus kembali ke nama dan peringatan hilang saat nama diperbaiki. |
+| Pindahkan Bima dari A02 ke A03. Ubah menjadi Lunas di tampilan Belum lunas. | Fokus mengikuti tombol Ubah, lalu mengarah ke Reset saat baris tidak lagi sesuai filter. |
+| Pada dialog Hapus tekan Enter. Buka kembali, tekan Tab lalu Enter. | Pertama kali penghapusan batal. Setelah konfirmasi, baris dihapus dan tetap hilang sesudah halaman dimuat ulang. |
+| Isi B05, C03, A04 dan A03, lalu muat ulang. Hapus penghuni A03. | Jumlah kamar kosong berubah dari 4 ke 0, lalu 1. Tombol Tambah nonaktif ketika penuh dan aktif kembali setelah penghapusan. |
+| Tambah penghuni dari tab kedua saat formulir tambah, ubah atau hapus masih terbuka di tab pertama. | Peringatan muncul dan isian tetap terlihat. Tombol Simpan atau Ya, hapus nonaktif hingga formulir dibuka lagi. |
+| Buka Kontak dan admin pada alamat yang sama. Isi semua kamar, lalu kosongkan B05. | Informasi survei berubah dari penuh menjadi satu kamar Nyaman tersedia. Setelah pergantian hari WITA, tanggal kemarin ditolak. |
+| Periksa Beranda, Kontak dan Data penghuni pada 375, 768 dan 1280 px. | Tidak ada gulir horizontal halaman atau galat Console selama uji. Nu HTML Checker lokal 26.12.22 tidak melaporkan kesalahan atau peringatan pada ketiga halaman. |
+
+Uji ini belum mencakup empat halaman milik rekan, GitHub Pages, perangkat fisik, atau penilaian sejawat. Skor Lighthouse di bawah berasal dari prototipe lama.
+
+## 25 Desember 2026 · Prototipe awal
+
 Pada 25 Desember 2026, pengujian otomatis dijalankan di Chrome 159.0.8154.113 melalui HTTP lokal. Hasil ini berlaku untuk prototipe. Ulangi setelah tim menyunting proyek dan menerbitkannya di GitHub Pages.
 
 | Pemeriksaan | Hasil yang diamati |
