@@ -16,7 +16,7 @@ document.addEventListener("keydown", event => {
   }
 });
 document.addEventListener("click", event => {
-  if (!event.target.closest("nav")) bukaMenu(false);
+  if (!event.target.closest("nav") || event.target.closest("#navigasi a")) bukaMenu(false);
 });
 
 // Beranda dan Tentang menggunakan urutan foto yang sama dengan tombol di HTML.
