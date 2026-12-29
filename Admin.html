@@ -1,594 +1,950 @@
 
 <!DOCTYPE html>
-<html lang="id" data-bs-theme="light">
-
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Pengurus Kamar | CR7kos</title>
 
-    <meta name="description" content="Dashboard Admin CR7kos">
+<style>
+:root {
+    --navy: #172b4d;
+    --blue: #2563eb;
+    --bg: #f4f7fc;
+    --text: #263449;
+    --muted: #64748b;
+    --border: #e5eaf2;
+    --green: #16a34a;
+    --red: #dc2626;
+}
 
-    <title>Dashboard Admin | CR7kos</title>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-    <link rel="icon" href="../assets/img/logo.svg">
-    <link rel="stylesheet" href="vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="css/admin.css">
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+}
 
-    <script src="vendor/bootstrap.bundle.min.js" defer></script>
-    <script src="../assets/js/kos.js" defer></script>
-    <script src="js/data.js" defer></script>
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: var(--navy);
+    color: white;
+    padding: 25px 18px;
+}
 
-    <style>
-        :root {
-            --navy: #172b4d;
-            --blue: #2563eb;
-            --background: #f5f7fb;
-            --border: #e8edf4;
-        }
+.brand {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
 
-        body {
-            background: var(--background);
-            font-family: Arial, sans-serif;
-            color: #263449;
-        }
+.brand span {
+    color: #60a5fa;
+}
 
-        /* NAVBAR */
-        .navbar {
-            height: 72px;
-            background: white;
-        }
+.sidebar p {
+    color: #9fb0ca;
+    font-size: 12px;
+    margin: 25px 10px 12px;
+}
 
-        .merek {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--navy);
-            font-size: 22px;
-            font-weight: bold;
-        }
+.sidebar a {
+    display: block;
+    color: #dbeafe;
+    padding: 13px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
 
-        .merek span span {
-            color: var(--blue);
-        }
+.sidebar a:hover,
+.sidebar a.active {
+    background: #29456f;
+    color: white;
+}
 
-        .avatar {
-            display: grid;
-            place-items: center;
-            width: 38px;
-            height: 38px;
-            background: #e8efff;
-            color: var(--blue);
-            border-radius: 50%;
-            font-weight: bold;
-        }
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
 
-        /* LAYOUT */
-        .rangka {
-            display: flex;
-            min-height: calc(100vh - 72px);
-        }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
 
-        #sidebar {
-            width: 240px;
-            flex-shrink: 0;
-            background: white;
-            border-right: 1px solid var(--border);
-            padding: 25px 18px;
-        }
+.topbar h1 {
+    color: var(--navy);
+    font-size: 25px;
+    margin: 0;
+}
 
-        #sidebar .nav {
-            gap: 9px;
-        }
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+}
 
-        #sidebar .nav-link {
-            color: #64748b;
-            padding: 13px 15px;
-            border-radius: 9px;
-            font-size: 14px;
-        }
+.admin {
+    background: white;
+    padding: 12px 17px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+}
 
-        #sidebar .nav-link:hover {
-            background: #f0f5ff;
-            color: var(--blue);
-        }
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
 
-        #sidebar .nav-link.active {
-            background: var(--navy);
-            color: white;
-        }
+.stat {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid var(--border);
+}
 
-        main {
-            flex: 1;
-            min-width: 0;
-        }
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 12px;
+}
 
-        /* JUDUL */
-        .judul h1 {
-            color: var(--navy);
-            font-size: 27px;
-            font-weight: bold;
-        }
+.stat h2 {
+    font-size: 28px;
+    color: var(--navy);
+    margin: 0;
+}
 
-        .judul p {
-            color: #8491a5;
-            font-size: 14px;
-        }
+.stat small {
+    color: var(--muted);
+    font-size: 12px;
+}
 
-        /* CARD */
-        .card {
-            border: 1px solid var(--border);
-            border-radius: 13px;
-            background: white;
-            box-shadow: 0 3px 12px rgba(23, 43, 77, 0.035);
-        }
+.panel {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
 
-        .angka {
-            transition: 0.2s;
-        }
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
 
-        .angka:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 7px 18px rgba(23, 43, 77, 0.08);
-        }
+.panel-header h2 {
+    font-size: 19px;
+    color: var(--navy);
+    margin: 0;
+}
 
-        .angka .card-body {
-            padding: 21px;
-        }
+.btn {
+    border: none;
+    background: var(--navy);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
 
-        .ikon-kartu {
-            width: 43px;
-            height: 43px;
-            display: grid;
-            place-items: center;
-            border-radius: 10px;
-            font-size: 21px;
-            margin-bottom: 17px;
-        }
+.btn:hover {
+    background: var(--blue);
+}
 
-        .ikon-biru {
-            background: #e8efff;
-            color: #2563eb;
-        }
+.btn-blue {
+    background: var(--blue);
+}
 
-        .ikon-hijau {
-            background: #e5f7ec;
-            color: #16a34a;
-        }
+.btn-red {
+    background: var(--red);
+}
 
-        .ikon-ungu {
-            background: #f0eaff;
-            color: #7c3aed;
-        }
+.btn-gray {
+    background: #64748b;
+}
 
-        .ikon-kuning {
-            background: #fff5db;
-            color: #d97706;
-        }
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
 
-        .angka h2 {
-            font-size: 27px;
-            font-weight: bold;
-            color: var(--navy);
-            margin: 0;
-        }
+input, select, textarea {
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    outline: none;
+    background: white;
+    color: var(--text);
+}
 
-        .angka p {
-            font-size: 13px;
-            color: #8491a5;
-            margin-bottom: 8px;
-        }
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+}
 
-        /* PEMBAYARAN */
-        .donat {
-            width: 125px;
-            height: 125px;
-        }
+.search {
+    flex: 1;
+    min-width: 180px;
+}
 
-        .donat text {
-            font-size: 18px;
-            font-weight: bold;
-        }
+.table-wrap {
+    overflow-x: auto;
+}
 
-        .nominal h4,
-        .nominal h5 {
-            color: var(--navy);
-            font-weight: bold;
-        }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
 
-        .tautan {
-            color: var(--blue);
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-        }
+th {
+    background: #f5f7fb;
+    color: var(--navy);
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 12px;
+}
 
-        .tautan:hover {
-            text-decoration: underline;
-        }
+td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
 
-        /* TOMBOL */
-        .btn-primary {
-            background: var(--navy);
-            border-color: var(--navy);
-            border-radius: 8px;
-            padding: 10px 17px;
-        }
+.room {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 180px;
+}
 
-        .btn-primary:hover {
-            background: var(--blue);
-            border-color: var(--blue);
-        }
+.room img {
+    width: 65px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #e5eaf2;
+}
 
-        /* FOOTER */
-        footer {
-            color: #94a3b8;
-            border-top: 1px solid var(--border);
-        }
+.room strong {
+    color: var(--navy);
+}
 
-        /* RESPONSIVE */
-        @media (max-width: 991px) {
-            .rangka {
-                display: block;
-            }
+.room small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
 
-            #sidebar {
-                width: 280px;
-            }
-        }
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
 
-        @media (max-width: 576px) {
-            .judul h1 {
-                font-size: 23px;
-            }
+.tersedia {
+    background: #dcfce7;
+    color: #15803d;
+}
 
-            .angka .card-body {
-                padding: 15px;
-            }
+.terisi {
+    background: #fee2e2;
+    color: #b91c1c;
+}
 
-            .angka h2 {
-                font-size: 23px;
-            }
+.maintenance {
+    background: #fef3c7;
+    color: #92400e;
+}
 
-            .donat {
-                width: 105px;
-                height: 105px;
-            }
-        }
+.actions {
+    display: flex;
+    gap: 6px;
+}
 
-        /* MODE GELAP */
-        [data-bs-theme="dark"] body,
-        [data-bs-theme="dark"] main {
-            background: #111827;
-            color: #f1f5f9;
-        }
+.actions button {
+    padding: 7px 10px;
+    font-size: 11px;
+}
 
-        [data-bs-theme="dark"] .navbar,
-        [data-bs-theme="dark"] #sidebar,
-        [data-bs-theme="dark"] .card {
-            background: #1f2937;
-            color: #f1f5f9;
-            border-color: #374151;
-        }
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
 
-        [data-bs-theme="dark"] .judul h1,
-        [data-bs-theme="dark"] .angka h2,
-        [data-bs-theme="dark"] .nominal h4,
-        [data-bs-theme="dark"] .nominal h5 {
-            color: #f1f5f9;
-        }
-    </style>
+/* MODAL */
+
+dialog {
+    width: min(500px, calc(100% - 25px));
+    border: none;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 15px 50px #172b4d33;
+}
+
+dialog::backdrop {
+    background: #0f172a99;
+}
+
+dialog h2 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+footer {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 7px;
+    }
+
+    .brand {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 3px;
+    }
+
+    .sidebar a::first-letter {
+        font-size: 18px;
+    }
+
+    .sidebar p {
+        display: none;
+    }
+
+    .main {
+        margin-left: 65px;
+        padding: 18px 12px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .stat h2 {
+        font-size: 22px;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .admin {
+        display: none;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar sticky-top border-bottom px-3 px-md-4">
+<!-- SIDEBAR -->
+<aside class="sidebar">
 
-        <button class="alat d-lg-none"
-            type="button"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#sidebar"
-            aria-label="Buka menu">
-            ☰
-        </button>
+    <div class="brand">CR7<span>kos</span></div>
 
-        <a href="index.html" class="merek">
-            <img src="../assets/img/logo.svg" width="40" height="40" alt="">
-            <span>CR7<span>kos</span></span>
-        </a>
+    <p>MENU UTAMA</p>
 
-        <div class="ms-auto d-flex align-items-center gap-3">
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+    <a href="#kamar">▣ Data Kamar</a>
+    <a href="#laporan">▤ Laporan</a>
 
-            <a href="data.html?status=belum"
-                class="alat text-decoration-none"
-                id="lonceng"
-                aria-label="Pembayaran belum lunas">
-                🔔
-                <span class="badge rounded-pill" id="jumlah-belum"></span>
-            </a>
+    <p>LAINNYA</p>
 
-            <div class="dropdown">
+    <a href="../kamar.html">⌂ Website Utama</a>
 
-                <button class="btn btn-light d-flex align-items-center gap-2"
-                    data-bs-toggle="dropdown">
+</aside>
 
-                    <span class="avatar">C7</span>
-                    <span class="d-none d-sm-inline">Admin Kos</span>
+<!-- MAIN -->
+<main class="main">
 
-                </button>
+    <header class="topbar">
+        <div>
+            <h1>Dashboard Admin</h1>
+            <p>Pengelolaan kamar kos CR7kos</p>
+        </div>
 
-                <ul class="dropdown-menu dropdown-menu-end">
-
-                    <li>
-                        <button class="dropdown-item" id="tema" type="button">
-                            Mode gelap
-                        </button>
-                    </li>
-
-                    <li>
-                        <a href="../index.html" class="dropdown-item">
-                            Situs publik
-                        </a>
-                    </li>
-
-                </ul>
-            </div>
-
+        <div class="admin">
+            👤 Administrator
         </div>
     </header>
 
-    <div class="rangka">
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="stats">
+
+        <div class="stat">
+            <p>Total Kamar</p>
+            <h2 id="total">0</h2>
+            <small>Seluruh kamar</small>
+        </div>
 
-        <!-- SIDEBAR -->
-        <aside class="offcanvas-lg offcanvas-start"
-            tabindex="-1"
-            id="sidebar">
+        <div class="stat">
+            <p>Kamar Tersedia</p>
+            <h2 id="available">0</h2>
+            <small>Siap disewakan</small>
+        </div>
 
-            <div class="offcanvas-header">
-                <h5>Menu Navigasi</h5>
+        <div class="stat">
+            <p>Kamar Terisi</p>
+            <h2 id="occupied">0</h2>
+            <small>Sedang ditempati</small>
+        </div>
 
-                <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="offcanvas">
-                </button>
-            </div>
-
-            <div class="offcanvas-body">
-
-                <nav class="nav nav-pills flex-column">
-
-                    <p class="text-secondary small fw-bold px-3 mt-2">
-                        MENU UTAMA
-                    </p>
-
-                    <a href="index.html" class="nav-link active">
-                        ▦ &nbsp; Ringkasan
-                    </a>
-
-                    <a href="data.html" class="nav-link">
-                        👥 &nbsp; Data Penghuni
-                    </a>
-
-                    <a href="laporan.html" class="nav-link">
-                        📊 &nbsp; Laporan
-                    </a>
-
-                    <hr>
-
-                    <a href="../index.html" class="nav-link">
-                        ↗ &nbsp; Situs Publik
-                    </a>
-
-                </nav>
-            </div>
-        </aside>
-
-        <!-- KONTEN UTAMA -->
-        <main class="container-fluid p-3 p-md-4 p-xl-5" id="utama">
-
-            <!-- JUDUL -->
-            <div class="judul d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-
-                <div>
-                    <h1 class="mb-1">Ringkasan</h1>
-                    <p class="mb-0">
-                        Selamat datang di dashboard admin CR7kos.
-                    </p>
-                </div>
-
-                <a href="data.html" class="btn btn-primary">
-                    + Kelola Penghuni
-                </a>
-
-            </div>
-
-            <p class="alert alert-warning" id="penyimpanan" hidden>
-                Penyimpanan browser tidak tersedia.
-            </p>
-
-            <!-- STATISTIK -->
-            <div class="row g-3 mb-4">
-
-                <div class="col-6 col-xl-3">
-                    <section class="card angka h-100">
-                        <div class="card-body">
-
-                            <div class="ikon-kartu ikon-biru">▤</div>
-
-                            <p>Total Kamar</p>
-                            <h2 id="total">0</h2>
-
-                        </div>
-                    </section>
-                </div>
-
-                <div class="col-6 col-xl-3">
-                    <section class="card angka h-100">
-                        <div class="card-body">
-
-                            <div class="ikon-kartu ikon-hijau">♙</div>
-
-                            <p>Kamar Terisi</p>
-                            <h2 id="isi">0</h2>
-
-                        </div>
-                    </section>
-                </div>
-
-                <div class="col-6 col-xl-3">
-                    <section class="card angka h-100">
-                        <div class="card-body">
-
-                            <div class="ikon-kartu ikon-ungu">⌂</div>
-
-                            <p>Kamar Kosong</p>
-                            <h2 id="kosong">0</h2>
-
-                        </div>
-                    </section>
-                </div>
-
-                <div class="col-6 col-xl-3">
-                    <section class="card angka h-100">
-                        <div class="card-body">
-
-                            <div class="ikon-kartu ikon-kuning">◷</div>
-
-                            <p>Belum Lunas</p>
-                            <h2 id="belum">0</h2>
-
-                        </div>
-                    </section>
-                </div>
-
-            </div>
-
-            <!-- PEMBAYARAN DAN TAGIHAN -->
-            <div class="row g-4 mb-4">
-
-                <div class="col-lg-7">
-
-                    <section class="card h-100">
-                        <div class="card-body p-4">
-
-                            <h5 class="fw-bold mb-4">
-                                Pembayaran Sewa
-                            </h5>
-
-                            <div class="d-flex align-items-center gap-4 flex-wrap">
-
-                                <svg class="donat" viewBox="0 0 120 120"
-                                    role="img"
-                                    aria-labelledby="ket-grafik">
-
-                                    <title id="ket-grafik">
-                                        Persentase sewa yang diterima
-                                    </title>
-
-                                    <circle cx="60" cy="60" r="50"
-                                        fill="none"
-                                        stroke="var(--lintasan)"
-                                        stroke-width="12"/>
-
-                                    <circle id="busur"
-                                        cx="60" cy="60" r="50"
-                                        fill="none"
-                                        stroke="var(--warna)"
-                                        stroke-width="12"
-                                        transform="rotate(-90 60 60)"
-                                        stroke-dasharray="0 315"/>
-
-                                    <text id="persen"
-                                        x="60" y="66"
-                                        text-anchor="middle"
-                                        fill="currentColor">
-                                        0%
-                                    </text>
-
-                                </svg>
-
-                                <div class="nominal">
-
-                                    <p class="text-secondary small mb-1">
-                                        Sudah Diterima
-                                    </p>
-
-                                    <h4 id="diterima">Rp0</h4>
-
-                                    <p class="text-secondary small mb-1">
-                                        Belum Dibayar
-                                    </p>
-
-                                    <h5 id="sisa">Rp0</h5>
-
-                                </div>
-
-                            </div>
-
-                            <a href="laporan.html" class="tautan d-inline-block mt-3">
-                                Lihat laporan →
-                            </a>
-
-                        </div>
-                    </section>
-
-                </div>
-
-                <div class="col-lg-5">
-
-                    <section class="card h-100">
-                        <div class="card-body p-4">
-
-                            <h5 class="fw-bold mb-3">
-                                Tagihan Belum Lunas
-                            </h5>
-
-                            <ul class="list-group list-group-flush mb-3"
-                                id="tagihan">
-                            </ul>
-
-                            <a href="data.html?status=belum" class="tautan">
-                                Lihat semua tagihan →
-                            </a>
-
-                        </div>
-                    </section>
-
-                </div>
-
-            </div>
-
-            <!-- KETERSEDIAAN KAMAR -->
-            <section class="card mb-4">
-
-                <div class="card-body p-4">
-
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-
-                        <h5 class="fw-bold mb-0">
-                            Ketersediaan Kamar
-                        </h5>
-
+        <div class="stat">
+            <p>Perlu Perawatan</p>
+            <h2 id="repair">0</h2>
+            <small>Kamar maintenance</small>
+        </div>
+
+    </section>
+
+    <!-- DATA KAMAR -->
+    <section class="panel" id="kamar">
+
+        <div class="panel-header">
+            <h2>Manajemen Data Kamar</h2>
+
+            <button class="btn" onclick="openAdd()">
+                + Tambah Kamar
+            </button>
+        </div>
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="search"
+                class="search"
+                placeholder="Cari nama atau tipe kamar..."
+            >
+
+            <select id="filter">
+                <option value="semua">Semua Status</option>
+                <option value="Tersedia">Tersedia</option>
+                <option value="Terisi">Terisi</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Kamar</th>
+                        <th>Tipe</th>
+                        <th>Harga / Bulan</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roomList"></tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- LAPORAN -->
+    <section class="panel" id="laporan">
+
+        <div class="panel-header">
+            <h2>Ringkasan Pengelolaan</h2>
+            <button class="btn btn-blue" onclick="exportCSV()">
+                Unduh Laporan CSV
+            </button>
+        </div>
+
+        <p style="color:#64748b;font-size:13px">
+            Laporan berisi daftar kamar, harga sewa, tipe, dan status
+            terbaru berdasarkan data yang tersimpan di browser.
+        </p>
+
+        <div id="summary" style="font-size:14px;line-height:2"></div>
+
+    </section>
+
+    <footer>
+        © 2026 CR7kos · Admin Pengurus Kamar
+    </footer>
+
+</main>
+
+<!-- FORM TAMBAH / EDIT -->
+<dialog id="roomDialog">
+
+    <h2 id="dialogTitle">Tambah Kamar</h2>
+
+    <form id="roomForm">
+
+        <input type="hidden" id="roomId">
+
+        <div class="form-group">
+            <label>Nama Kamar</label>
+            <input id="roomName" required placeholder="Contoh: Kamar Hemat">
+        </div>
+
+        <div class="form-group">
+            <label>Tipe Kamar</label>
+            <select id="roomType" required>
+                <option value="Hemat">Hemat</option>
+                <option value="Nyaman">Nyaman</option>
+                <option value="Lega">Lega</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Harga Sewa per Bulan (Rp)</label>
+            <input type="number" id="roomPrice" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Ukuran Kamar</label>
+            <input id="roomSize" required placeholder="Contoh: 3 x 3 m">
+        </div>
+
+        <div class="form-group">
+            <label>Fasilitas</label>
+            <textarea id="roomFacility" rows="3" required
+            placeholder="Contoh: Kasur, Wi-Fi, lemari"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Foto Kamar</label>
+            <select id="roomImage">
+                <option value="hemat.webp">Foto Hemat</option>
+                <option value="nyaman.webp">Foto Nyaman</option>
+                <option value="lega.webp">Foto Lega</option>
+                <option value="gedung.webp">Foto Gedung</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Status Kamar</label>
+            <select id="roomStatus">
+                <option value="Tersedia">Tersedia</option>
+                <option value="Terisi">Terisi</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-gray"
+                onclick="roomDialog.close()">Batal</button>
+
+            <button type="submit" class="btn btn-blue">
+                Simpan Kamar
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<script>
+
+// DATA AWAL KAMAR
+const defaultRooms = [
+    {
+        id: 1,
+        name: "Kamar Hemat",
+        type: "Hemat",
+        price: 650000,
+        size: "3 x 3 m",
+        facility: "Kasur lantai, Wi-Fi, kamar mandi luar",
+        image: "hemat.webp",
+        status: "Tersedia"
+    },
+    {
+        id: 2,
+        name: "Kamar Nyaman",
+        type: "Nyaman",
+        price: 900000,
+        size: "3 x 4 m",
+        facility: "Kasur tunggal, lemari, kamar mandi dalam",
+        image: "nyaman.webp",
+        status: "Terisi"
+    },
+    {
+        id: 3,
+        name: "Kamar Lega",
+        type: "Lega",
+        price: 1250000,
+        size: "4 x 4 m",
+        facility: "Kasur ganda, TV, kamar mandi dalam",
+        image: "lega.webp",
+        status: "Tersedia"
+    }
+];
+
+// PENYIMPANAN DATA
+let rooms;
+
+try {
+    const saved = localStorage.getItem("cr7kos_rooms");
+    rooms = saved ? JSON.parse(saved) : defaultRooms;
+    if (!Array.isArray(rooms)) rooms = defaultRooms;
+} catch (error) {
+    rooms = defaultRooms;
+}
+
+function saveData() {
+    localStorage.setItem("cr7kos_rooms", JSON.stringify(rooms));
+}
+
+// FORMAT RUPIAH
+function rupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(number);
+}
+
+// AMANKAN TEKS HTML
+function safe(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+// TAMPILKAN DATA
+function renderRooms() {
+
+    const list = document.getElementById("roomList");
+    const keyword = document.getElementById("search").value.toLowerCase();
+    const status = document.getElementById("filter").value;
+
+    const filtered = rooms.filter(room => {
+        const matchSearch =
+            room.name.toLowerCase().includes(keyword) ||
+            room.type.toLowerCase().includes(keyword);
+
+        const matchStatus =
+            status === "semua" || room.status === status;
+
+        return matchSearch && matchStatus;
+    });
+
+    list.innerHTML = "";
+
+    if (filtered.length === 0) {
+        list.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Data kamar tidak ditemukan.
+                </td>
+            </tr>
+        `;
+    }
+
+    filtered.forEach(room => {
+
+        const tr = document.createElement("tr");
+
+        const statusClass = {
+            Tersedia: "tersedia",
+            Terisi: "terisi",
+            Maintenance: "maintenance"
+        }[room.status];
+
+        const image = [
+            "hemat.webp",
+            "nyaman.webp",
+            "lega.webp",
+            "gedung.webp"
+        ].includes(room.image) ? room.image : "hemat.webp";
+
+        tr.innerHTML = `
+            <td>
+                <div class="room">
+                    <img src="../assets/img/${image}" alt="">
+                    <div>
+                        <strong>${safe(room.name)}</strong>
+                        <small>${safe(room.size)}</small>
                     </div>
-
-                    <p class="text-secondary small">
-                        Pilih nomor kamar untuk melihat penghuni atau menambahkan data.
-                    </p>
-
-                    <div id="denah"></div>
-
                 </div>
+            </td>
 
-            </section>
+            <td>${safe(room.type)}</td>
 
-            <!-- FOOTER -->
-            <footer class="pt-3 small">
-                CR7kos · Simulasi Pengelolaan Kos · Kelompok 08
-            </footer>
+            <td>${rupiah(room.price)}</td>
 
-        </main>
-    </div>
+            <td>
+                <span class="status ${statusClass}">
+                    ${safe(room.status)}
+                </span>
+            </td>
+
+            <td>
+                <div class="actions">
+                    <button class="btn btn-blue"
+                        onclick="editRoom(${room.id})">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-red"
+                        onclick="deleteRoom(${room.id})">
+                        Hapus
+                    </button>
+                </div>
+            </td>
+        `;
+
+        list.appendChild(tr);
+    });
+
+    updateDashboard();
+}
+
+// DASHBOARD
+function updateDashboard() {
+
+    const total = rooms.length;
+    const available = rooms.filter(r => r.status === "Tersedia").length;
+    const occupied = rooms.filter(r => r.status === "Terisi").length;
+    const repair = rooms.filter(r => r.status === "Maintenance").length;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("available").textContent = available;
+    document.getElementById("occupied").textContent = occupied;
+    document.getElementById("repair").textContent = repair;
+
+    document.getElementById("summary").innerHTML = `
+        Total seluruh kamar: <strong>${total}</strong><br>
+        Kamar tersedia: <strong>${available}</strong><br>
+        Kamar terisi: <strong>${occupied}</strong><br>
+        Kamar maintenance: <strong>${repair}</strong>
+    `;
+}
+
+// TAMBAH KAMAR
+function openAdd() {
+
+    document.getElementById("roomForm").reset();
+    document.getElementById("roomId").value = "";
+    document.getElementById("dialogTitle").textContent = "Tambah Kamar";
+
+    roomDialog.showModal();
+}
+
+// EDIT KAMAR
+function editRoom(id) {
+
+    const room = rooms.find(r => r.id === id);
+    if (!room) return;
+
+    document.getElementById("roomId").value = room.id;
+    document.getElementById("roomName").value = room.name;
+    document.getElementById("roomType").value = room.type;
+    document.getElementById("roomPrice").value = room.price;
+    document.getElementById("roomSize").value = room.size;
+    document.getElementById("roomFacility").value = room.facility;
+    document.getElementById("roomImage").value = room.image;
+    document.getElementById("roomStatus").value = room.status;
+
+    document.getElementById("dialogTitle").textContent = "Edit Data Kamar";
+
+    roomDialog.showModal();
+}
+
+// SIMPAN DATA
+document.getElementById("roomForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const id = document.getElementById("roomId").value;
+
+    const data = {
+        name: document.getElementById("roomName").value.trim(),
+        type: document.getElementById("roomType").value,
+        price: Number(document.getElementById("roomPrice").value),
+        size: document.getElementById("roomSize").value.trim(),
+        facility: document.getElementById("roomFacility").value.trim(),
+        image: document.getElementById("roomImage").value,
+        status: document.getElementById("roomStatus").value
+    };
+
+    if (!data.name || !data.size || !data.facility ||
+        !Number.isFinite(data.price) || data.price < 0) {
+        alert("Periksa kembali data kamar.");
+        return;
+    }
+
+    if (id) {
+
+        const index = rooms.findIndex(r => r.id === Number(id));
+
+        if (index !== -1) {
+            rooms[index] = {
+                ...rooms[index],
+                ...data
+            };
+        }
+
+    } else {
+
+        data.id = rooms.length
+            ? Math.max(...rooms.map(r => r.id)) + 1
+            : 1;
+
+        rooms.push(data);
+    }
+
+    saveData();
+    renderRooms();
+    roomDialog.close();
+
+    alert("Data kamar berhasil disimpan!");
+});
+
+// HAPUS KAMAR
+function deleteRoom(id) {
+
+    const room = rooms.find(r => r.id === id);
+    if (!room) return;
+
+    if (confirm(`Yakin ingin menghapus ${room.name}?`)) {
+
+        rooms = rooms.filter(r => r.id !== id);
+
+        saveData();
+        renderRooms();
+
+        alert("Data kamar berhasil dihapus.");
+    }
+}
+
+// PENCARIAN
+document.getElementById("search").addEventListener("input", renderRooms);
+
+// FILTER
+document.getElementById("filter").addEventListener("change", renderRooms);
+
+// DOWNLOAD LAPORAN CSV
+function exportCSV() {
+
+    const rows = [
+        ["Nama Kamar", "Tipe", "Harga", "Ukuran", "Fasilitas", "Status"]
+    ];
+
+    rooms.forEach(r => {
+        rows.push([
+            r.name,
+            r.type,
+            r.price,
+            r.size,
+            r.facility,
+            r.status
+        ]);
+    });
+
+    const csv = rows.map(row =>
+        row.map(value =>
+            '"' + String(value).replace(/"/g, '""') + '"'
+        ).join(",")
+    ).join("\r\n");
+
+    const blob = new Blob(["\uFEFF" + csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "laporan-kamar-cr7kos.csv";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+// TAMPILKAN DATA AWAL
+renderRooms();
+
+</script>
 
 </body>
 </html>
