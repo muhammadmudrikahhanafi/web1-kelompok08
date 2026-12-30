@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Ringkasan pengelolaan kamar dan penghuni CR7kos.">
+
+    <title>Ringkasan | Admin CR7kos</title>
+
+    <!-- LOGO -->
+    <link rel="icon" href="../assets/img/logo.svg">
+
+    <!-- BOOTSTRAP LOKAL -->
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+
+    <!-- CSS ADMIN KELOMPOK -->
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="../assets/js/kos.js" defer></script>
+    <script src="js/data.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- LINK AKSESIBILITAS -->
+    <a class="visually-hidden-focusable p-2" href="#utama">
+        Lewati navigasi
+    </a>
+
+
+    <!-- NAVBAR ATAS -->
+    <header class="navbar navbar-expand-lg sticky-top border-bottom bg-body">
+
+        <div class="container-fluid px-3 px-md-4">
+
+            <!-- TOMBOL SIDEBAR MOBILE -->
+            <button
+                class="alat d-lg-none"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#sidebar"
+                aria-controls="sidebar"
+                aria-label="Buka navigasi"
+            >
+                ☰
+            </button>
+
+
+            <!-- BRAND -->
+            <a class="merek" href="index.html">
+
+                <img
+                    src="../assets/img/logo.svg"
+                    alt="Logo CR7kos"
+                    width="40"
+                    height="40"
+                >
+
+                <span>CR7<span>kos</span></span>
+
+            </a>
+
+
+            <!-- MENU PENGHUNI -->
+            <a
+                href="data.html"
+                class="btn btn-outline-primary btn-sm ms-auto me-2 order-lg-2"
+            >
+                Data Penghuni
+            </a>
+
+
+            <!-- NOTIFIKASI BELUM LUNAS -->
+            <a
+                class="alat me-2 posisi-bel order-lg-2"
+                href="data.html?status=belum"
+                id="lonceng"
+                aria-label="Pembayaran belum lunas"
+            >
+
+                <span aria-hidden="true">♧</span>
+
+                <span
+                    class="badge rounded-pill"
+                    id="jumlah-belum"
+                ></span>
+
+            </a>
+
+
+            <!-- MENU AKUN -->
+            <button
+                class="alat d-lg-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#akun"
+                aria-expanded="false"
+                aria-controls="akun"
+                aria-label="Menu akun"
+            >
+                <span class="avatar">C7</span>
+            </button>
+
+
+            <div
+                class="collapse navbar-collapse order-lg-3"
+                id="akun"
+            >
+
+                <div class="navbar-nav align-items-lg-center">
+
+                    <div class="nav-item dropdown">
+
+                        <button
+                            class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+
+                            <span class="avatar d-none d-lg-grid">
+                                C7
+                            </span>
+
+                            Admin Kos
+
+                        </button>
+
+
+                        <ul class="dropdown-menu dropdown-menu-lg-end">
+
+                            <!-- TOMBOL TEMA -->
+                            <li>
+
+                                <button
+                                    class="dropdown-item"
+                                    id="tema"
+                                    type="button"
+                                >
+
+                                    <span>Mode gelap</span>
+
+                                </button>
+
+                            </li>
+
+
+                            <li>
+                                <a
+                                    class="dropdown-item"
+                                    href="../index.html"
+                                >
+                                    Situs publik
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- BAGIAN DASHBOARD -->
+    <div class="rangka">
+
+
+        <!-- SIDEBAR -->
+        <aside
+            class="offcanvas-lg offcanvas-start"
+            tabindex="-1"
+            id="sidebar"
+            aria-label="Navigasi dashboard"
+        >
+
+            <div class="offcanvas-header">
+
+                <strong>Menu Admin CR7kos</strong>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#sidebar"
+                    aria-label="Tutup navigasi"
+                ></button>
+
+            </div>
+
+
+            <div class="offcanvas-body">
+
+                <nav
+                    class="nav nav-pills flex-column"
+                    aria-label="Menu utama"
+                >
+
+                    <p class="small text-uppercase text-secondary fw-bold">
+                        Menu Utama
+                    </p>
+
+
+                    <!-- RINGKASAN AKTIF -->
+                    <a
+                        href="index.html"
+                        class="nav-link active"
+                        aria-current="page"
+                    >
+
+                        Ringkasan
+
+                    </a>
+
+
+                    <!-- DATA PENGHUNI -->
+                    <a
+                        href="data.html"
+                        class="nav-link"
+                    >
+
+                        Data Penghuni
+
+                    </a>
+
+
+                    <!-- LAPORAN -->
+                    <a
+                        href="laporan.html"
+                        class="nav-link"
+                    >
+
+                        Laporan
+
+                    </a>
+
+
+                    <hr>
+
+
+                    <a
+                        href="../index.html"
+                        class="nav-link"
+                    >
+
+                        Situs Publik
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- KONTEN UTAMA -->
+        <main
+            class="container-fluid p-3 p-md-4 p-xl-4"
+            id="utama"
+        >
+
+
+            <!-- JUDUL HALAMAN -->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+
+                <div>
+
+                    <h1 class="fw-bold mb-2">
+                        Ringkasan
+                    </h1>
+
+                    <p class="periode mb-0 text-body-secondary">
+                        Ringkasan data kamar dan pembayaran CR7kos.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="data.html"
+                    class="btn btn-primary"
+                >
+                    Kelola Penghuni
+                </a>
+
+            </div>
+
+
+
+            <!-- PERINGATAN PENYIMPANAN -->
+            <p
+                class="alert alert-warning"
+                id="penyimpanan"
+                hidden
+            >
+
+                Penyimpanan browser tidak tersedia.
+                Perubahan hanya berlaku di halaman ini.
+
+            </p>
+
+
+
+            <!-- STATISTIK -->
+            <section class="mb-4">
+
+                <h2 class="h4 fw-bold mb-3">
+                    Statistik Kamar dan Penghuni
+                </h2>
+
+
+                <div class="row g-3">
+
+
+                    <!-- TOTAL KAMAR -->
+                    <div class="col-6 col-xl-3">
+
+                        <article class="card h-100">
+
+                            <div class="card-body">
+
+                                <p class="text-body-secondary mb-2">
+                                    Total Kamar
+                                </p>
+
+                                <p
+                                    class="display-6 fw-bold mb-1"
+                                    id="total"
+                                >
+                                    0
+                                </p>
+
+                                <small class="text-body-secondary">
+                                    Seluruh kamar CR7kos
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+
+                    <!-- KAMAR TERISI -->
+                    <div class="col-6 col-xl-3">
+
+                        <article class="card h-100">
+
+                            <div class="card-body">
+
+                                <p class="text-body-secondary mb-2">
+                                    Kamar Terisi
+                                </p>
+
+                                <p
+                                    class="display-6 fw-bold mb-1"
+                                    id="isi"
+                                >
+                                    0
+                                </p>
+
+                                <small class="text-body-secondary">
+                                    Kamar sedang ditempati
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+
+                    <!-- KAMAR KOSONG -->
+                    <div class="col-6 col-xl-3">
+
+                        <article class="card h-100">
+
+                            <div class="card-body">
+
+                                <p class="text-body-secondary mb-2">
+                                    Kamar Kosong
+                                </p>
+
+                                <p
+                                    class="display-6 fw-bold mb-1"
+                                    id="kosong"
+                                >
+                                    0
+                                </p>
+
+                                <small class="text-body-secondary">
+                                    Kamar tersedia
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+
+                    <!-- BELUM LUNAS -->
+                    <div class="col-6 col-xl-3">
+
+                        <article class="card h-100">
+
+                            <div class="card-body">
+
+                                <p class="text-body-secondary mb-2">
+                                    Belum Lunas
+                                </p>
+
+                                <p
+                                    class="display-6 fw-bold mb-1"
+                                    id="belum"
+                                >
+                                    0
+                                </p>
+
+                                <small class="text-body-secondary">
+                                    Penghuni belum membayar lunas
+                                </small>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RINGKASAN PEMBAYARAN -->
+            <section class="card mb-4">
+
+                <div class="card-body">
+
+                    <h2 class="h4 fw-bold mb-4">
+                        Ringkasan Pembayaran
+                    </h2>
+
+
+                    <div class="row g-4 align-items-center">
+
+
+                        <!-- GRAFIK -->
+                        <div class="col-12 col-md-4 text-center">
+
+                            <div class="position-relative d-inline-flex align-items-center justify-content-center">
+
+                                <svg
+                                    viewBox="0 0 120 120"
+                                    width="160"
+                                    height="160"
+                                    role="img"
+                                    aria-label="Persentase pembayaran diterima"
+                                >
+
+                                    <circle
+                                        cx="60"
+                                        cy="60"
+                                        r="50"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-opacity="0.12"
+                                        stroke-width="9"
+                                    ></circle>
+
+                                    <circle
+                                        id="busur"
+                                        cx="60"
+                                        cy="60"
+                                        r="50"
+                                        fill="none"
+                                        stroke="#2563eb"
+                                        stroke-width="9"
+                                        stroke-linecap="round"
+                                        transform="rotate(-90 60 60)"
+                                        stroke-dasharray="0 314.16"
+                                    ></circle>
+
+                                </svg>
+
+
+                                <div class="position-absolute text-center">
+
+                                    <p
+                                        class="h3 fw-bold mb-0"
+                                        id="persen"
+                                    >
+                                        0%
+                                    </p>
+
+                                    <small class="text-body-secondary">
+                                        Terbayar
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <p
+                                class="small text-body-secondary mt-2"
+                                id="ket-grafik"
+                            >
+                                Persentase pembayaran penghuni.
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- RINCIAN NOMINAL -->
+                        <div class="col-12 col-md-8">
+
+                            <div class="row g-3">
+
+
+                                <div class="col-12">
+
+                                    <p class="text-body-secondary mb-1">
+                                        Total Tagihan
+                                    </p>
+
+                                    <p
+                                        class="h4 fw-bold mb-0"
+                                        id="nilai"
+                                    >
+                                        Rp0
+                                    </p>
+
+                                </div>
+
+
+                                <div class="col-12 col-sm-6">
+
+                                    <p class="text-body-secondary mb-1">
+                                        Sudah Diterima
+                                    </p>
+
+                                    <p
+                                        class="h5 fw-bold mb-0"
+                                        id="diterima"
+                                    >
+                                        Rp0
+                                    </p>
+
+                                </div>
+
+
+                                <div class="col-12 col-sm-6">
+
+                                    <p class="text-body-secondary mb-1">
+                                        Belum Dibayar
+                                    </p>
+
+                                    <p
+                                        class="h5 fw-bold mb-0"
+                                        id="sisa"
+                                    >
+                                        Rp0
+                                    </p>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- DAFTAR TUNGGAKAN -->
+            <section class="card mb-4">
+
+                <div class="card-body">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+                        <h2 class="h4 fw-bold mb-0">
+                            Daftar Pembayaran Belum Lunas
+                        </h2>
+
+                        <a
+                            href="data.html?status=belum"
+                            class="btn btn-outline-primary btn-sm"
+                        >
+                            Lihat Data Penghuni
+                        </a>
+
+                    </div>
+
+
+                    <ul
+                        class="list-group list-group-flush"
+                        id="tagihan"
+                    >
+
+                        <li class="list-group-item">
+                            Memuat data pembayaran...
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- KETERSEDIAAN KAMAR -->
+            <section class="card mb-4">
+
+                <div class="card-body">
+
+                    <h2 class="h4 fw-bold mb-3">
+                        Ketersediaan Kamar
+                    </h2>
+
+
+                    <p class="text-body-secondary">
+
+                        Keterangan kode tipe kamar CR7kos:
+
+                    </p>
+
+
+                    <!-- KETERANGAN TIPE -->
+                    <div class="row g-3 mb-3">
+
+
+                        <div class="col-12 col-md-4">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <h3 class="h5 fw-bold mb-1">
+                                    A = Hemat
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Tipe kamar Hemat.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="col-12 col-md-4">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <h3 class="h5 fw-bold mb-1">
+                                    B = Nyaman
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Tipe kamar Nyaman.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="col-12 col-md-4">
+
+                            <div class="border rounded p-3 h-100">
+
+                                <h3 class="h5 fw-bold mb-1">
+                                    C = Lega
+                                </h3>
+
+                                <p class="small text-body-secondary mb-0">
+                                    Tipe kamar Lega.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- CONTOH KODE -->
+                    <div class="alert alert-info">
+
+                        <strong>Contoh kode kamar:</strong>
+
+                        B05 berarti kamar tipe Nyaman nomor 05.
+
+                    </div>
+
+
+
+                    <!-- DENAH KAMAR OTOMATIS -->
+                    <h3 class="h5 fw-bold mt-4 mb-3">
+                        Denah Status Kamar
+                    </h3>
+
+                    <p class="small text-body-secondary">
+                        Pilih nomor kamar untuk melihat status
+                        atau membuka formulir penghuni.
+                    </p>
+
+
+                    <div
+                        id="denah"
+                        class="overflow-auto"
+                        aria-label="Denah ketersediaan kamar"
+                    >
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+            <footer class="mt-auto pt-4 small text-body-secondary">
+
+                CR7kos · Simulasi pengelolaan kos · Kelompok 08
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+</body>
+</html>

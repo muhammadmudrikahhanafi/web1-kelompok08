@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Bandingkan harga, fasilitas, dan jumlah kamar CR7kos.">
+
+    <title>Kamar & Harga | CR7kos</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="assets/img/logo.svg">
+
+    <!-- CSS MILIK KELOMPOK -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- JAVASCRIPT MILIK KELOMPOK -->
+    <script src="assets/js/kos.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <header class="kepala">
+        <div class="wadah baris">
+
+            <a class="merek" href="index.html">
+                <img
+                    src="assets/img/logo.svg"
+                    width="40"
+                    height="40"
+                    alt="Logo CR7kos"
+                >
+                <span>CR7<span>kos</span></span>
+            </a>
+
+            <nav aria-label="Navigasi utama">
+
+                <button
+                    id="menu"
+                    type="button"
+                    aria-label="Buka menu"
+                    aria-controls="navigasi"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <div id="navigasi">
+                    <a href="index.html">Beranda</a>
+
+                    <a
+                        href="kamar.html"
+                        aria-current="page"
+                    >
+                        Kamar & Harga
+                    </a>
+
+                    <a href="tentang.html">Tentang</a>
+
+                    <a href="kontak.html">Kontak</a>
+                </div>
+
+            </nav>
+
+            <a class="tombol survei" href="kontak.html#survei">
+                Jadwalkan survei
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- DAFTAR KAMAR -->
+        <section
+            class="wadah bagian"
+            aria-labelledby="judul-kamar"
+        >
+
+            <h1 id="judul-kamar">Kamar & Harga</h1>
+
+            <p class="ringkas">
+                Temukan kamar yang sesuai dengan kebutuhan
+                dan anggaranmu di CR7kos.
+            </p>
+
+
+            <!-- FILTER KAMAR -->
+            <div class="baris alat-filter">
+
+                <div class="filter">
+
+                    <button
+                        type="button"
+                        class="aktif"
+                        data-filter="semua"
+                    >
+                        Semua
+                    </button>
+
+                    <button
+                        type="button"
+                        data-filter="hemat"
+                    >
+                        Di bawah Rp1 juta
+                    </button>
+
+                    <button
+                        type="button"
+                        data-filter="luar"
+                    >
+                        Kamar mandi luar
+                    </button>
+
+                    <button
+                        type="button"
+                        data-filter="dalam"
+                    >
+                        Kamar mandi dalam
+                    </button>
+
+                    <button
+                        type="button"
+                        data-filter="kosong"
+                    >
+                        Tersedia
+                    </button>
+
+                </div>
+
+                <p
+                    id="hasil"
+                    role="status"
+                    aria-live="polite"
+                >
+                    3 tipe kamar ditemukan
+                </p>
+
+            </div>
+
+
+            <!-- KARTU KAMAR -->
+            <div class="kisi">
+
+                <!-- KAMAR HEMAT -->
+                <article
+                    class="kartu"
+                    data-tipe="A"
+                    data-harga="650000"
+                    data-mandi="luar"
+                >
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/hemat.jpg"
+                            alt="Foto kamar tipe Hemat CR7kos"
+                            width="800"
+                            height="600"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h2>Kamar Hemat</h2>
+
+                        <p class="fitur">
+                            3 × 3 m · Kamar mandi luar
+                        </p>
+
+                        <p class="harga">
+                            <strong>Rp650.000</strong> / bulan
+                        </p>
+
+                        <p class="fitur">
+                            Sisa kamar:
+                            <strong data-sisa>—</strong>
+                        </p>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-A"
+                        >
+                            Lihat Detail
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- KAMAR NYAMAN -->
+                <article
+                    class="kartu"
+                    data-tipe="B"
+                    data-harga="900000"
+                    data-mandi="dalam"
+                >
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/nyaman.jpg"
+                            alt="Foto kamar tipe Nyaman CR7kos"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h2>Kamar Nyaman</h2>
+
+                        <p class="fitur">
+                            3 × 4 m · Kamar mandi dalam
+                        </p>
+
+                        <p class="harga">
+                            <strong>Rp900.000</strong> / bulan
+                        </p>
+
+                        <p class="fitur">
+                            Sisa kamar:
+                            <strong data-sisa>—</strong>
+                        </p>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-B"
+                        >
+                            Lihat Detail
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- KAMAR LEGA -->
+                <article
+                    class="kartu"
+                    data-tipe="C"
+                    data-harga="1250000"
+                    data-mandi="dalam"
+                >
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/lega.jpg"
+                            alt="Foto kamar tipe Lega CR7kos"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h2>Kamar Lega</h2>
+
+                        <p class="fitur">
+                            4 × 4 m · Kamar mandi dalam
+                        </p>
+
+                        <p class="harga">
+                            <strong>Rp1.250.000</strong> / bulan
+                        </p>
+
+                        <p class="fitur">
+                            Sisa kamar:
+                            <strong data-sisa>—</strong>
+                        </p>
+
+                        <button
+                            type="button"
+                            class="detail"
+                            data-buka="detail-C"
+                        >
+                            Lihat Detail
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- GALERI FOTO -->
+        <section
+            class="wadah bagian"
+            aria-labelledby="judul-galeri"
+        >
+
+            <h2 id="judul-galeri">Galeri Kos</h2>
+
+            <p class="ringkas">
+                Lihat fasilitas dan lingkungan CR7kos.
+            </p>
+
+            <div class="kisi">
+
+                <!-- GEDUNG -->
+                <article class="kartu">
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/gedung.jpg"
+                            alt="Gedung dan lingkungan CR7kos"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h3>Gedung Kos</h3>
+
+                        <p class="fitur">
+                            Tampilan lingkungan kos.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- KAMAR MANDI -->
+                <article class="kartu">
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/mandi.jpg"
+                            alt="Fasilitas kamar mandi CR7kos"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h3>Kamar Mandi</h3>
+
+                        <p class="fitur">
+                            Fasilitas kamar mandi.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- DAPUR -->
+                <article class="kartu">
+
+                    <div class="foto">
+
+                        <img
+                            src="assets/img/dapur.jpg"
+                            alt="Fasilitas dapur CR7kos"
+                            width="800"
+                            height="600"
+                            loading="lazy"
+                        >
+
+                    </div>
+
+                    <div class="isi-kartu">
+
+                        <h3>Dapur</h3>
+
+                        <p class="fitur">
+                            Fasilitas dapur kos.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERBANDINGAN HARGA -->
+        <section
+            class="wadah pembanding"
+            id="harga"
+            aria-labelledby="judul-harga"
+        >
+
+            <h2 id="judul-harga">
+                Perbandingan Kamar
+            </h2>
+
+            <table>
+
+                <caption>
+                    Tarif bulanan untuk satu penghuni per kamar
+                </caption>
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Fasilitas</th>
+
+                        <th scope="col">Hemat</th>
+
+                        <th scope="col">Nyaman</th>
+
+                        <th scope="col">Lega</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <th scope="row">Luas kamar</th>
+
+                        <td>9 m²</td>
+
+                        <td>12 m²</td>
+
+                        <td>16 m²</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Kasur</th>
+
+                        <td>Lantai</td>
+
+                        <td>Tunggal</td>
+
+                        <td>Ganda</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Kamar mandi</th>
+
+                        <td>Luar</td>
+
+                        <td>Dalam</td>
+
+                        <td>Dalam</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Televisi</th>
+
+                        <td>Tidak</td>
+
+                        <td>Tidak</td>
+
+                        <td>Ya</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <th scope="row">Harga sewa</th>
+
+                        <td>Rp650.000</td>
+
+                        <td>Rp900.000</td>
+
+                        <td>Rp1.250.000</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="ringkas">
+
+                Semua tipe sudah termasuk Wi-Fi dan air.
+                Listrik dibayar sesuai pemakaian.
+
+            </p>
+
+            <a
+                class="tombol"
+                href="kontak.html#survei"
+            >
+                Jadwalkan survei →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- DETAIL KAMAR A -->
+    <dialog
+        id="detail-A"
+        aria-labelledby="judul-detail-A"
+    >
+
+        <button
+            type="button"
+            class="tutup"
+            data-tutup
+            aria-label="Tutup detail kamar"
+        >
+            ✕
+        </button>
+
+        <div class="rincian">
+
+            <img
+                src="assets/img/hemat.jpg"
+                alt="Kamar Hemat CR7kos"
+                width="800"
+                height="600"
+                loading="lazy"
+            >
+
+            <div class="isi">
+
+                <h2 id="judul-detail-A">
+                    Kamar Hemat
+                </h2>
+
+                <p class="harga">
+                    <strong>Rp650.000</strong> / bulan
+                </p>
+
+                <p>
+                    Pilihan ekonomis dengan kasur lantai
+                    dan kamar mandi bersama.
+                </p>
+
+                <ul>
+
+                    <li>Ukuran 3 × 3 m</li>
+
+                    <li>Kasur lantai</li>
+
+                    <li>Kamar mandi luar</li>
+
+                    <li>Wi-Fi dan air termasuk</li>
+
+                    <li>Listrik sesuai pemakaian</li>
+
+                </ul>
+
+                <a
+                    class="tombol"
+                    href="kontak.html?tipe=A#survei"
+                >
+                    Jadwalkan survei
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- DETAIL KAMAR B -->
+    <dialog
+        id="detail-B"
+        aria-labelledby="judul-detail-B"
+    >
+
+        <button
+            type="button"
+            class="tutup"
+            data-tutup
+            aria-label="Tutup detail kamar"
+        >
+            ✕
+        </button>
+
+        <div class="rincian">
+
+            <img
+                src="assets/img/nyaman.jpg"
+                alt="Kamar Nyaman CR7kos"
+                width="800"
+                height="600"
+                loading="lazy"
+            >
+
+            <div class="isi">
+
+                <h2 id="judul-detail-B">
+                    Kamar Nyaman
+                </h2>
+
+                <p class="harga">
+                    <strong>Rp900.000</strong> / bulan
+                </p>
+
+                <p>
+                    Kamar dengan meja belajar, lemari,
+                    dan kamar mandi pribadi.
+                </p>
+
+                <ul>
+
+                    <li>Ukuran 3 × 4 m</li>
+
+                    <li>Kasur tunggal</li>
+
+                    <li>Kamar mandi dalam</li>
+
+                    <li>Wi-Fi dan air termasuk</li>
+
+                    <li>Listrik sesuai pemakaian</li>
+
+                </ul>
+
+                <a
+                    class="tombol"
+                    href="kontak.html?tipe=B#survei"
+                >
+                    Jadwalkan survei
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- DETAIL KAMAR C -->
+    <dialog
+        id="detail-C"
+        aria-labelledby="judul-detail-C"
+    >
+
+        <button
+            type="button"
+            class="tutup"
+            data-tutup
+            aria-label="Tutup detail kamar"
+        >
+            ✕
+        </button>
+
+        <div class="rincian">
+
+            <img
+                src="assets/img/lega.jpg"
+                alt="Kamar Lega CR7kos"
+                width="800"
+                height="600"
+                loading="lazy"
+            >
+
+            <div class="isi">
+
+                <h2 id="judul-detail-C">
+                    Kamar Lega
+                </h2>
+
+                <p class="harga">
+                    <strong>Rp1.250.000</strong> / bulan
+                </p>
+
+                <p>
+                    Kamar lebih luas dengan kasur ganda,
+                    televisi, dan kamar mandi pribadi.
+                </p>
+
+                <ul>
+
+                    <li>Ukuran 4 × 4 m</li>
+
+                    <li>Kasur ganda</li>
+
+                    <li>Kamar mandi dalam</li>
+
+                    <li>Wi-Fi dan air termasuk</li>
+
+                    <li>Listrik sesuai pemakaian</li>
+
+                </ul>
+
+                <a
+                    class="tombol"
+                    href="kontak.html?tipe=C#survei"
+                >
+                    Jadwalkan survei
+                </a>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="wadah baris">
+
+            <a class="merek" href="index.html">
+
+                <img
+                    src="assets/img/logo.svg"
+                    width="40"
+                    height="40"
+                    alt="Logo CR7kos"
+                >
+
+                <span>CR7<span>kos</span></span>
+
+            </a>
+
+            <p>
+                © 2026 CR7kos · Proyek fiktif Kelompok 08
+            </p>
+
+            <a href="admin/index.html">
+                Admin →
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
