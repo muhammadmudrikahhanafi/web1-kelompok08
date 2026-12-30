@@ -1,9 +1,14 @@
 
-// Navigasi ponsel
+// =========================================
+// 1. NAVIGASI PONSEL
+// =========================================
+
 const menu = document.querySelector("#menu");
 const navigasi = document.querySelector("#navigasi");
 
 function bukaMenu(buka) {
+  if (!menu || !navigasi) return;
+
   navigasi.classList.toggle("terbuka", buka);
   menu.setAttribute("aria-expanded", String(buka));
   menu.setAttribute("aria-label", buka ? "Tutup menu" : "Buka menu");
@@ -26,79 +31,94 @@ if (menu && navigasi) {
   });
 }
 
-// Beranda dan Tentang menggunakan urutan foto yang sama dengan tombol di HTML.
+
+// =========================================
+// 2. GALERI FOTO
+// =========================================
+
 const pilihanFoto = document.querySelectorAll(".pilih-foto");
 const layarFoto = document.querySelector("#foto-utuh");
 
 if (layarFoto) {
   const fotoUtama = document.querySelector("#utama-foto");
   const fotoBesar = layarFoto.querySelector("img");
-  const jumlah = pilihanFoto.length;
+  const keterangan = document.querySelector("#keterangan");
+  const namaFoto = document.querySelector("#nama-foto");
+  const urutan = document.querySelector("#urutan");
+
   let indeks = 0;
+  const jumlah = pilihanFoto.length;
 
   function salinFoto(tujuan, sumber) {
+    if (!tujuan || !sumber) return;
+
     tujuan.src = sumber.getAttribute("src");
     tujuan.alt = sumber.alt;
   }
 
   function tampilkanFoto(nomor) {
-    if (jumlah === 0) return;
+    if (!jumlah) return;
 
-    // Setelah foto terakhir, kembali ke foto pertama dan sebaliknya.
     indeks = (nomor + jumlah) % jumlah;
 
     const tombol = pilihanFoto[indeks];
     const sumber = tombol.querySelector("img");
-    const judul = tombol.dataset.judul;
+
+    if (!sumber) return;
+
+    const judul = tombol.dataset.judul || sumber.alt;
 
     salinFoto(fotoBesar, sumber);
-    document.querySelector("#keterangan").textContent = judul;
+
+    if (keterangan) keterangan.textContent = judul;
 
     if (fotoUtama) {
       salinFoto(fotoUtama, sumber);
-      document.querySelector("#nama-foto").textContent = judul;
-      document.querySelector("#urutan").textContent =
-        String(indeks + 1).padStart(2, "0") +
-        " / " +
-        String(jumlah).padStart(2, "0");
 
-      pilihanFoto.forEach((item, i) => {
-        item.setAttribute("aria-pressed", String(i === indeks));
-      });
+      if (namaFoto) namaFoto.textContent = judul;
+
+      if (urutan) {
+        urutan.textContent =
+          String(indeks + 1).padStart(2, "0") +
+          " / " +
+          String(jumlah).padStart(2, "0");
+      }
     }
+
+    pilihanFoto.forEach((item, i) => {
+      item.setAttribute("aria-pressed", String(i === indeks));
+    });
   }
 
   pilihanFoto.forEach((tombol, i) => {
     tombol.addEventListener("click", () => {
       tampilkanFoto(i);
 
-      if (!fotoUtama) layarFoto.showModal();
+      if (!fotoUtama && !layarFoto.open) {
+        layarFoto.showModal();
+      }
     });
   });
 
-  if (fotoUtama) {
-    document.querySelector("#mundur").addEventListener("click", () => {
-      tampilkanFoto(indeks - 1);
-    });
-
-    document.querySelector("#maju").addEventListener("click", () => {
-      tampilkanFoto(indeks + 1);
-    });
-  }
-
+  const tombolMundur = document.querySelector("#mundur");
+  const tombolMaju = document.querySelector("#maju");
   const tombolKiri = document.querySelector("#kiri");
   const tombolKanan = document.querySelector("#kanan");
 
+  if (tombolMundur) {
+    tombolMundur.addEventListener("click", () => tampilkanFoto(indeks - 1));
+  }
+
+  if (tombolMaju) {
+    tombolMaju.addEventListener("click", () => tampilkanFoto(indeks + 1));
+  }
+
   if (tombolKiri) {
-    tombolKiri.addEventListener("click", () => {
-      tampilkanFoto(indeks - 1);
-    });
+    tombolKiri.addEventListener("click", () => tampilkanFoto(indeks - 1));
   }
 
   if (tombolKanan) {
-    tombolKanan.addEventListener("click", () => {
-      tampilkanFoto(indeks + 1);
-    });
+    tombolKanan.addEventListener("click", () => tampilkanFoto(indeks + 1));
   }
 
   layarFoto.addEventListener("keydown", event => {
@@ -107,12 +127,16 @@ if (layarFoto) {
   });
 }
 
-// Dialog bawaan mengelola fokus dan mendukung tombol Escape.
+
+// =========================================
+// 3. DIALOG / POPUP
+// =========================================
+
 document.querySelectorAll("[data-buka]").forEach(tombol => {
   tombol.addEventListener("click", () => {
     const dialog = document.getElementById(tombol.dataset.buka);
 
-    if (dialog) dialog.showModal();
+    if (dialog && !dialog.open) dialog.showModal();
   });
 });
 
@@ -124,7 +148,11 @@ document.querySelectorAll("dialog").forEach(dialog => {
   }
 });
 
-// Ketersediaan dan filter di katalog
+
+// =========================================
+// 4. FILTER DAN KETERSEDIAAN KAMAR
+// =========================================
+
 const filter = document.querySelectorAll("[data-filter]");
 let kategori = "semua";
 
@@ -136,10 +164,7 @@ function tampilkanKamar() {
       kamar => kamar[0] === label.dataset.sisa
     ).length;
 
-    label.textContent = sisa
-      ? sisa + " kamar tersedia"
-      : "Penuh";
-
+    label.textContent = sisa ? sisa + " kamar tersedia" : "Penuh";
     label.classList.toggle("penuh", sisa === 0);
   });
 
@@ -148,11 +173,11 @@ function tampilkanKamar() {
   document.querySelectorAll("[data-tipe]").forEach(kartu => {
     const kode = kartu.dataset.tipe;
 
-    const cocok = kategori === "semua" ||
+    const cocok =
+      kategori === "semua" ||
       (kategori === "hemat" && tipeKamar[kode].harga < 1000000) ||
       (kategori === "dalam" && kode !== "A") ||
-      (kategori === "kosong" &&
-        kosong.some(kamar => kamar[0] === kode));
+      (kategori === "kosong" && kosong.some(kamar => kamar[0] === kode));
 
     kartu.hidden = !cocok;
 
@@ -194,7 +219,11 @@ window.addEventListener("storage", event => {
 
 tampilkanKamar();
 
-// Formulir hanya menyusun rencana, tanpa mengirim atau menyimpan identitas.
+
+// =========================================
+// 5. FORMULIR SURVEI
+// =========================================
+
 const form = document.querySelector("#form-survei");
 
 if (form) {
@@ -213,7 +242,6 @@ if (form) {
     tipe.value = pilihan;
   }
 
-  // WITA adalah UTC+8 sepanjang tahun.
   tanggal.min = new Date(Date.now() + 8 * 3600000)
     .toISOString()
     .slice(0, 10);
@@ -248,17 +276,11 @@ if (form) {
       !email.validity.valid ||
       !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)
     ) {
-      return beriGalat(
-        email,
-        "Masukkan email lengkap, misalnya nara@example.com."
-      );
+      return beriGalat(email, "Masukkan email lengkap, misalnya nara@example.com.");
     }
 
     if (!tanggal.validity.valid) {
-      return beriGalat(
-        tanggal,
-        "Pilih tanggal hari ini atau setelahnya."
-      );
+      return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
     }
 
     if (!jam.value) {
@@ -266,8 +288,7 @@ if (form) {
     }
 
     const waktu = new Date(
-      tanggal.value +
-      "T" +
+      tanggal.value + "T" +
       jam.value.replace(".", ":") +
       ":00+08:00"
     );
@@ -294,11 +315,9 @@ if (form) {
       " pukul " +
       jam.value +
       " WITA. " +
-      (
-        pesan.value.trim()
-          ? "Catatan kunjungan — " + pesan.value.trim()
-          : ""
-      );
+      (pesan.value.trim()
+        ? "Catatan kunjungan — " + pesan.value.trim()
+        : "");
 
     form.hidden = true;
     hasil.hidden = false;
@@ -316,12 +335,20 @@ if (form) {
   }
 }
 
-// Tombol untuk membuka dan menutup semua aturan tinggal.
+
+// =========================================
+// 6. BUKA / TUTUP SEMUA ATURAN
+// =========================================
+
 const ruleButton = document.querySelector("#toggleRules");
 
-const rules = [
-  ...document.querySelectorAll("#aturan-tinggal details")
-];
+const rulesContainer =
+  document.querySelector("#daftar-aturan") ||
+  document.querySelector("#aturan-tinggal");
+
+const rules = rulesContainer
+  ? [...rulesContainer.querySelectorAll("details")]
+  : [];
 
 if (ruleButton && rules.length) {
   function syncButton() {
@@ -331,10 +358,7 @@ if (ruleButton && rules.length) {
       ? "Tutup semua aturan"
       : "Buka semua aturan";
 
-    ruleButton.setAttribute(
-      "aria-expanded",
-      String(semuaTerbuka)
-    );
+    ruleButton.setAttribute("aria-expanded", String(semuaTerbuka));
   }
 
   ruleButton.addEventListener("click", () => {
