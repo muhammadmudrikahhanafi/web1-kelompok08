@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Profil, fasilitas, galeri, dan aturan tinggal CR7kos.">
+
+  <title>Tentang CR7kos | Kos Mahasiswa</title>
+
+  <link rel="icon" href="assets/img/logo.svg">
+
+  <link
+    rel="preload"
+    as="font"
+    type="font/woff2"
+    href="assets/fonts/jakarta.woff2"
+    crossorigin
+  >
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/kos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+  <a href="#utama" class="lewati">Lewati navigasi</a>
+
+  <header class="kepala">
+    <div class="wadah baris">
+      <a class="merek" href="index.html">
+        <img
+          src="assets/img/logo.svg"
+          alt=""
+          width="40"
+          height="40"
+        >
+        <span>CR7<span>kos</span></span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <button
+          id="menu"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navigasi"
+        >
+          <svg
+            class="ikon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+
+        <div id="navigasi">
+          <a href="index.html">Beranda</a>
+          <a href="kamar.html">Kamar & Harga</a>
+          <a href="tentang.html" aria-current="page">Tentang</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+      </nav>
+
+      <a class="tombol survei" href="kontak.html#survei">
+        Jadwalkan survei
+      </a>
+    </div>
+  </header>
+
+  <main id="utama">
+
+    <!-- Profil CR7kos -->
+    <section class="wadah bagian">
+      <p class="lokasi">PROFIL HUNIAN</p>
+
+      <h1>Tentang CR7kos</h1>
+
+      <p class="ringkas">
+        CR7kos merupakan hunian mahasiswa yang mengutamakan
+        kenyamanan, kebersihan, keamanan, dan suasana belajar
+        yang kondusif.
+      </p>
+    </section>
+
+    <!-- Visi dan misi -->
+    <section class="wadah bagian">
+      <h2>Visi Kami</h2>
+
+      <p>
+        Menjadi hunian mahasiswa yang nyaman, aman, tertib,
+        dan dapat dipercaya.
+      </p>
+
+      <h2>Misi Kami</h2>
+
+      <ul>
+        <li>Menjaga kebersihan dan fasilitas bersama.</li>
+        <li>
+          Memberikan informasi kamar dan biaya secara transparan.
+        </li>
+        <li>
+          Menciptakan lingkungan yang saling menghormati.
+        </li>
+        <li>
+          Mendukung kegiatan belajar dan aktivitas mahasiswa.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Galeri -->
+    <section class="wadah bagian" id="galeri">
+      <h2>Galeri CR7kos</h2>
+
+      <p>
+        Berikut beberapa foto fasilitas dan kamar CR7kos.
+      </p>
+
+      <div
+        class="miniatur"
+        role="group"
+        aria-label="Galeri foto"
+      >
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Gedung CR7kos"
+          aria-pressed="true"
+        >
+          <img
+            src="assets/img/gedung.jpg"
+            alt="Gedung CR7kos"
+            width="736"
+            height="1104"
+          >
+        </button>
+
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Kamar Hemat"
+          aria-pressed="false"
+        >
+          <img
+            src="assets/img/hemat.jpg"
+            alt="Kamar Hemat"
+            width="736"
+            height="1305"
+          >
+        </button>
+
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Kamar Nyaman"
+          aria-pressed="false"
+        >
+          <img
+            src="assets/img/nyaman.jpg"
+            alt="Kamar Nyaman"
+            width="736"
+            height="981"
+          >
+        </button>
+
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Kamar Lega"
+          aria-pressed="false"
+        >
+          <img
+            src="assets/img/lega.jpg"
+            alt="Kamar Lega"
+            width="736"
+            height="736"
+          >
+        </button>
+
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Kamar Mandi"
+          aria-pressed="false"
+        >
+          <img
+            src="assets/img/mandi.jpg"
+            alt="Kamar mandi"
+            width="720"
+            height="960"
+          >
+        </button>
+
+        <button
+          class="pilih-foto"
+          type="button"
+          data-judul="Dapur Bersama"
+          aria-pressed="false"
+        >
+          <img
+            src="assets/img/dapur.jpg"
+            alt="Dapur bersama"
+            width="736"
+            height="736"
+          >
+        </button>
+      </div>
+
+      <dialog
+        id="foto-utuh"
+        aria-label="Foto galeri ukuran penuh"
+      >
+        <button
+          class="bulat tutup"
+          type="button"
+          aria-label="Tutup foto"
+        >
+          ×
+        </button>
+
+        <img
+          src="assets/img/gedung.jpg"
+          alt="Foto CR7kos"
+        >
+
+        <div class="baris">
+          <button
+            class="bulat"
+            id="kiri"
+            type="button"
+            aria-label="Foto sebelumnya"
+          >
+            ‹
+          </button>
+
+          <span id="keterangan" aria-live="polite">
+            Gedung CR7kos
+          </span>
+
+          <button
+            class="bulat"
+            id="kanan"
+            type="button"
+            aria-label="Foto berikutnya"
+          >
+            ›
+          </button>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- Audio jadwal survei -->
+    <section class="wadah bagian">
+      <h2>Jadwal Survei Kamar</h2>
+
+      <p>
+        Dengarkan informasi jadwal survei kamar melalui audio berikut.
+      </p>
+
+      <audio controls preload="metadata">
+        <source
+          src="assets/media/jadwal.mp3"
+          type="audio/mpeg"
+        >
+        Browser Anda tidak mendukung pemutar audio.
+      </audio>
+
+      <h3>Transkrip Audio</h3>
+
+      <div class="transkrip">
+        <p>
+          Informasi jadwal survei CR7kos. Survei kamar dilayani
+          setiap hari Senin sampai Sabtu, pukul 09.00 sampai
+          16.00 WITA. Silakan menghubungi pengelola terlebih
+          dahulu untuk membuat janji. Harap datang tepat waktu
+          dan membawa identitas diri. Terima kasih.
+        </p>
+      </div>
+    </section>
+
+    <!-- Aturan tinggal -->
+    <section
+      class="wadah bagian"
+      id="aturan-tinggal"
+    >
+      <h2>Aturan Tinggal CR7kos</h2>
+
+      <p>
+        Setiap penghuni diharapkan menaati aturan berikut agar
+        lingkungan kos tetap nyaman.
+      </p>
+
+      <details>
+        <summary>1. Aturan Jam Bertamu</summary>
+
+        <p>
+          Tamu diperbolehkan berkunjung pukul 08.00–21.00 WITA.
+          Penghuni wajib memberi tahu pengelola dan menjaga
+          ketenangan lingkungan.
+        </p>
+      </details>
+
+      <details>
+        <summary>2. Kebersihan Fasilitas Bersama</summary>
+
+        <p>
+          Penghuni wajib membersihkan kembali dapur, area jemur,
+          dan ruang bersama setelah digunakan. Sampah harus
+          dibuang pada tempatnya.
+        </p>
+      </details>
+
+      <details>
+        <summary>3. Ketentuan Pembayaran Sewa</summary>
+
+        <p>
+          Pembayaran sewa dilakukan setiap awal periode bulanan
+          sesuai tarif kamar. Simpan bukti pembayaran dan
+          hubungi pengelola apabila mengalami kendala.
+        </p>
+      </details>
+
+      <button
+        class="tombol"
+        id="toggleRules"
+        type="button"
+        aria-expanded="false"
+      >
+        Buka semua aturan
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wadah baris">
+      <a class="merek" href="index.html">
+        <img
+          src="assets/img/logo.svg"
+          alt=""
+          width="40"
+          height="40"
+        >
+        <span>CR7<span>kos</span></span>
+      </a>
+
+      <span>
+        © 2026 CR7kos · Proyek Kelompok 08
+      </span>
+
+      <a href="admin/index.html">Admin</a>
+    </div>
+  </footer>
+</body>
+</html>
