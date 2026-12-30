@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laporan Website | CR7kos</title>
+
+    <link rel="icon" href="assets/img/logo.svg">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        :root {
+            --navy: #172b4d;
+            --biru: #2563eb;
+            --abu: #64748b;
+            --putih: #ffffff;
+            --latar: #f6f8fc;
+            --garis: #e8edf4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--latar);
+            color: #263449;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        .wadah {
+            width: min(1100px, calc(100% - 40px));
+            margin: auto;
+        }
+
+        /* HEADER */
+        .kepala {
+            background: var(--putih);
+            border-bottom: 1px solid var(--garis);
+        }
+
+        .kepala .baris {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .merek {
+            color: var(--navy);
+            font-size: 23px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .merek span {
+            color: var(--biru);
+        }
+
+        #navigasi {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        #navigasi a {
+            color: var(--abu);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #navigasi a:hover,
+        #navigasi a[aria-current="page"] {
+            color: var(--biru);
+        }
+
+        #menu {
+            display: none;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* JUDUL */
+        .judul {
+            background: var(--navy);
+            color: white;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .judul h1 {
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .judul p {
+            color: #dbeafe;
+            margin: 0;
+        }
+
+        /* ISI LAPORAN */
+        .laporan {
+            padding: 45px 0;
+        }
+
+        .isi-laporan {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--garis);
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(23, 43, 77, 0.04);
+        }
+
+        .isi-laporan h2 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--biru);
+            padding-left: 13px;
+        }
+
+        .isi-laporan p {
+            color: var(--abu);
+            text-align: justify;
+            margin-bottom: 12px;
+        }
+
+        .isi-laporan ul {
+            color: var(--abu);
+            padding-left: 25px;
+        }
+
+        .isi-laporan li {
+            margin-bottom: 8px;
+        }
+
+        /* KARTU FITUR */
+        .fitur {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kartu {
+            padding: 18px;
+            background: var(--latar);
+            border: 1px solid var(--garis);
+            border-radius: 10px;
+        }
+
+        .kartu h3 {
+            color: var(--biru);
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .kartu p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* DOKUMENTASI */
+        .dokumentasi {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dokumentasi img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--garis);
+        }
+
+        .keterangan {
+            text-align: center;
+            color: var(--abu);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* TOMBOL */
+        .tombol {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .tombol:hover {
+            background: var(--biru);
+        }
+
+        .aksi {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .kepala .baris {
+                flex-wrap: wrap;
+                padding: 15px 0;
+            }
+
+            #menu {
+                display: block;
+            }
+
+            #navigasi {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+                gap: 15px;
+                padding: 15px 0;
+            }
+
+            #navigasi.terbuka {
+                display: flex;
+            }
+
+            .judul h1 {
+                font-size: 27px;
+            }
+
+            .isi-laporan {
+                padding: 22px;
+            }
+
+            .fitur {
+                grid-template-columns: 1fr;
+            }
+
+            .dokumentasi {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dokumentasi {
+                grid-template-columns: 1fr;
+            }
+
+            .dokumentasi img {
+                height: 220px;
+            }
+        }
+
+        /* CETAK / PDF */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .kepala,
+            .aksi,
+            footer {
+                display: none;
+            }
+
+            .judul {
+                background: white;
+                color: var(--navy);
+                padding: 20px;
+            }
+
+            .judul p {
+                color: var(--abu);
+            }
+
+            .laporan {
+                padding: 10px 0;
+            }
+
+            .isi-laporan {
+                box-shadow: none;
+                break-inside: avoid;
+                border: 1px solid #ddd;
+            }
+
+            .dokumentasi img {
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="kepala">
+        <div class="wadah baris">
+
+            <a href="index.html" class="merek">
+                CR7<span>kos</span>
+            </a>
+
+            <button id="menu"
+                aria-label="Buka menu"
+                aria-expanded="false"
+                aria-controls="navigasi">
+                ☰
+            </button>
+
+            <nav id="navigasi">
+                <a href="index.html">Beranda</a>
+                <a href="kamar.html">Kamar & Harga</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="kontak.html">Kontak</a>
+                <a href="laporan.html" aria-current="page">Laporan</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- JUDUL -->
+    <section class="judul">
+        <h1>Laporan Pembuatan Website</h1>
+        <p>CR7kos - Website Informasi Kos Mahasiswa</p>
+    </section>
+
+    <!-- ISI LAPORAN -->
+    <main class="laporan">
+        <div class="wadah">
+
+            <!-- 1 -->
+            <section class="isi-laporan">
+                <h2>1. Pendahuluan</h2>
+
+                <p>
+                    Perkembangan teknologi informasi memberikan kemudahan
+                    dalam memperoleh berbagai informasi melalui internet.
+                    Salah satunya adalah informasi mengenai tempat tinggal
+                    atau kos bagi mahasiswa.
+                </p>
+
+                <p>
+                    CR7kos merupakan website informasi kos mahasiswa yang
+                    dibuat untuk membantu pengunjung mengetahui informasi
+                    kamar, harga sewa, fasilitas, dan lokasi kos dengan
+                    lebih mudah.
+                </p>
+            </section>
+
+            <!-- 2 -->
+            <section class="isi-laporan">
+                <h2>2. Tujuan Pembuatan Website</h2>
+
+                <ul>
+                    <li>Memperkenalkan informasi kos kepada masyarakat.</li>
+                    <li>Memudahkan calon penghuni melihat pilihan kamar.</li>
+                    <li>Memberikan informasi harga dan fasilitas kamar.</li>
+                    <li>Menyediakan sarana komunikasi antara pengunjung
+                        dan pengelola kos.</li>
+                    <li>Menerapkan pengetahuan HTML, CSS, dan JavaScript.</li>
+                </ul>
+            </section>
+
+            <!-- 3 -->
+            <section class="isi-laporan">
+                <h2>3. Manfaat Website</h2>
+
+                <p>
+                    Website CR7kos memiliki manfaat bagi calon penghuni
+                    maupun pengelola kos. Pengunjung dapat melihat informasi
+                    kamar tanpa harus datang langsung ke lokasi.
+                </p>
+
+                <p>
+                    Pengelola juga dapat menggunakan website sebagai media
+                    informasi dan promosi agar kos lebih mudah dikenal.
+                </p>
+            </section>
+
+            <!-- 4 -->
+            <section class="isi-laporan">
+                <h2>4. Fitur Website</h2>
+
+                <div class="fitur">
+
+                    <div class="kartu">
+                        <h3>Beranda</h3>
+                        <p>
+                            Menampilkan informasi utama dan pengenalan
+                            CR7kos kepada pengunjung.
+                        </p>
+                    </div>
+
+                    <div class="kartu">
+                        <h3>Kamar & Harga</h3>
+                        <p>
+                            Menampilkan pilihan kamar, harga sewa,
+                            ukuran, dan fasilitas.
+                        </p>
+                    </div>
+
+                    <div class="kartu">
+                        <h3>Tentang</h3>
+                        <p>
+                            Menjelaskan profil, keunggulan, dan informasi
+                            mengenai CR7kos.
+                        </p>
+                    </div>
+
+                    <div class="kartu">
+                        <h3>Kontak</h3>
+                        <p>
+                            Menyediakan informasi untuk menghubungi
+                            pengelola kos.
+                        </p>
+                    </div>
+
+                    <div class="kartu">
+                        <h3>Laporan</h3>
+                        <p>
+                            Menampilkan penjelasan mengenai proses
+                            pembuatan website CR7kos.
+                        </p>
+                    </div>
+
+                    <div class="kartu">
+                        <h3>Galeri Foto</h3>
+                        <p>
+                            Menampilkan dokumentasi foto bangunan
+                            dan fasilitas kamar.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 5 -->
+            <section class="isi-laporan">
+                <h2>5. Teknologi yang Digunakan</h2>
+
+                <ul>
+                    <li>
+                        <strong>HTML:</strong> Digunakan untuk membuat
+                        struktur dan isi halaman website.
+                    </li>
+
+                    <li>
+                        <strong>CSS:</strong> Digunakan untuk mengatur
+                        warna, tata letak, ukuran, dan tampilan website.
+                    </li>
+
+                    <li>
+                        <strong>JavaScript:</strong> Digunakan untuk
+                        membuat tombol dan fitur website menjadi interaktif.
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 6 -->
+            <section class="isi-laporan">
+                <h2>6. Dokumentasi Website</h2>
+
+                <p>
+                    Berikut merupakan dokumentasi gambar yang digunakan
+                    pada website CR7kos.
+                </p>
+
+                <div class="dokumentasi">
+
+                    <div>
+                        <img src="assets/img/gedung.jpg"
+                            alt="Bangunan CR7kos">
+                        <p class="keterangan">Bangunan Kos</p>
+                    </div>
+
+                    <div>
+                        <img src="assets/img/hemat.jpg"
+                            alt="Kamar Hemat">
+                        <p class="keterangan">Kamar Hemat</p>
+                    </div>
+
+                    <div>
+                        <img src="assets/img/nyaman.jpg"
+                            alt="Kamar Nyaman">
+                        <p class="keterangan">Kamar Nyaman</p>
+                    </div>
+
+                    <div>
+                        <img src="assets/img/lega.jpg"
+                            alt="Kamar Lega">
+                        <p class="keterangan">Kamar Lega</p>
+                    </div>
+
+                    <div>
+                        <img src="assets/img/mandi.jpg"
+                            alt="Kamar Mandi">
+                        <p class="keterangan">Kamar Mandi</p>
+                    </div>
+
+                    <div>
+                        <img src="assets/img/dapur.jpg"
+                            alt="Dapur Bersama">
+                        <p class="keterangan">Dapur Bersama</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 7 -->
+            <section class="isi-laporan">
+                <h2>7. Hasil Pembuatan Website</h2>
+
+                <p>
+                    Hasil dari pembuatan website CR7kos adalah sebuah
+                    website informasi kos yang memiliki beberapa halaman,
+                    yaitu Beranda, Kamar & Harga, Tentang, Kontak,
+                    dan Laporan.
+                </p>
+
+                <p>
+                    Website dirancang dengan tampilan sederhana,
+                    menggunakan kombinasi warna biru dan putih,
+                    serta dapat menyesuaikan tampilan pada perangkat
+                    komputer maupun ponsel.
+                </p>
+            </section>
+
+            <!-- 8 -->
+            <section class="isi-laporan">
+                <h2>8. Kesimpulan</h2>
+
+                <p>
+                    Berdasarkan proses pembuatan, website CR7kos dapat
+                    menjadi media informasi dan promosi kos mahasiswa.
+                    Website ini membantu pengunjung mengetahui pilihan
+                    kamar, harga, fasilitas, serta informasi kontak.
+                </p>
+
+                <p>
+                    Pembuatan website ini juga memberikan pengalaman
+                    dalam menggunakan HTML, CSS, dan JavaScript
+                    untuk membangun sebuah website.
+                </p>
+            </section>
+
+            <!-- 9 -->
+            <section class="isi-laporan">
+                <h2>9. Saran</h2>
+
+                <p>
+                    Website CR7kos masih dapat dikembangkan dengan
+                    menambahkan fitur pemesanan kamar secara online,
+                    informasi ketersediaan kamar secara langsung,
+                    serta sistem pembayaran digital.
+                </p>
+
+                <p>
+                    Selain itu, tampilan dan fitur website dapat terus
+                    diperbaiki agar lebih menarik, mudah digunakan,
+                    dan memberikan informasi yang lebih lengkap.
+                </p>
+            </section>
+
+            <!-- PENUTUP -->
+            <section class="isi-laporan">
+                <h2>10. Penutup</h2>
+
+                <p>
+                    Demikian laporan pembuatan website CR7kos ini dibuat.
+                    Semoga website ini dapat memberikan manfaat dan
+                    menjadi sarana informasi yang berguna bagi calon
+                    penghuni kos.
+                </p>
+
+                <p>
+                    Terima kasih kepada semua pihak yang telah membantu
+                    dalam proses pembuatan website ini.
+                </p>
+            </section>
+
+            <!-- CETAK -->
+            <div class="aksi">
+                <button class="tombol" onclick="window.print()">
+                    Cetak / Simpan sebagai PDF
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>CR7kos</strong></p>
+        <p>© 2026 CR7kos · Proyek Kelompok 08</p>
+    </footer>
+
+    <!-- MENU MOBILE -->
+    <script>
+        const menu = document.getElementById("menu");
+        const navigasi = document.getElementById("navigasi");
+
+        menu.addEventListener("click", function () {
+            const terbuka = navigasi.classList.toggle("terbuka");
+
+            menu.setAttribute("aria-expanded", String(terbuka));
+            menu.setAttribute(
+                "aria-label",
+                terbuka ? "Tutup menu" : "Buka menu"
+            );
+        });
+
+        navigasi.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navigasi.classList.remove("terbuka");
+                menu.setAttribute("aria-expanded", "false");
+                menu.setAttribute("aria-label", "Buka menu");
+            });
+        });
+    </script>
+
+</body>
+</html>
