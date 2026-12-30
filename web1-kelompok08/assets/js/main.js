@@ -25,11 +25,11 @@ if (menu && navigasi) {
       menu.focus();
     }
   });
-
-  document.addEventListener("click", event => {
-    if (!event.target.closest("nav")) bukaMenu(false);
-  });
 }
+
+document.addEventListener("click", event => {
+  if (!event.target.closest("nav")) bukaMenu(false);
+});
 
 
 // =========================================
@@ -52,6 +52,9 @@ if (layarFoto) {
   function salinFoto(tujuan, sumber) {
     if (!tujuan || !sumber) return;
 
+    // Salin ukuran asli foto, bukan ukuran tombol galeri di layar.
+    tujuan.width = Number(sumber.getAttribute("width"));
+    tujuan.height = Number(sumber.getAttribute("height"));
     tujuan.src = sumber.getAttribute("src");
     tujuan.alt = sumber.alt;
   }
@@ -209,14 +212,12 @@ window.addEventListener("pageshow", () => {
   penghuni = bacaPenghuni();
   tampilkanKamar();
 });
-
 window.addEventListener("storage", event => {
   if (event.key === kunci || event.key === null) {
     penghuni = bacaPenghuni();
     tampilkanKamar();
   }
 });
-
 tampilkanKamar();
 
 
@@ -237,14 +238,9 @@ if (form) {
   const hasil = document.querySelector("#hasil-survei");
 
   const pilihan = new URLSearchParams(location.search).get("tipe");
-
-  if (Object.hasOwn(tipeKamar, pilihan)) {
-    tipe.value = pilihan;
-  }
-
-  tanggal.min = new Date(Date.now() + 8 * 3600000)
-    .toISOString()
-    .slice(0, 10);
+  if (Object.hasOwn(tipeKamar, pilihan)) tipe.value = pilihan;
+  // WITA adalah UTC+8 sepanjang tahun.
+  tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 
   function beriGalat(input, teks) {
     galat.textContent = teks;
@@ -278,15 +274,8 @@ if (form) {
     ) {
       return beriGalat(email, "Masukkan email lengkap, misalnya nara@example.com.");
     }
-
-    if (!tanggal.validity.valid) {
-      return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
-    }
-
-    if (!jam.value) {
-      return beriGalat(jam, "Pilih jam kunjungan.");
-    }
-
+    if (!tanggal.validity.valid) return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
+    if (!jam.value) return beriGalat(jam, "Pilih jam kunjungan.");
     const waktu = new Date(
       tanggal.value + "T" +
       jam.value.replace(".", ":") +
