@@ -1281,3 +1281,64 @@ html[data-bs-theme="dark"] footer {
     }
 
 }
+
+/* FINISHING DASHBOARD ADMIN */
+
+.rangka,
+main,
+.card,
+.card-body,
+.table-responsive {
+    min-width: 0;
+}
+
+/* Statistik tetap proporsional */
+.angka .card-body {
+    overflow-wrap: anywhere;
+}
+
+/* Denah kamar tidak melewati layar */
+#denah {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Daftar pembayaran */
+#tagihan {
+    min-width: 0;
+}
+
+/* Tabel tidak merusak halaman */
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tampilan mobile */
+@media (max-width: 575px) {
+
+    main.container-fluid {
+        padding: 14px !important;
+    }
+
+    .card-body {
+        padding: 14px;
+    }
+
+    .display-6 {
+        font-size: 1.65rem;
+    }
+
+    .navbar .btn {
+        font-size: .75rem;
+    }
+
+    .jalur {
+        flex-wrap: wrap;
+    }
+
+    .list-group-item {
+        overflow-wrap: anywhere;
+    }
+}
