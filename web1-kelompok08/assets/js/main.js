@@ -28,7 +28,7 @@ if (menu && navigasi) {
 }
 
 document.addEventListener("click", event => {
-  if (!event.target.closest("nav")) bukaMenu(false);
+  if (!event.target.closest("nav") || event.target.closest("#navigasi a")) bukaMenu(false);
 });
 
 
@@ -208,14 +208,42 @@ filter.forEach(tombol => {
   });
 });
 
-window.addEventListener("pageshow", () => {
+// Survei hanya rencana kunjungan. Kamar penuh tetap bisa ditanyakan.
+function perbaruiInfoKamar() {
+  const tipe = document.querySelector("#pilihan");
+  if (!tipe) return;
+
+  const info = document.querySelector("#info-kamar");
+  const infoHasil = document.querySelector("#info-hasil");
+  const kosong = kamarKosong();
+  const kode = tipe.value;
+  const semua = kode === "semua";
+  const sisa = semua ? kosong.length : kosong.filter(id => id.startsWith(kode)).length;
+  const judul = semua ? "Semua tipe" : "Kamar " + tipeKamar[kode].nama;
+  let teks = judul + " · " + sisa + " kamar tersedia.";
+
+  if (!kosong.length) {
+    teks = "Semua kamar penuh. Tanyakan jadwal kamar kosong kepada pengelola.";
+  } else if (!sisa) {
+    teks = judul + " penuh. Masih ada " + kosong.length + " kamar kosong di tipe lain.";
+  }
+
+  for (const kotak of [info, infoHasil]) {
+    kotak.textContent = teks;
+    kotak.classList.toggle("penuh", sisa === 0);
+  }
+}
+
+function muatKetersediaan() {
   penghuni = bacaPenghuni();
   tampilkanKamar();
-});
+  perbaruiInfoKamar();
+}
+
+window.addEventListener("pageshow", muatKetersediaan);
 window.addEventListener("storage", event => {
   if (event.key === kunci || event.key === null) {
-    penghuni = bacaPenghuni();
-    tampilkanKamar();
+    muatKetersediaan();
   }
 });
 tampilkanKamar();
@@ -239,8 +267,14 @@ if (form) {
 
   const pilihan = new URLSearchParams(location.search).get("tipe");
   if (Object.hasOwn(tipeKamar, pilihan)) tipe.value = pilihan;
-  // WITA adalah UTC+8 sepanjang tahun.
-  tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  tipe.addEventListener("change", perbaruiInfoKamar);
+  perbaruiInfoKamar();
+
+  function aturTanggalMinimum() {
+    // WITA adalah UTC+8 sepanjang tahun.
+    tanggal.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  }
+  aturTanggalMinimum();
 
   function beriGalat(input, teks) {
     galat.textContent = teks;
@@ -274,6 +308,7 @@ if (form) {
     ) {
       return beriGalat(email, "Masukkan email lengkap, misalnya nara@example.com.");
     }
+    aturTanggalMinimum();
     if (!tanggal.validity.valid) return beriGalat(tanggal, "Pilih tanggal hari ini atau setelahnya.");
     if (!jam.value) return beriGalat(jam, "Pilih jam kunjungan.");
     const waktu = new Date(
