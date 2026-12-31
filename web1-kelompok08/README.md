@@ -23,15 +23,17 @@ Ini simulasi antarmuka. Tidak ada autentikasi, basis data, transaksi uang, atau 
 | [Data penghuni](admin/data.html) | Cari, filter, urutkan, tambah, ubah, hapus, peringatan, notifikasi sukses |
 | [Laporan](admin/laporan.html) | Total dan rincian per tipe kamar, cetak atau simpan PDF dari browser |
 
-## Anggota dan usulan tugas
+## Pembagian tugas Kelompok 08
 
-Kode A, B, C mengikuti urutan anggota Kelompok 08 pada daftar kelas. Nama dan NIM asli tidak dimasukkan dalam contoh publik. Konfirmasikan pembagian dengan tim dan lengkapi identitas sesuai arahan dosen pada saluran pengumpulan yang sesuai.
+Kode A, B dan C mengikuti urutan pada daftar kelas. Tabel ini menunjukkan tanggung jawab yang direncanakan. Catat hasil kerja dan tinjauan yang sudah dilakukan di [logbook](docs/logbook.md).
 
-| Anggota | Publik | Dashboard | Bagian JavaScript yang dipelajari |
+| Anggota | Publik | Dashboard | Interaksi dan tanggung jawab |
 | --- | --- | --- | --- |
-| A • ketua yang diusulkan | Beranda dan navigasi | Ringkasan | Galeri dan denah kamar |
-| B | Tentang, Kamar & Harga | Laporan | Filter kamar dan rekap sewa |
-| C | Kontak | Data penghuni | Validasi, modal, pencarian dan filter |
+| A • Ketua | Beranda dan Kontak | Data penghuni | Navigasi, survei, pencarian, validasi, integrasi dan uji |
+| B | Tentang | Laporan | Aturan kos, galeri, audio dan cetak rekap sewa |
+| C | Kamar & Harga | Ringkasan | Filter tipe, detail kamar, statistik dan denah |
+
+Pada cabang awal `main` (7dcd859), empat berkas di dalam folder proyek masih kosong, yaitu `kamar.html`, `tentang.html`, `admin/index.html` dan `admin/laporan.html`. Saat menyatukan pekerjaan, pastikan tautan menuju halaman yang sudah terisi dan gunakan huruf besar serta kecil yang sama pada nama folder dan tautan.
 
 ## Bagaimana data bekerja
 
@@ -49,7 +51,9 @@ Jika dibuka pada alamat dan profil browser yang sama, CR7kos mencoba menyalin da
 
 ## Latihan verifikasi
 
-Cari “Bima” dan pilih “Belum lunas”. Uji penolakan nomor A01 yang terisi. Masukkan nama fiktif baru pada A03 dengan status belum lunas. Kamar kosong berubah dari 4 ke 3. Ubah menjadi lunas, lalu cek penerimaan berubah dari Rp4.600.000 ke Rp5.250.000. Hapus entri uji untuk kembali ke contoh awal.
+1. Buka Data penghuni dengan delapan penghuni contoh. Cari “A02 Bima” dan pilih Belum lunas. Pilih Lunas untuk melihat hasil kosong. Tekan Reset untuk kembali ke delapan penghuni.
+2. Tekan Tambah. A01 sudah terisi sehingga tidak bisa dipilih. Pilih A03 dan ketik “Dara Widuri” untuk melihat peringatan nama ganda.
+3. Ganti dengan nama fiktif baru dan simpan. Jumlah kamar kosong turun dari empat ke tiga. Ubah pembayaran menjadi Lunas, lalu hapus entri uji untuk kembali ke contoh awal.
 
 ## Dokumentasi dan pengumpulan
 

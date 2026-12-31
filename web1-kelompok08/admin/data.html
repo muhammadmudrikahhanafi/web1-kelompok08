@@ -61,7 +61,10 @@
           <h1 class="fw-bold mb-2">Data penghuni</h1>
           <p class="periode mb-0 text-body-secondary"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Desember 2026</p>
         </div>
-        <button type="button" id="tambah" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editor"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Tambah penghuni</button>
+        <div>
+          <button type="button" id="tambah" aria-describedby="info-kapasitas" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editor"><svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Tambah penghuni</button>
+          <p id="info-kapasitas" class="small mt-2 mb-0 text-body-secondary" role="status" tabindex="-1"></p>
+        </div>
       </div>
       <p class="alert alert-warning" id="penyimpanan" hidden>Penyimpanan browser tidak tersedia. Perubahan hanya berlaku di halaman ini.</p>
 
@@ -117,7 +120,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body">
-          <p class="text-body-secondary small">Gunakan nama fiktif. Satu kamar untuk satu orang.</p>
+          <p class="text-body-secondary small">Gunakan nama fiktif. Kamar yang ditempati orang lain tidak bisa dipilih.</p>
           <div id="peringatan" role="alert" class="alert alert-danger" hidden></div>
           <label for="nama" class="form-label">Nama penghuni</label>
           <input type="text" class="form-control mb-3" id="nama" required minlength="2" maxlength="50" autocomplete="off">
@@ -133,20 +136,23 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
-          <button class="btn btn-primary" type="submit">Simpan</button>
+          <button class="btn btn-primary" id="simpan" type="submit">Simpan</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div class="modal fade" role="dialog" id="hapus" tabindex="-1" aria-labelledby="judul-hapus" aria-hidden="true">
+  <div class="modal fade" role="dialog" id="hapus" tabindex="-1" aria-labelledby="judul-hapus" aria-describedby="konfirmasi" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
           <h2 class="modal-title fs-5" id="judul-hapus">Hapus penghuni?</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
-        <div class="modal-body" id="konfirmasi"></div>
+        <div class="modal-body">
+          <p class="mb-0" id="konfirmasi"></p>
+          <p class="alert alert-warning mt-3 mb-0" id="peringatan-hapus" role="alert" hidden></p>
+        </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
           <button type="button" class="btn btn-danger" id="setuju">Ya, hapus</button>
