@@ -179,7 +179,7 @@ function tampilkanKamar() {
     const cocok =
       kategori === "semua" ||
       (kategori === "hemat" && tipeKamar[kode].harga < 1000000) ||
-      (kategori === "dalam" && kode !== "A") ||
+      ((kategori === "luar" || kategori === "dalam") && kartu.dataset.mandi === kategori) ||
       (kategori === "kosong" && kosong.some(kamar => kamar[0] === kode));
 
     kartu.hidden = !cocok;
