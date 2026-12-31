@@ -203,6 +203,7 @@ function perbarui() {
 }
 
 // Modal tambah, ubah, dan hapus hanya diperlukan pada halaman data.
+let modalAktif = null;
 if (cari) {
   const editor = pilih("editor");
   const hapus = pilih("hapus");
@@ -212,6 +213,12 @@ if (cari) {
   const peringatan = pilih("peringatan");
   let nomorAwal;
   let targetHapus;
+
+  // Perubahan dari tab lain bisa masuk sebelum animasi buka selesai.
+  for (const modal of [editor, hapus]) {
+    modal.addEventListener("show.bs.modal", () => { modalAktif = modal; });
+    modal.addEventListener("hidden.bs.modal", () => { modalAktif = null; });
+  }
 
   cari.value = parameter.get("cari") || "";
   if (parameter.get("status") === "belum") statusBayar.value = "belum";
@@ -292,6 +299,7 @@ if (cari) {
 
   pilih("form-data").addEventListener("submit", event => {
     event.preventDefault();
+    muatUlang();
     if (pilih("simpan").disabled) return;
     const bersih = nama.value.trim().replace(/\s+/g, " ");
     if (bersih.length < 2) return kesalahan("Nama minimal dua karakter.", nama);
@@ -328,6 +336,8 @@ if (cari) {
     hapus.querySelector(".modal-footer [data-bs-dismiss]").focus();
   });
   pilih("setuju").addEventListener("click", () => {
+    muatUlang();
+    if (pilih("setuju").disabled) return;
     penghuni = penghuni.filter(orang => orang !== targetHapus);
     simpan(hapus, "Penghuni dihapus dan kamar dikosongkan.");
   });
@@ -351,7 +361,7 @@ function muatUlang() {
   perbarui();
 
   // Biarkan isian terlihat, tetapi jangan timpa data yang baru disimpan di tab lain.
-  const modal = document.querySelector("#editor.show, #hapus.show");
+  const modal = modalAktif;
   if (!modal) return;
   const menghapus = modal.id === "hapus";
   const tombol = pilih(menghapus ? "setuju" : "simpan");
