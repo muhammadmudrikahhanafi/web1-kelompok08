@@ -1,0 +1,27 @@
+/* Warna khusus Laporan sewa setelah aturan Bootstrap dan admin.css. */
+@media screen {
+  html[data-bs-theme="dark"] {
+    --bs-body-color: #edf3ff;
+    --bs-secondary-color: #bccce1;
+    --bs-success-rgb: 107, 223, 168;
+    --bs-danger-rgb: 255, 141, 148;
+  }
+
+  [data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #a8cbff;
+    --bs-btn-border-color: #a8cbff;
+    --bs-btn-hover-bg: #2452bf;
+    --bs-btn-active-bg: #173d99;
+  }
+}
+
+/* Pertahankan kontras tabel saat mencetak dari mode gelap. */
+@media print {
+  html[data-bs-theme="dark"] {
+    color-scheme: light;
+    background: white;
+    --latar: #f2f5fa;
+    --bs-emphasis-color: black;
+    --bs-border-color: #cbd3df;
+  }
+}

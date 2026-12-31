@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draf laporan | CR7kos</title>
+  <link rel="stylesheet" href="cetak.css">
+</head>
+<body>
+  <main class="laporan">
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">01 · Pendahuluan</div>
+        <h1>Rumah kos mahasiswa CR7kos</h1>
+        <p class="lead">Kelompok 08 · Kelas 3A · Tema 8 · Desember 2026</p>
+        <div class="banner">
+          <img src="../assets/img/gedung.jpg" width="960" height="1280" alt="Halaman di antara dua bangunan asrama berwarna putih dan merah">
+          <img src="../assets/img/hemat.jpg" width="1094" height="1360" alt="Kamar dengan ranjang tunggal, meja kayu dan jendela tinggi">
+          <img src="../assets/img/nyaman.jpg" width="1200" height="800" alt="Ranjang tunggal di dekat jendela, meja belajar dan rak kayu">
+          <img src="../assets/img/lega.jpg" width="1200" height="900" alt="Tempat tidur lebar, meja di dekat jendela dan televisi di dinding">
+          <img src="../assets/img/mandi.jpg" width="908" height="1360" alt="Wastafel putih dan cermin di samping jendela kamar mandi">
+          <img src="../assets/img/dapur.jpg" width="900" height="1200" alt="Dapur kecil dengan lemari kayu, kompor dan bak cuci piring">
+        </div>
+        <h2 class="sub">Kebutuhan informasi sebelum memilih kamar</h2>
+        <p>Harga yang terjangkau belum tentu mencakup semua kebutuhan mahasiswa. Misalnya, calon penghuni perlu mengetahui apakah kamar memiliki kamar mandi sendiri dan apakah tarifnya sudah termasuk listrik. Katalog menyandingkan tarif, ukuran, dan fasilitas agar perbandingan bisa dilakukan sebelum survei.</p>
+        <p>Pengelola CR7kos, sebuah rumah kos fiktif di Banjarmasin Utara, menangani 12 kamar. Data penghuni menjadi dasar untuk menghitung sisa kamar dan membedakan sewa yang sudah diterima dari yang belum dibayar.</p>
+        <div class="grid">
+          <div><h2 class="sub">Mahasiswa pencari kos</h2><p>Mahasiswa perlu membandingkan biaya sewa dengan fasilitas yang didapat. Setelah memilih tipe kamar, mereka bisa membuat rencana kunjungan sesuai jam survei.</p></div>
+          <div><h2 class="sub">Pengelola rumah kos</h2><p>Pengelola perlu mengetahui nomor kamar kosong dan tagihan yang belum lunas. Mereka dapat mengubah data penghuni dan memeriksa dampaknya pada penerimaan sewa.</p></div>
+        </div>
+        <h2 class="sub">Batas simulasi</h2>
+        <p>Data hanya berlaku untuk periode Desember 2026 pada browser yang dipakai. Tidak ada akun, pembayaran daring, atau pengiriman formulir. Lokasi, tarif, dan penghuni adalah contoh.</p>
+        <p class="note">Semua identitas penghuni dan transaksi pada situs ini fiktif. Enam foto dari Wikimedia Commons dipakai sebagai ilustrasi. Kredit dan lisensinya tercatat pada halaman 9.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>01 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">02 · Perancangan</div>
+        <h2>Halaman dan struktur data</h2>
+        <table>
+          <thead><tr><th scope="col">Bagian</th><th scope="col">Halaman dan jalur pengguna</th></tr></thead>
+          <tbody>
+            <tr><td>Publik</td><td>Beranda → Kamar &amp; Harga → Detail → Kontak. Tentang memuat enam foto, denah, audio jadwal survei, aturan kos dan tautan lokasi. Menu menghubungkan keempat halaman.</td></tr>
+            <tr><td>Admin</td><td>Ringkasan → Data penghuni → Laporan sewa. Sidebar menghubungkan ketiga halaman. Denah di Ringkasan membuka data untuk nomor kamar terpilih.</td></tr>
+            <tr><td>Penghubung</td><td>Tautan Admin di bagian bawah halaman publik membuka Ringkasan. Tautan Situs publik di dashboard mengarah ke Beranda.</td></tr>
+          </tbody>
+        </table>
+        <h3>Sketsa tata letak</h3>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 218" class="frames" role="img" aria-label="Sketsa Beranda dan Data penghuni di desktop dan ponsel" font-family="Arial, sans-serif">
+          <text x="165" y="15" fill="#1f365b" text-anchor="middle" font-size="11">BERANDA</text><text x="528" y="15" fill="#1f365b" text-anchor="middle" font-size="11">DATA PENGHUNI</text>
+          <g transform="translate(1,26)"><rect x="0" y="0" width="213" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="203" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Logo       Menu       Survei</text><rect x="5" y="30" width="89" height="36" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="52" fill="#1f365b" text-anchor="middle" font-size="11">Judul</text><rect x="5" y="71" width="89" height="20" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="85" fill="#1f365b" text-anchor="middle" font-size="11">Lihat kamar</text><rect x="99" y="30" width="109" height="61" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="153.5" y="64.5" fill="#1f365b" text-anchor="middle" font-size="11">Galeri</text><rect x="5" y="96" width="203" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="111" fill="#1f365b" text-anchor="middle" font-size="11">Pilihan kamar</text><rect x="5" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="37.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><rect x="74" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><rect x="143" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="175.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><text x="106.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">1280 px</text></g>
+          <g transform="translate(226,26)"><rect x="0" y="0" width="99" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Logo    Menu</text><rect x="5" y="30" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="44" fill="#1f365b" text-anchor="middle" font-size="11">Judul</text><rect x="5" y="55" width="89" height="20" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="69" fill="#1f365b" text-anchor="middle" font-size="11">Lihat kamar</text><rect x="5" y="80" width="89" height="45" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="106.5" fill="#1f365b" text-anchor="middle" font-size="11">Galeri</text><rect x="5" y="131" width="89" height="25" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="147.5" fill="#1f365b" text-anchor="middle" font-size="11">Pilihan kamar</text><text x="49.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">375 px</text></g>
+          <g transform="translate(365,26)"><rect x="0" y="0" width="213" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="203" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">CR7kos           Notifikasi      Akun</text><rect x="5" y="30" width="51" height="126" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="30.5" y="97" fill="#1f365b" text-anchor="middle" font-size="11">Menu</text><rect x="61" y="30" width="147" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="134.5" y="44.5" fill="#1f365b" text-anchor="middle" font-size="11">+ Penghuni</text><rect x="61" y="56" width="90" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Cari</text><rect x="156" y="56" width="52" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="182" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Filter</text><rect x="61" y="81" width="147" height="21" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="95.5" fill="#1f365b" text-anchor="middle" font-size="11">Kamar · Nama · Status</text><rect x="61" y="107" width="147" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="122" fill="#1f365b" text-anchor="middle" font-size="11">Data · Ubah · Hapus</text><rect x="61" y="134" width="147" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="149" fill="#1f365b" text-anchor="middle" font-size="11">Data · Ubah · Hapus</text><text x="106.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">1280 px</text></g>
+          <g transform="translate(590,26)"><rect x="0" y="0" width="99" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Menu   C7   Akun</text><rect x="5" y="30" width="89" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="44.5" fill="#1f365b" text-anchor="middle" font-size="11">+ Penghuni</text><rect x="5" y="56" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Cari</text><rect x="5" y="81" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="95" fill="#1f365b" text-anchor="middle" font-size="11">Filter</text><rect x="5" y="106" width="89" height="24" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="122" fill="#1f365b" text-anchor="middle" font-size="11">Penghuni</text><rect x="5" y="135" width="89" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="149.5" fill="#1f365b" text-anchor="middle" font-size="11">Ubah · Hapus</text><text x="49.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">375 px</text></g>
+        </svg>
+        <div class="colors"><span>#2452BF</span><span>#10254A</span><span>#F1F5FF</span><span>#FFBD54</span></div>
+        <p>Plus Jakarta Sans untuk judul dan isi. Warna biru menandai tombol aktif, biru tua untuk judul, biru muda untuk latar, dan kuning untuk aksen logo.</p>
+        <h3>Hubungan kamar dan penghuni</h3>
+        <p>Kolom tabel meliputi Kamar, Penghuni, Tipe, Sewa, Status, dan Tindakan. Setiap entri menyimpan nomor kamar unik, nama fiktif, serta status <strong>Lunas</strong> atau <strong>Belum lunas</strong>. Tipe dan tarif mengikuti awalan nomor. Tanpa penghuni, status kamar menjadi <strong>Kosong</strong>. Selebihnya <strong>Terisi</strong>.</p>
+        <table>
+          <thead><tr><th scope="col">Tipe</th><th scope="col">Nomor</th><th scope="col">Kapasitas</th><th scope="col">Tarif bulanan</th></tr></thead>
+          <tbody>
+            <tr><td>Hemat</td><td>A01–A04</td><td>4 kamar</td><td>Rp650.000</td></tr>
+            <tr><td>Nyaman</td><td>B01–B05</td><td>5 kamar</td><td>Rp900.000</td></tr>
+            <tr><td>Lega</td><td>C01–C03</td><td>3 kamar</td><td>Rp1.250.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>02 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">03 · Implementasi website publik</div>
+        <h2>Dari galeri ke formulir survei</h2>
+        <div class="screens"><figure><img src="bukti/index1280.webp" width="1280" height="900" alt="Beranda pada lebar 1280 piksel"><figcaption>Beranda · 1280 px</figcaption></figure><figure><img src="bukti/index375.webp" width="375" height="812" alt="Beranda pada lebar 375 piksel"><figcaption>Beranda · 375 px</figcaption></figure></div>
+        <table>
+          <thead><tr><th scope="col">Kriteria</th><th scope="col">Penerapan pada situs publik</th></tr></thead>
+          <tbody>
+            <tr><td>S1–S2</td><td>Semua halaman memakai header, nav, main, footer, dan satu h1. Atribut aria-current menandai halaman aktif.</td></tr>
+            <tr><td>S3–S4</td><td>Enam foto, denah dan peta memiliki alt deskriptif. Galeri memakai figure dan figcaption. Audio jadwal survei memiliki controls dan transkrip. Pengunjung memilih kapan memutarnya.</td></tr>
+            <tr><td>S5–S6</td><td>Tabel biaya menggunakan caption, thead, dan scope. Formulir menghubungkan label dengan input, termasuk email serta tanggal wajib.</td></tr>
+            <tr><td>S7–S8</td><td>Satu style.css memuat variabel warna dan font. Flexbox mengatur menu, Grid mengatur katalog, dan header sticky mengikuti guliran.</td></tr>
+            <tr><td>S9</td><td>Media query mengubah tata letak. Pada ponsel, gambar utama berada di bawah judul dan deretan kartu menjadi satu kolom.</td></tr>
+            <tr><td>S10–S11</td><td>addEventListener menangani menu, galeri, detail, filter, serta validasi. Uji otomatis lokal tidak mendeteksi error console.</td></tr>
+          </tbody>
+        </table>
+        <h3>Contoh dari assets/css/style.css</h3>
+        <pre>*, *::before, *::after { box-sizing: border-box; }
+.foto { position: relative; border-radius: 15px 15px 0 0; overflow: hidden; }</pre>
+        <p class="small">Ukuran kartu sudah mencakup padding dan border. Label sisa kamar menggunakan posisi absolute di dalam area foto sehingga letaknya mengikuti kartu.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>03 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">04 · Implementasi dashboard</div>
+        <h2>Ringkasan dan pengelolaan data</h2>
+        <div class="screens"><figure><img src="bukti/admin-index1280.webp" width="1280" height="900" alt="Ringkasan pada lebar 1280 piksel"><figcaption>Ringkasan · 1280 px</figcaption></figure><figure><img src="bukti/admin-index375.webp" width="375" height="812" alt="Ringkasan pada lebar 375 piksel"><figcaption>Ringkasan · 375 px</figcaption></figure></div>
+        <table>
+          <thead><tr><th scope="col">Kriteria</th><th scope="col">Penerapan pada dashboard</th></tr></thead>
+          <tbody>
+            <tr><td>D1–D2</td><td>Bootstrap 5.3.8 dimuat dari berkas lokal sebelum admin.css. Grid container-fluid, row dan col menata kartu untuk tiga lebar uji.</td></tr>
+            <tr><td>D3–D4</td><td>Navbar 64 px dengan collapse, menu akun, dan badge notifikasi. Kartu statistik memiliki tinggi seragam. List group memuat tagihan belum lunas.</td></tr>
+            <tr><td>D5–D6</td><td>Sidebar offcanvas-lg 240 px di desktop hanya memuat navigasi, dengan active dan aria-current. Tabel responsif memuat 8 penghuni awal, caption, scope dan badge bertulisan.</td></tr>
+            <tr><td>D7–D8</td><td>Pencarian dan status diterapkan bersamaan. Jumlah hasil melalui aria-live. Modal mengubah data, lalu textContent menampilkan input pengguna.</td></tr>
+            <tr><td>D9–D11</td><td>Alert menolak nama ganda atau kamar terisi. Toast memberi konfirmasi sukses. Variabel --bs-primary dan --bs-primary-rgb mengatur warna. Uji console lokal bersih.</td></tr>
+          </tbody>
+        </table>
+        <h3>Grafik penerimaan</h3>
+        <p>Dari Rp7.400.000 tagihan awal, pengelola menerima Rp4.600.000. Grafik SVG menampilkan 62% setelah pembulatan. Teks nominal tetap tersedia di samping grafik. Jika tidak ada tagihan, persentase ditetapkan ke nol untuk menghindari pembagian dengan nol.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>04 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">04 · Alur JavaScript</div>
+        <h2>Pencarian, status, dan modal</h2>
+        <div class="screens"><figure><img src="bukti/admin-data1280.webp" width="1280" height="900" alt="Data penghuni pada lebar 1280 piksel"><figcaption>Data penghuni · 1280 px</figcaption></figure><figure><img src="bukti/admin-data375.webp" width="375" height="812" alt="Data penghuni pada lebar 375 piksel"><figcaption>Data penghuni · 375 px</figcaption></figure></div>
+        <h3>Menggabungkan dua syarat</h3>
+        <p>Fungsi tampilkanTabel di admin/js/data.js memeriksa status dan setiap kata. “A02 Bima” dan “Bima A02” menemukan baris yang sama bila status cocok.</p>
+        <pre>const sesuai = statusBayar.value === "semua" || statusBayar.value === status;
+return sesuai &amp;&amp; kata.every(bagian =&gt; teks.includes(bagian));</pre>
+        <h3>Memilih baris yang tepat saat menghapus</h3>
+        <pre>const nomor = event.relatedTarget.dataset.nomor;
+targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
+        <p>Saat dialog dibuka, event.relatedTarget menunjuk tombol Hapus. Nomor kamar pada tombol tetap menunjuk penghuni yang sama setelah tabel diurutkan. Data baru dihapus setelah konfirmasi.</p>
+        <p class="note">Bila tab lain memperbarui data, isian tetap terlihat. Tombol Simpan atau Ya, hapus dinonaktifkan. Pengelola perlu menutup formulir dan memeriksa daftar terbaru.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>05 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">05 · Pengujian</div>
+        <h2>Uji lokal dan hasil pengamatan</h2>
+        <p>Uji otomatis di Chrome 159 pada 31 Desember 2026. Uji awal pada <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2">061ccea</a> dan uji ulang pada <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/02c8343d79312686577e839468e9e1d444a3a502">02c8343</a> memakai data fiktif di server lokal.</p>
+        <table>
+          <thead><tr><th scope="col">Pemeriksaan</th><th scope="col">Metode dan hasil</th></tr></thead>
+          <tbody>
+            <tr><td>Validitas HTML</td><td>Nu HTML Checker 26.12.22 lokal pada tujuh halaman aplikasi. Tidak ada error maupun peringatan. URL GitHub Pages belum diuji.</td></tr>
+            <tr><td>375 px</td><td>Ketujuh halaman pas di layar. Navigasi ponsel, offcanvas, dan menu akun dapat digunakan.</td></tr>
+            <tr><td>768 px</td><td>Ketujuh halaman tidak memiliki gulir horizontal pada dokumen. Ringkasan memakai dua kartu per baris.</td></tr>
+            <tr><td>1280 px</td><td>Ketujuh halaman pas di layar. Sidebar tetap di kiri, dan ringkasan menampilkan empat kartu per baris.</td></tr>
+            <tr><td>Console</td><td>Tidak terdeteksi error JavaScript atau respons HTTP 400 ke atas dalam skenario uji.</td></tr>
+        <tr><td>Papan ketik</td><td>Tab dan Enter menjalankan tambah, ubah, cetak serta hapus. Esc menutup dialog. Di galeri, Esc lalu Enter membuka kembali foto terakhir yang dipilih.</td></tr>
+            <tr><td>Pencarian</td><td>Tiga tunggakan awal menjadi satu saat mencari “angKAsa”. Saat status diubah ke Lunas, hasil menjadi nol. Reset mengembalikan delapan penghuni.</td></tr>
+            <tr><td>Validasi</td><td>Nama ganda serta kamar terisi ditolak. Email yang tidak lengkap pada formulir survei menghasilkan pesan di halaman.</td></tr>
+        <tr><td>Dua tab</td><td>Setelah perbaikan, formulir menolak simpan dan hapus bila data di tab lain berubah saat jendela mulai terbuka.</td></tr>
+            <tr><td>Penyimpanan</td><td>Setelah penambahan A03, data tetap ada saat halaman dimuat ulang. Simulasi 0, 8 dan 12 penghuni menghasilkan 12, 4 dan 0 kamar kosong.</td></tr>
+          </tbody>
+        </table>
+        <h3>Uji perubahan kamar A03</h3>
+        <table>
+          <thead><tr><th scope="col">Langkah</th><th scope="col">Kosong</th><th scope="col">Diterima</th><th scope="col">Belum dibayar</th></tr></thead>
+          <tbody>
+            <tr><td>Data awal</td><td>4</td><td>Rp4.600.000</td><td>Rp2.800.000</td></tr>
+            <tr><td>Tambah, belum lunas</td><td>3</td><td>Rp4.600.000</td><td>Rp3.450.000</td></tr>
+            <tr><td>Ubah menjadi lunas</td><td>3</td><td>Rp5.250.000</td><td>Rp2.800.000</td></tr>
+            <tr><td>Hapus entri uji</td><td>4</td><td>Rp4.600.000</td><td>Rp2.800.000</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Pemeriksaan otomatis dibantu OpenAI Codex. Uji silang oleh anggota, akses ponsel fisik dan pengujian alamat publik masih menunggu tindak lanjut.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>06 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">05 · Bukti Lighthouse</div>
+        <h2>Kinerja dan aksesibilitas seluler</h2>
+        <p>Lighthouse 12.8.2 mode mobile di server lokal. Hasil awal di bawah melampaui ambang 80. Uji ulang pada 9376bee menghasilkan 91 dan 100 di Beranda, serta 92 dan 100 di Ringkasan.</p>
+        <figure><img src="bukti/lokal-beranda.png" width="1386" height="218" alt="Beranda mendapat skor performa 91 dan aksesibilitas 100"><figcaption>Beranda · Performa 91 · Aksesibilitas 100</figcaption></figure>
+        <figure><img src="bukti/lokal-ringkasan.png" width="1386" height="218" alt="Ringkasan mendapat skor performa 94 dan aksesibilitas 100"><figcaption>Ringkasan · Performa 94 · Aksesibilitas 100</figcaption></figure>
+        <h3>Perbaikan yang diuji kembali</h3>
+        <table>
+          <thead><tr><th>Bagian</th><th>Temuan dan hasil pengujian</th></tr></thead>
+          <tbody>
+            <tr><td>Galeri</td><td>Setelah berpindah ke Kamar Hemat dan menutup foto, fokus sempat kembali ke Gedung. Kini Esc diikuti Enter membuka Kamar Hemat kembali, termasuk ketika kedua tombol ditekan berurutan tanpa jeda.</td></tr>
+            <tr><td>Katalog</td><td>Filter kamar mandi luar sempat menampilkan hasil kosong. Setelah atribut data-mandi digunakan, hanya Hemat yang tampil. Pilihan dalam menghasilkan Nyaman dan Lega.</td></tr>
+            <tr><td>Dashboard</td><td>Warna teks mode gelap diperbaiki pada Ringkasan dan Data Penghuni. Pemeriksaan otomatis pada 375 dan 1280 px tidak menemukan masalah kontras pada tampilan yang diuji.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Enam JPEG di bawah 150 KB per foto. Skor di atas berlaku pada komputer uji. Ulangi Lighthouse dan pemeriksaan HTML pada alamat GitHub Pages setelah situs terbit.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>07 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">06–07 · Kolaborasi dan refleksi</div>
+        <h2>Pembagian kerja dan bukti kontribusi</h2>
+        <p>Riwayat cabang integrasi sampai <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/02c8343d79312686577e839468e9e1d444a3a502">02c8343</a> pada 31 Desember 2026. Hitungan mengecualikan merge dan mencakup unggahan awal. Tabel menunjukkan tanggung jawab serta contoh perubahan yang tercatat.</p>
+        <table>
+          <thead><tr><th>Anggota</th><th>Halaman dan interaksi</th><th>Commit</th><th>Bukti</th></tr></thead>
+          <tbody>
+            <tr><td>A · Mudrikah</td><td>Beranda, Kontak dan Data Penghuni. Validasi survei, pencarian, modal dan integrasi.</td><td>29</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/1">PR #1</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/2">PR #2</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9">PR #9</a></td></tr>
+            <tr><td>B · Asikin</td><td>Tentang dan Laporan. Aturan tinggal, galeri dan rincian sewa.</td><td>3</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/c3652ed08c4043eaa9740872f5a308409ec5fa42">c3652ed</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/6">PR #6</a></td></tr>
+            <tr><td>C · Athaya</td><td>Kamar &amp; Harga dan Ringkasan. Filter, detail kamar dan denah.</td><td>11</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/9976f3f31be271520ee5d10b2b3e37dd882c0dc1">9976f3f</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/f10e690384a22550914c5c62a8abc662f69fe8d4">f10e690</a></td></tr>
+          </tbody>
+        </table>
+        <p class="small">A mencakup 28 commit atas nama M Mudrikah Hanafi dan satu unggahan awal. Jumlah ini tidak mengukur bobot kontribusi. Pemindahan file dan perubahan spasi tidak dihitung untuk target 10 commit bermakna per orang.</p>
+        <h3>Integrasi dan uji silang</h3>
+        <p>Perubahan galeri dan cetak dari A masuk melalui <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/7">PR #7</a> dan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/8">PR #8</a>. Pada integrasi, A memakai versi penyesuaian Kamar dan Ringkasan untuk mengatasi konflik dengan berkas bersama. Catatan kendala ada di <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/3">issue #3</a> dan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/4">issue #4</a>. Ulasan mandiri untuk <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9">PR #9</a> masih ditunggu.</p>
+        <h3>Refleksi individu</h3>
+        <p class="refleksi"><strong>Anggota A · Mudrikah</strong> — Saya menguji formulir survei di halaman Kontak. Saat datanya lengkap, ringkasan kunjungan muncul. Saat saya mengosongkan nama atau salah menulis format email, formulir menampilkan pesan kesalahan. Setelah saya mencatat hasil uji di logbook dan melakukan commit, saya bingung melihat tulisan “Sync Changes 1↑” di VS Code. Saya lalu melakukan push dan meminta bantuan untuk memeriksa <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/d20180c511a2cb134679fd547873337421837a94">logbook di GitHub</a>. Dari situ saya belajar bahwa commit mencatat perubahan di laptop dan push mengirimkannya ke GitHub.</p>
+        <p class="refleksi"><strong>Asikin</strong> · Paragraf pribadi mengenai pekerjaan, kendala dan penyelesaiannya belum diterima.</p>
+        <p class="refleksi"><strong>Athaya</strong> · Paragraf pribadi mengenai pekerjaan, kendala dan penyelesaiannya belum diterima.</p>
+        <h3>Tautan pengumpulan</h3>
+        <p><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08">Repositori Kelompok 08</a> · <a href="https://muhammadmudrikahhanafi.github.io/web1-kelompok08/">Alamat tujuan GitHub Pages</a> belum aktif. Video belum diunggah.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>08 / 09</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Draf laporan · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">08–09 · Transparansi dan referensi</div>
+        <h2>Penggunaan alat bantu AI</h2>
+        <p>Mudrikah memilih tema rumah kos mahasiswa dan ikut menyusun prototipe. Ia menentukan nama CR7kos, meminta tampilan sederhana tanpa video tur, memilih isi galeri, menguji formulir survei, dan membantu rekan memahami commit serta push.</p>
+        <p>Menurut perkiraan Mudrikah, sekitar separuh pekerjaan prototipe dibantu <strong>OpenAI Codex</strong>. Bantuan mencakup penulisan dan perbaikan kode, uji otomatis, pengaturan Live Server, pencarian foto berlisensi, dokumentasi, commit dan pull request.</p>
+        <h3>Contoh permintaan dan revisi</h3>
+        <p class="note">Bagaimana membuat prototipe kos yang mengikuti modul, dan bagaimana mengembalikan fokus ke foto terakhir setelah galeri ditutup?</p>
+        <p>Rancangan awal disesuaikan menjadi empat halaman publik dan tiga halaman admin. Video tur diganti audio jadwal dengan transkrip. Saat uji keyboard, menunggu peristiwa <em>close</em> membuat Enter kadang membuka foto awal. Perbaikan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/b5bb7f30aaec224fbc4976b060521cef39eab162">b5bb7f3</a> memindahkan fokus saat dialog ditutup. Foto awal diganti karena izin pemakaian belum dapat dibuktikan.</p>
+        <h3>Foto ilustrasi dari Wikimedia Commons</h3>
+        <table class="sumber">
+          <thead><tr><th>Penggunaan</th><th>Judul foto dan tautan sumber</th><th>Kreator</th><th>Lisensi</th></tr></thead>
+          <tbody>
+<tr><td>Halaman kos</td><td><a href="https://commons.wikimedia.org/wiki/File:Gedung_Asrama_SMAN_Sumsel.jpg">Gedung Asrama SMAN Sumsel</a></td><td>Zeeyaza</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+<tr><td>Kamar Hemat</td><td><a href="https://commons.wikimedia.org/wiki/File:Single_dorm_room,_UVA.jpg">Single dorm room, UVA</a></td><td>Packer1028</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
+<tr><td>Kamar Nyaman</td><td><a href="https://commons.wikimedia.org/wiki/File:Single_room_at_I-house_dorm.jpg">Single room at I-house dorm</a></td><td>Drmnh</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+<tr><td>Kamar Lega</td><td><a href="https://commons.wikimedia.org/wiki/File:Singature_Hotel_Bali_-_room.jpg">Singature Hotel Bali - room</a></td><td>M</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
+<tr><td>Kamar mandi</td><td><a href="https://commons.wikimedia.org/wiki/File:Bright_bathroom_with_mirror_and_sink.jpg">Bright bathroom with mirror and sink</a></td><td>Shixart1985</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td></tr>
+<tr><td>Sudut dapur</td><td><a href="https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg">Apartment Kitchen with Sink and Oven</a></td><td>Kurt Kaiser</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
+          </tbody>
+        </table>
+        <p class="small">Foto gedung dipakai apa adanya. Lima foto interior diperkecil dan dikompresi. Masing-masing mempertahankan lisensi sumbernya.</p>
+        <h3>Referensi dan aset lain</h3>
+        <p class="small">Saidi. <em>Tugas Akhir Kelompok, Pemrograman Web 1 (TIF1303)</em>, bagian 3–7. Modul praktikum pertemuan 5 tentang Box Model, Flexbox dan Positioning.</p>
+        <p class="small"><a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3.8</a> (MIT) dan <a href="https://github.com/tokotype/PlusJakartaSans">Plus Jakarta Sans</a> (SIL OFL 1.1). Logo, denah, peta dan ikon berupa SVG berbantuan Codex. Audio jadwal dibuat dengan suara sintetis Microsoft Zira Desktop dan FFmpeg.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>09 / 09</strong></footer>
+    </div>
+  </main>
+</body>
+</html>

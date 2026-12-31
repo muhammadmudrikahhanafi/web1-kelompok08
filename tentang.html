@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kenali CR7kos, fasilitas, galeri kamar, denah, jadwal survei, dan aturan tinggal.">
+  <title>Tentang dan Galeri | CR7kos</title>
+
+  <link rel="icon" href="assets/img/logo.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="assets/js/kos.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+  <a href="#utama" class="lewati">Lewati navigasi</a>
+
+  <!-- HEADER -->
+  <header class="kepala">
+    <div class="wadah baris">
+
+      <a class="merek" href="index.html">
+        <img src="assets/img/logo.svg" alt="" width="40" height="40">
+        <span>CR7<span>kos</span></span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+
+        <button id="menu"
+          type="button"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navigasi">
+
+          <svg class="ikon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+
+        <div id="navigasi">
+          <a href="index.html">Beranda</a>
+          <a href="kamar.html">Kamar & Harga</a>
+          <a href="tentang.html" aria-current="page">Tentang</a>
+          <a href="kontak.html">Kontak</a>
+        </div>
+
+      </nav>
+
+      <a class="tombol survei" href="kontak.html#survei">
+
+        <svg class="ikon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>
+        </svg>
+
+        Jadwalkan survei
+      </a>
+
+    </div>
+  </header>
+
+  <main id="utama">
+
+    <!-- PROFIL -->
+    <section class="wadah bagian dua profil">
+
+      <div>
+        <p class="kecil">Profil hunian</p>
+
+        <h1>Tentang CR7kos</h1>
+
+        <p>
+          CR7kos adalah rumah kos mahasiswa di Banjarmasin Utara.
+          Dari gerbang Kampus Kenari, kamu bisa berjalan kaki
+          ke kos dalam lima menit.
+        </p>
+
+        <p>
+          Ada 12 kamar untuk penghuni tunggal di dua lantai.
+          Dapur, ruang belajar, dan tempat parkir motor
+          bisa digunakan bersama.
+        </p>
+
+        <a class="tautan" href="kontak.html">
+          Lihat lokasi
+          <svg class="ikon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <figure>
+        <img
+          src="assets/img/dapur.jpg"
+          alt="Dapur kecil dengan lemari kayu, kompor dan bak cuci piring"
+          width="900"
+          height="1200">
+
+        <figcaption>
+          Dapur bersama dengan kompor dan bak cuci piring.
+        </figcaption>
+      </figure>
+
+    </section>
+
+    <!-- VISI MISI -->
+    <section class="wadah bagian dua pembanding"
+      aria-labelledby="visi">
+
+      <div>
+        <h2 id="visi">Visi kami</h2>
+
+        <p>
+          Menjadi hunian mahasiswa yang nyaman, aman,
+          tertib, dan dapat dipercaya.
+        </p>
+      </div>
+
+      <div>
+        <h2>Misi kami</h2>
+
+        <ul>
+          <li>Menjaga kebersihan dan fasilitas bersama.</li>
+          <li>Memberikan informasi kamar dan biaya secara transparan.</li>
+          <li>Menciptakan lingkungan yang saling menghormati.</li>
+          <li>Mendukung kegiatan belajar mahasiswa.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- GALERI -->
+    <section id="galeri"
+      class="wadah bagian pembanding">
+
+      <div class="baris judul">
+
+        <h2>Galeri CR7kos</h2>
+
+        <a class="tautan" href="kamar.html">
+          Lihat harga
+          <svg class="ikon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <div class="kisi album">
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="true"
+            aria-haspopup="dialog"
+            data-judul="Gedung CR7kos"
+            aria-label="Perbesar foto Gedung CR7kos">
+
+            <img
+              loading="lazy"
+              src="assets/img/gedung.jpg"
+              width="960"
+              height="1280"
+              alt="Halaman di antara dua bangunan asrama berwarna putih dan merah">
+          </button>
+
+          <figcaption>Gedung CR7kos</figcaption>
+        </figure>
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="false"
+            aria-haspopup="dialog"
+            data-judul="Kamar Hemat"
+            aria-label="Perbesar foto Kamar Hemat">
+
+            <img
+              loading="lazy"
+              src="assets/img/hemat.jpg"
+              width="1094"
+              height="1360"
+              alt="Kamar dengan ranjang tunggal, meja kayu dan jendela tinggi">
+          </button>
+
+          <figcaption>Kamar Hemat</figcaption>
+        </figure>
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="false"
+            aria-haspopup="dialog"
+            data-judul="Kamar Nyaman"
+            aria-label="Perbesar foto Kamar Nyaman">
+
+            <img
+              loading="lazy"
+              src="assets/img/nyaman.jpg"
+              width="1200"
+              height="800"
+              alt="Ranjang tunggal di dekat jendela, meja belajar dan rak kayu">
+          </button>
+
+          <figcaption>Kamar Nyaman</figcaption>
+        </figure>
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="false"
+            aria-haspopup="dialog"
+            data-judul="Kamar Lega"
+            aria-label="Perbesar foto Kamar Lega">
+
+            <img
+              loading="lazy"
+              src="assets/img/lega.jpg"
+              width="1200"
+              height="900"
+              alt="Tempat tidur lebar, meja di dekat jendela dan televisi di dinding">
+          </button>
+
+          <figcaption>Kamar Lega</figcaption>
+        </figure>
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="false"
+            aria-haspopup="dialog"
+            data-judul="Kamar mandi"
+            aria-label="Perbesar foto Kamar mandi">
+
+            <img
+              loading="lazy"
+              src="assets/img/mandi.jpg"
+              width="908"
+              height="1360"
+              alt="Wastafel putih dan cermin di samping jendela kamar mandi">
+          </button>
+
+          <figcaption>Kamar mandi</figcaption>
+        </figure>
+
+        <figure>
+          <button class="pilih-foto"
+            type="button"
+            aria-pressed="false"
+            aria-haspopup="dialog"
+            data-judul="Sudut dapur"
+            aria-label="Perbesar foto Sudut dapur">
+
+            <img
+              loading="lazy"
+              src="assets/img/dapur.jpg"
+              width="900"
+              height="1200"
+              alt="Dapur kecil dengan lemari kayu, kompor dan bak cuci piring">
+          </button>
+
+          <figcaption>Sudut dapur</figcaption>
+        </figure>
+
+      </div>
+      <div class="kredit-foto" id="kredit-foto">
+        <h3>Sumber foto</h3>
+        <p>Foto dari Wikimedia Commons ini merupakan ilustrasi untuk kos fiktif. Pilih nama fotografer untuk membuka foto asli.</p>
+        <ul>
+          <li>Halaman kos · <a href="https://commons.wikimedia.org/wiki/File:Gedung_Asrama_SMAN_Sumsel.jpg">Zeeyaza</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Kamar Hemat · <a href="https://commons.wikimedia.org/wiki/File:Single_dorm_room,_UVA.jpg">Packer1028</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+          <li>Kamar Nyaman · <a href="https://commons.wikimedia.org/wiki/File:Single_room_at_I-house_dorm.jpg">Drmnh</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li>Kamar Lega · <a href="https://commons.wikimedia.org/wiki/File:Singature_Hotel_Bali_-_room.jpg">M</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+          <li>Kamar mandi · <a href="https://commons.wikimedia.org/wiki/File:Bright_bathroom_with_mirror_and_sink.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+          <li>Sudut dapur · <a href="https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg">Kurt Kaiser</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        </ul>
+        <p>Foto gedung dipakai apa adanya. Lima foto interior diperkecil dan dikompresi. Lisensi setiap foto tetap berlaku.</p>
+      </div>
+    </section>
+
+    <!-- JADWAL SURVEI DAN DENAH -->
+    <div class="wadah dua bagian pembanding">
+
+      <section class="jadwal">
+
+        <h2>Waktu survei</h2>
+
+        <p>
+          Kamu bisa melihat kamar setiap hari pukul
+          <strong>09.00–17.00 WITA</strong>.
+          Pilih tanggal dan jam kunjungan di halaman Kontak.
+        </p>
+
+        <figure>
+
+          <figcaption id="judul-audio">
+            Jadwal kunjungan dalam bahasa Inggris
+          </figcaption>
+
+          <audio
+            controls
+            preload="metadata"
+            src="assets/media/jadwal.mp3"
+            aria-labelledby="judul-audio">
+
+            <a href="assets/media/jadwal.mp3">
+              Unduh audio jadwal kunjungan
+            </a>
+
+          </audio>
+
+        </figure>
+
+        <details>
+          <summary>Transkrip audio</summary>
+
+          <p lang="en">
+            You can visit the rooms every day from nine in the
+            morning to five in the afternoon, local time.
+            To plan your visit, choose a date and time on the
+            contact page.
+          </p>
+        </details>
+
+        <a class="tautan" href="kontak.html#survei">
+          Pilih waktu survei
+          <svg class="ikon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+
+      </section>
+
+      <section>
+
+        <h2>Denah kamar</h2>
+
+        <figure>
+
+          <img
+            src="assets/img/denah.svg"
+            width="640"
+            height="360"
+            loading="lazy"
+            alt="Lantai satu memuat kamar A01 sampai A04 dan B01 sampai B02. Lantai dua memuat B03 sampai B05 dan C01 sampai C03.">
+
+          <figcaption>
+            Huruf A menandai tipe Hemat, B untuk Nyaman,
+            dan C untuk Lega. Nomor kamar mengikuti urutan
+            pada denah.
+          </figcaption>
+
+        </figure>
+
+      </section>
+
+    </div>
+
+    <!-- ATURAN TINGGAL -->
+    <section class="wadah bagian dua pembanding"
+      id="aturan-tinggal">
+
+      <div>
+
+        <h2>Aturan tinggal</h2>
+
+        <p>
+          Periksa jam bertamu, penggunaan fasilitas bersama,
+          dan pembayaran sewa.
+        </p>
+
+        <button
+          class="tombol"
+          id="toggleRules"
+          type="button"
+          aria-controls="daftar-aturan"
+          aria-expanded="false">
+
+          Buka semua aturan
+        </button>
+
+      </div>
+
+      <div id="daftar-aturan">
+
+        <details>
+          <summary>1. Aturan Jam Bertamu</summary>
+
+          <p>
+            Tamu diperbolehkan berkunjung pukul 08.00–21.00 WITA.
+            Penghuni wajib memberi tahu pengelola dan menjaga
+            ketenangan lingkungan.
+          </p>
+        </details>
+
+        <details>
+          <summary>2. Kebersihan Fasilitas Bersama</summary>
+
+          <p>
+            Penghuni wajib membersihkan kembali dapur,
+            area jemur, dan ruang bersama setelah digunakan.
+            Sampah harus dibuang pada tempatnya.
+          </p>
+        </details>
+
+        <details>
+          <summary>3. Ketentuan Pembayaran Sewa</summary>
+
+          <p>
+            Pembayaran sewa dilakukan setiap awal periode
+            bulanan sesuai tarif kamar. Simpan bukti pembayaran
+            dan hubungi pengelola apabila mengalami kendala.
+          </p>
+        </details>
+
+        <a href="kamar.html" class="tautan">
+          Cek pilihan kamar
+          <svg class="ikon" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="wadah baris">
+
+      <a class="merek" href="index.html">
+        <img src="assets/img/logo.svg"
+          alt="" width="40" height="40">
+        <span>CR7<span>kos</span></span>
+      </a>
+
+      <span>
+        © 2026 CR7kos · Proyek fiktif Kelompok 08 · <a href="tentang.html#kredit-foto">Sumber foto</a>
+      </span>
+
+      <a href="admin/index.html">
+        Admin
+        <svg class="ikon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 18 18 6M7 6h11v11"/>
+        </svg>
+      </a>
+
+    </div>
+
+  </footer>
+
+  <!-- DIALOG GALERI -->
+  <dialog id="foto-utuh"
+    aria-label="Foto galeri ukuran penuh">
+
+    <button
+      class="bulat tutup"
+      type="button"
+      aria-label="Tutup foto">
+
+      <svg class="ikon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+
+    </button>
+
+    <img
+      loading="lazy"
+      src="assets/img/gedung.jpg"
+      width="960"
+      height="1280"
+      alt="Halaman di antara dua bangunan asrama berwarna putih dan merah">
+
+    <div class="baris">
+
+      <button
+        class="bulat"
+        type="button"
+        id="kiri"
+        aria-label="Foto sebelumnya">
+
+        <svg class="ikon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+
+      </button>
+
+      <span id="keterangan" aria-live="polite">
+        Gedung CR7kos
+      </span>
+
+      <button
+        class="bulat"
+        type="button"
+        id="kanan"
+        aria-label="Foto berikutnya">
+
+        <svg class="ikon" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12h16m-7-7 7 7-7 7"/>
+        </svg>
+
+      </button>
+
+    </div>
+
+  </dialog>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proposal proyek | CR7kos</title>
+  <link rel="stylesheet" href="cetak.css">
+</head>
+<body>
+  <main class="proposal">
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Proposal proyek · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">M1 · Tema 08</div>
+        <h1>CR7kos, rumah kos mahasiswa</h1>
+        <p class="lead">Satu situs untuk membandingkan kamar di dekat kampus dan satu dashboard untuk mengelola hunian serta pembayaran bulanan.</p>
+        <div class="banner">
+          <img src="../assets/img/gedung.jpg" width="960" height="1280" alt="Halaman di antara dua bangunan asrama berwarna putih dan merah">
+          <img src="../assets/img/hemat.jpg" width="1094" height="1360" alt="Kamar dengan ranjang tunggal, meja kayu dan jendela tinggi">
+          <img src="../assets/img/nyaman.jpg" width="1200" height="800" alt="Ranjang tunggal di dekat jendela, meja belajar dan rak kayu">
+          <img src="../assets/img/lega.jpg" width="1200" height="900" alt="Tempat tidur lebar, meja di dekat jendela dan televisi di dinding">
+          <img src="../assets/img/mandi.jpg" width="908" height="1360" alt="Wastafel putih dan cermin di samping jendela kamar mandi">
+          <img src="../assets/img/dapur.jpg" width="900" height="1200" alt="Dapur kecil dengan lemari kayu, kompor dan bak cuci piring">
+        </div>
+        <p class="small">Ilustrasi dari Wikimedia Commons. <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/blob/061ccea37463becb1c6a8ade71269dd50f1668c2/README.md#asal-gambar">Kredit dan lisensi enam foto</a>.</p>
+        <p>Rumah Kos CR7kos merupakan usaha fiktif di Banjarmasin Utara. Dua belas kamarnya terbagi menjadi tiga tipe dengan harga Rp650.000 sampai Rp1.250.000 per bulan.</p>
+        <div class="grid">
+          <div><h2 class="sub">Mahasiswa pencari kos</h2><p>Mahasiswa perlu membandingkan biaya sewa dengan fasilitas yang didapat. Setelah memilih tipe kamar, mereka bisa membuat rencana kunjungan sesuai jam survei.</p></div>
+          <div><h2 class="sub">Pengelola rumah kos</h2><p>Pengelola perlu mengetahui nomor kamar kosong dan tagihan yang belum lunas. Mereka dapat mengubah data penghuni dan memeriksa dampaknya pada penerimaan sewa.</p></div>
+        </div>
+        <h2 class="sub">Peta situs</h2>
+        <table>
+          <thead><tr><th scope="col">Bagian</th><th scope="col">Halaman dan jalur pengguna</th></tr></thead>
+          <tbody>
+            <tr><td>Publik</td><td>Beranda → Kamar &amp; Harga → Detail → Kontak. Tentang memuat enam foto, denah, audio jadwal survei, aturan kos dan tautan lokasi. Menu menghubungkan keempat halaman.</td></tr>
+            <tr><td>Admin</td><td>Ringkasan → Data penghuni → Laporan sewa. Sidebar menghubungkan ketiga halaman. Denah di Ringkasan membuka data untuk nomor kamar terpilih.</td></tr>
+            <tr><td>Penghubung</td><td>Tautan Admin di bagian bawah halaman publik membuka Ringkasan. Tautan Situs publik di dashboard mengarah ke Beranda.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Situs publik dibuat dengan HTML5, CSS3, dan JavaScript murni. Dashboard memakai Bootstrap 5.3. Data simulasi disimpan pada browser. Formulir kunjungan hanya menghasilkan pratinjau.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>01 / 02</strong></footer>
+    </div>
+    <div class="halaman">
+      <header>
+        <span><img src="../assets/img/logo.svg" width="30" height="30" alt=""> CR7kos</span>
+        <b>Proposal proyek · Kelompok 08</b>
+      </header>
+      <div class="isi">
+        <div class="label">M1 · Perancangan</div>
+        <h2>Sketsa dan pembagian kerja</h2>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 218" class="frames" role="img" aria-label="Sketsa Beranda dan Data penghuni di desktop dan ponsel" font-family="Arial, sans-serif">
+          <text x="165" y="15" fill="#1f365b" text-anchor="middle" font-size="11">BERANDA</text><text x="528" y="15" fill="#1f365b" text-anchor="middle" font-size="11">DATA PENGHUNI</text>
+          <g transform="translate(1,26)"><rect x="0" y="0" width="213" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="203" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Logo       Menu       Survei</text><rect x="5" y="30" width="89" height="36" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="52" fill="#1f365b" text-anchor="middle" font-size="11">Judul</text><rect x="5" y="71" width="89" height="20" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="85" fill="#1f365b" text-anchor="middle" font-size="11">Lihat kamar</text><rect x="99" y="30" width="109" height="61" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="153.5" y="64.5" fill="#1f365b" text-anchor="middle" font-size="11">Galeri</text><rect x="5" y="96" width="203" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="111" fill="#1f365b" text-anchor="middle" font-size="11">Pilihan kamar</text><rect x="5" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="37.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><rect x="74" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><rect x="143" y="123" width="65" height="33" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="175.5" y="143.5" fill="#1f365b" text-anchor="middle" font-size="11">Tipe</text><text x="106.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">1280 px</text></g>
+          <g transform="translate(226,26)"><rect x="0" y="0" width="99" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Logo    Menu</text><rect x="5" y="30" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="44" fill="#1f365b" text-anchor="middle" font-size="11">Judul</text><rect x="5" y="55" width="89" height="20" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="69" fill="#1f365b" text-anchor="middle" font-size="11">Lihat kamar</text><rect x="5" y="80" width="89" height="45" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="106.5" fill="#1f365b" text-anchor="middle" font-size="11">Galeri</text><rect x="5" y="131" width="89" height="25" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="147.5" fill="#1f365b" text-anchor="middle" font-size="11">Pilihan kamar</text><text x="49.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">375 px</text></g>
+          <g transform="translate(365,26)"><rect x="0" y="0" width="213" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="203" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">CR7kos           Notifikasi      Akun</text><rect x="5" y="30" width="51" height="126" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="30.5" y="97" fill="#1f365b" text-anchor="middle" font-size="11">Menu</text><rect x="61" y="30" width="147" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="134.5" y="44.5" fill="#1f365b" text-anchor="middle" font-size="11">+ Penghuni</text><rect x="61" y="56" width="90" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="106" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Cari</text><rect x="156" y="56" width="52" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="182" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Filter</text><rect x="61" y="81" width="147" height="21" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="95.5" fill="#1f365b" text-anchor="middle" font-size="11">Kamar · Nama · Status</text><rect x="61" y="107" width="147" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="122" fill="#1f365b" text-anchor="middle" font-size="11">Data · Ubah · Hapus</text><rect x="61" y="134" width="147" height="22" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="134.5" y="149" fill="#1f365b" text-anchor="middle" font-size="11">Data · Ubah · Hapus</text><text x="106.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">1280 px</text></g>
+          <g transform="translate(590,26)"><rect x="0" y="0" width="99" height="162" rx="4" fill="#fff" stroke="#a6b5c9"/><rect x="5" y="5" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="19" fill="#1f365b" text-anchor="middle" font-size="11">Menu   C7   Akun</text><rect x="5" y="30" width="89" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="44.5" fill="#1f365b" text-anchor="middle" font-size="11">+ Penghuni</text><rect x="5" y="56" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="70" fill="#1f365b" text-anchor="middle" font-size="11">Cari</text><rect x="5" y="81" width="89" height="20" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="95" fill="#1f365b" text-anchor="middle" font-size="11">Filter</text><rect x="5" y="106" width="89" height="24" rx="4" fill="#f0f3fa" stroke="#a6b5c9"/><text x="49.5" y="122" fill="#1f365b" text-anchor="middle" font-size="11">Penghuni</text><rect x="5" y="135" width="89" height="21" rx="4" fill="#d9e5fd" stroke="#a6b5c9"/><text x="49.5" y="149.5" fill="#1f365b" text-anchor="middle" font-size="11">Ubah · Hapus</text><text x="49.5" y="179" fill="#1f365b" text-anchor="middle" font-size="11">375 px</text></g>
+        </svg>
+        <h3>Warna dan tipografi</h3>
+        <div class="colors"><span>#2452BF</span><span>#10254A</span><span>#F1F5FF</span><span>#FFBD54</span></div>
+        <p>Plus Jakarta Sans untuk judul dan isi. Warna biru menandai tombol aktif, biru tua untuk judul, biru muda untuk latar, dan kuning untuk aksen logo.</p>
+        <h3>Rancangan data penghuni</h3>
+        <p>Kolom tabel meliputi Kamar, Penghuni, Tipe, Sewa, Status, dan Tindakan. Setiap entri menyimpan nomor kamar unik, nama fiktif, serta status <strong>Lunas</strong> atau <strong>Belum lunas</strong>. Tipe dan tarif mengikuti awalan nomor. Tanpa penghuni, status kamar menjadi <strong>Kosong</strong>. Selebihnya <strong>Terisi</strong>.</p>
+        <h3>Rencana pembagian tugas</h3>
+        <table>
+          <thead><tr><th scope="col">Peran</th><th scope="col">Halaman publik</th><th scope="col">Dashboard</th><th scope="col">Interaksi dan tanggung jawab</th></tr></thead>
+          <tbody>
+            <tr><td>A · Ketua</td><td>Beranda, Kontak</td><td>Data penghuni</td><td>Survei, validasi, filter, modal, integrasi dan uji</td></tr>
+            <tr><td>B</td><td>Tentang</td><td>Laporan</td><td>Aturan, galeri, audio dan cetak rekap sewa</td></tr>
+            <tr><td>C</td><td>Kamar &amp; Harga</td><td>Ringkasan</td><td>Filter tipe, detail kamar, statistik dan denah</td></tr>
+          </tbody>
+        </table>
+        <p class="small">A adalah Mudrikah, B adalah Asikin, dan C adalah Athaya. Setiap anggota mengerjakan halaman publik, halaman dashboard, dan interaksi JavaScript.</p>
+        <p class="note">Uji silang direncanakan pada lebar 375, 768 dan 1280 px. Target pengujian awal adalah HTML tanpa error serta skor Performance dan Accessibility mobile minimal 80 di Beranda dan Ringkasan.</p>
+      </div>
+      <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>02 / 02</strong></footer>
+    </div>
+  </main>
+</body>
+</html>
