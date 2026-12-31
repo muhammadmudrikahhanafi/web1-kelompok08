@@ -18,7 +18,11 @@
   --latar: #f6f8fc;
   --aktif: #e9efff;
 }
-[data-bs-theme="dark"] {
+html[data-bs-theme="dark"] {
+  --bs-body-color: #edf3ff;
+  --bs-secondary-color: #bccce1;
+  --bs-success-rgb: 107, 223, 168;
+  --bs-danger-rgb: 255, 141, 148;
   --warna: #9bbaff;
   --lintasan: #3e4860;
   --latar: #131d2c;
