@@ -73,18 +73,18 @@ Jika dibuka pada alamat dan profil browser yang sama, CR7kos mencoba menyalin da
 
 ### Asal gambar
 
-| Pemakaian | Berkas yang diberikan untuk revisi |
-| --- | --- |
-| [Halaman kos](assets/img/gedung.jpg) | Graha Bapontar _ Kost Cirebon _ Indekost Cirebon.jpg |
-| [Hemat](assets/img/hemat.jpg) | 1099863540291318724.jpg |
-| [Nyaman](assets/img/nyaman.jpg) | 806918458287881901.jpg |
-| [Lega](assets/img/lega.jpg) | Kumpulan Desain Kamar Tidur 4 x 4 M Kamar Mandi Dalam.jpg. Foto memuat penanda Homeshabby.com dan Kartika’s Home. |
-| [Kamar mandi](assets/img/mandi.jpg) | codex-clipboard-19cd0ab6-318e-4467-b25e-a47bbaf549bf.jpg |
-| [Sudut dapur](assets/img/dapur.jpg) | codex-clipboard-edce09e7-ea14-4d18-bf45-b1aa92ee40ea.jpg |
+Enam foto Wikimedia Commons menjadi ilustrasi untuk kos fiktif. Tautan judul membuka halaman sumber dan tautan lisensi memuat ketentuan pemakaian.
 
-Enam gambar adalah salinan dari lampiran pengguna, masing-masing di bawah 300 KB. Berkas asli dan tanda air dipertahankan. Nama berkas dan penanda gambar belum membuktikan kepemilikan atau lisensi. Gambar digunakan di sini untuk menunjukkan rancangan CR7kos yang fiktif. Lokasi pada peta bukan lokasi bangunan di foto.
+| Pemakaian | Sumber asli | Fotografer | Lisensi |
+| --- | --- | --- | --- |
+| [Halaman kos](assets/img/gedung.jpg) | [Gedung Asrama SMAN Sumsel](https://commons.wikimedia.org/wiki/File:Gedung_Asrama_SMAN_Sumsel.jpg) | Zeeyaza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Kamar Hemat](assets/img/hemat.jpg) | [Single dorm room, UVA](https://commons.wikimedia.org/wiki/File:Single_dorm_room,_UVA.jpg) | Packer1028 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Kamar Nyaman](assets/img/nyaman.jpg) | [Single room at I-house dorm](https://commons.wikimedia.org/wiki/File:Single_room_at_I-house_dorm.jpg) | Drmnh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Kamar Lega](assets/img/lega.jpg) | [Singature Hotel Bali - room](https://commons.wikimedia.org/wiki/File:Singature_Hotel_Bali_-_room.jpg) | M | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Kamar mandi](assets/img/mandi.jpg) | [Bright bathroom with mirror and sink](https://commons.wikimedia.org/wiki/File:Bright_bathroom_with_mirror_and_sink.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Sudut dapur](assets/img/dapur.jpg) | [Apartment Kitchen with Sink and Oven](https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg) | Kurt Kaiser | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-**Sebelum publikasi atau pengumpulan**, pastikan foto adalah milik tim atau berlisensi bebas sesuai ketentuan dosen. Lengkapi sumber asli dan bukti lisensi. Jika tidak tersedia, ganti foto dengan aset yang memenuhi syarat dan perbarui galeri, tangkapan layar, proposal dan laporan yang memuatnya.
+Foto halaman kos disalin tanpa perubahan. Lima foto interior diperkecil dan dikompresi menjadi JPEG. Orientasi foto dapur mengikuti foto asli. Setiap salinan foto mempertahankan lisensi yang tertera di atas, termasuk ketentuan berbagi serupa untuk CC BY-SA. Lisensi foto terpisah dari lisensi komponen lain. Kredit juga tersedia di [halaman Tentang](tentang.html#kredit-foto).
 
 ### Penggunaan AI
 

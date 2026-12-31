@@ -49,7 +49,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
   gap: .65rem;
 }
 .baris, .fasilitas { justify-content: space-between; }
-.tombol, .buka-galeri, .tautan, .bulat, .detail, footer a:last-child {
+.tombol, .buka-galeri, .tautan, .bulat, .detail, footer .baris > a:last-child {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -68,7 +68,7 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 .tombol:hover { background: #163a94; }
 .bulat { background: white; border-radius: 50%; width: 40px; height: 40px; }
 .bulat:hover { background: var(--pucat); }
-.tautan:hover, footer a:last-child:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tautan:hover, footer .baris > a:last-child:hover { text-decoration: underline; text-underline-offset: 4px; }
 .kepala {
   position: sticky;
   top: 0;
@@ -85,6 +85,12 @@ img { display: block; width: 100%; height: auto; object-fit: cover; }
 #navigasi [aria-current] { color: var(--utama); font-weight: 750; border-color: currentColor; }
 #menu { display: none; }
 .survei { min-height: 44px; padding: .62rem 1.12rem; font-size: .87rem; }
+/* Kredit foto di bawah album pada halaman Tentang. */
+.kredit-foto { margin-top: 2rem; font-size: .9rem; scroll-margin-top: 8rem; }
+.kredit-foto ul { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .75rem; padding: 0; list-style: none; }
+.kredit-foto li { flex: 1 1 20rem; }
+.kredit-foto a, footer span a { text-decoration: underline; text-underline-offset: .2em; }
+
 footer { padding: 1.5rem 0; font-size: .83rem; background: #f8faff; border-top: 1px solid var(--garis); }
 
 /* 3. Beranda. Flexbox membagi area teks dan foto. */
@@ -144,10 +150,10 @@ footer { padding: 1.5rem 0; font-size: .83rem; background: #f8faff; border-top: 
 .album button[aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--utama); }
 .miniatur button:hover, .album button:hover { opacity: .85; }
 .miniatur button:focus-visible, .album button:focus-visible { outline-offset: 5px; }
-img[src$="hemat.jpg"] { object-position: center 78%; }
+img[src$="hemat.jpg"] { object-position: center 58%; }
 img[src$="nyaman.jpg"] { object-position: center 61%; }
 img[src$="lega.jpg"] { object-position: center 43%; }
-img[src$="mandi.jpg"] { object-position: center 70%; }
+img[src$="mandi.jpg"] { object-position: center 53%; }
 img[src$="dapur.jpg"] { object-position: center 42%; }
 .perbesar {
   position: absolute;
