@@ -53,4 +53,10 @@ OpenAI Codex membantu menulis perubahan kode, menjalankan pengujian otomatis, me
 | [061ccea](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2) | Enam gambar dengan izin belum jelas diganti dengan foto berlisensi dari Wikimedia Commons. Sumber dicantumkan di Tentang dan README. |
 | [Hasil uji otomatis](pengujian.md) | Ketujuh halaman diuji lokal. Pengujian oleh Codex dicatat terpisah dari review anggota. |
 
+### 31 Desember · Latihan presentasi dan perbaikan
+
+- Saat mencoba membuka Beranda, Mudrikah merekam pesan `Cannot GET /web1-kelompok08/index.html`. Setelah penggabungan folder, beranda ada di akar repositori. [Pengaturan Live Server](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/1d4b3a306cc663abaebeee43eb971b8b0804cbca) membuat alamat lama tetap dapat dipakai tanpa menyalin berkas situs.
+- Dengan bantuan Codex, Mudrikah memperbaiki [formulir Data penghuni](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/02c8343d79312686577e839468e9e1d444a3a502). Perubahan dari tab kedua kini terdeteksi sejak jendela formulir mulai terbuka. Tab pertama menyimpan isian di layar dan meminta pengguna memeriksa data terbaru sebelum mencoba lagi.
+- Uji otomatis di Chrome mencakup tujuh halaman pada 375, 768 dan 1280 px. Rincian ada di [hasil uji](pengujian.md). Bukti pengujian sebelumnya tersedia di [issue #3](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/3#issuecomment-8247040443), [issue #4](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/4#issuecomment-8247041096) dan [PR #9](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9#issuecomment-8247041739). Uji ini dicatat terpisah dari uji silang manual anggota.
+
 **Tindak lanjut.** Permintaan review PR #9 sudah dikirim ke Asikin dan Athaya. Perlu tinjauan langsung oleh anggota lain, pencatatan uji silang, refleksi pribadi B dan C, penggabungan ke main dan pengujian GitHub Pages sebelum perekaman.

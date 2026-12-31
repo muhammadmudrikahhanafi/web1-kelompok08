@@ -1,5 +1,21 @@
 # Pengujian lokal CR7kos
 
+## 31 Desember 2026 · Latihan di Live Server
+
+Uji otomatis berbantuan OpenAI Codex pada Chrome 159 di folder kerja cabang integrasi. Uji memakai profil browser sementara dan data fiktif. Perubahan terakhir pada kode aplikasi adalah [02c8343](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/02c8343d79312686577e839468e9e1d444a3a502).
+
+| Skenario | Hasil pengamatan |
+| --- | --- |
+| Beranda dan harga | Setelah memulai ulang Live Server, `/index.html` dan `/web1-kelompok08/index.html` menampilkan beranda yang sama. Klik Bandingkan harga di kedua alamat pada 375, 768 dan 1280 px membuka tabel di `kamar.html#harga`. Tarif per bulan Rp650.000, Rp900.000 dan Rp1.250.000. |
+| Publik | Pada ketiga lebar, filter kamar mandi dalam menghasilkan dua tipe dan luar satu tipe. Galeri berisi enam pilihan foto. Formulir menolak isian kosong dan menampilkan ringkasan survei Nyaman untuk data valid. |
+| Admin | Pada ketiga lebar, pencarian dan filter bekerja bersama. Nama ganda ditolak. Setelah A03 ditambah dan dilunasi, penerimaan menjadi Rp5.250.000. Membatalkan penghapusan mempertahankan sembilan baris. Setelah dikonfirmasi, tersisa delapan baris dan Rp4.600.000. Satu klik memanggil fungsi cetak satu kali dalam simulasi. Uji keyboard untuk tambah, ubah, hapus dan cetak juga lulus pada ketiga lebar. |
+| Dua tab | Awalnya data baru bisa tertimpa saat animasi buka berlangsung. Uji ulang Tambah, Ubah dan Hapus dengan perubahan di tab kedua menunjukkan peringatan. Tombol konfirmasi dinonaktifkan dan data di tab kedua tetap tersimpan. Setelah formulir dibuka kembali, A03 yang sudah terisi tidak bisa dipilih. |
+| Tampilan dan Console | Tujuh halaman pada tiga lebar, tanpa gulir horizontal halaman, galat JavaScript atau respons HTTP gagal pada skenario di atas. |
+
+### Bukti sebelum perbaikan dua tab
+
+Pada [9376bee](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/9376bee54ab90fd540c2bf23822af70e331829a0), uji lokal memeriksa 176 rujukan internal ke halaman, bagian halaman dan aset. Tidak ditemukan sasaran yang hilang. Nu HTML Checker lokal memeriksa tujuh halaman tanpa kesalahan atau peringatan. Lighthouse Mobile mencatat performa dan aksesibilitas 91 dan 100 pada Beranda serta 92 dan 100 pada Ringkasan. Skor di bawah berasal dari pengukuran sebelumnya.
+
 ## 31 Desember 2026 · Uji ulang cabang integrasi
 
 Pengujian otomatis dengan OpenAI Codex di Chrome 159.0.8154.113 melalui HTTP lokal menggunakan data fiktif. Versi [061ccea](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2) diuji melalui HTTP lokal. Foto dan fokus galeri sudah diperbarui. Uji silang anggota dan uji GitHub Pages perlu dicatat terpisah.
