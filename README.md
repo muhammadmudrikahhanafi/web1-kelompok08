@@ -4,7 +4,7 @@ Bahan belajar Tugas Akhir Pemrograman Web 1 (TIF1303), kelas 3A, Kelompok 08, te
 
 ## Mulai dari sini
 
-1. Clone [repositori kelompok](https://github.com/muhammadmudrikahhanafi/web1-kelompok08) atau ekstrak ZIP. Di VS Code, buka folder yang langsung memuat `index.html`, `admin/` dan `assets/`. Pada hasil clone, folder itu berada di `web1-kelompok08/` di dalam repositori.
+1. Clone [repositori kelompok](https://github.com/muhammadmudrikahhanafi/web1-kelompok08) atau ekstrak ZIP. Di VS Code, buka folder yang langsung memuat `index.html`, `admin/` dan `assets/`. Pada cabang integrasi ini, berkas tersebut berada di akar repositori.
 2. Jalankan **Open with Live Server** pada `index.html`. Alternatif jika Python tersedia, jalankan `python -m http.server 8000 --bind 127.0.0.1` di folder ini lalu buka [Beranda lokal](http://127.0.0.1:8000/).
 3. Buka **Kamar & Harga**, pilih satu tipe, lalu coba survei. Tautan **Admin** ada di bawah setiap halaman publik. Dari dashboard pilih **Situs publik** untuk kembali.
 4. Tanpa server, berkas HTML juga dapat dibuka langsung untuk melihat tata letak. Gunakan alamat HTTP yang sama di semua tab agar perubahan data dibagikan antarhalaman. Semua aset termasuk Bootstrap dan font tersedia lokal.
@@ -29,11 +29,11 @@ Kode A, B dan C mengikuti urutan pada daftar kelas. Tabel ini menunjukkan tanggu
 
 | Anggota | Publik | Dashboard | Interaksi dan tanggung jawab |
 | --- | --- | --- | --- |
-| A • Ketua | Beranda dan Kontak | Data penghuni | Navigasi, survei, pencarian, validasi, integrasi dan uji |
-| B | Tentang | Laporan | Aturan kos, galeri, audio dan cetak rekap sewa |
-| C | Kamar & Harga | Ringkasan | Filter tipe, detail kamar, statistik dan denah |
+| A • Mudrikah (ketua) | Beranda dan Kontak | Data penghuni | Navigasi, survei, pencarian, validasi, integrasi dan uji |
+| B • Asikin | Tentang | Laporan | Aturan kos, galeri, audio dan cetak rekap sewa |
+| C • Athaya | Kamar & Harga | Ringkasan | Filter tipe, detail kamar, statistik dan denah |
 
-Pada cabang awal `main` (7dcd859), empat berkas di dalam folder proyek masih kosong, yaitu `kamar.html`, `tentang.html`, `admin/index.html` dan `admin/laporan.html`. Saat menyatukan pekerjaan, pastikan tautan menuju halaman yang sudah terisi dan gunakan huruf besar serta kecil yang sama pada nama folder dan tautan.
+Cabang integrasi menyatukan tujuh halaman untuk diperiksa tim. Versi ini memuat penyesuaian filter kamar mandi di katalog dan warna teks mode gelap di dashboard. Lihat [pengujian lokal](docs/pengujian.md).
 
 ## Bagaimana data bekerja
 
@@ -60,7 +60,7 @@ Jika dibuka pada alamat dan profil browser yang sama, CR7kos mencoba menyalin da
 - [Proposal dua halaman](docs/proposal.pdf) dan [sumber yang dapat disunting](docs/proposal.html).
 - [Draf laporan](docs/laporan.pdf) dan [sumber yang dapat disunting](docs/laporan.html). Edit teks di VS Code, buka HTML dokumen, pilih Cetak → Simpan sebagai PDF, kertas A4, skala 100%, tanpa margin serta header/footer browser, cetak latar. Periksa pemenggalan halaman setelah mengedit.
 - [Logbook mingguan](docs/logbook.md), [panduan demo dan Git](docs/presentasi.md), [hasil pengujian](docs/pengujian.md).
-- GitHub Pages belum diverifikasi. Tambahkan tautan situs setelah memastikan halaman awal, navigasi dan aset dapat dibuka dari ponsel.
+- Alamat tujuan [GitHub Pages](https://muhammadmudrikahhanafi.github.io/web1-kelompok08/) belum aktif saat pengujian lokal. Perbarui status setelah situs bisa dibuka dari ponsel tanpa login.
 - Tautan video YouTube belum tersedia. Tambahkan setelah kelompok merekam presentasi sendiri.
 
 ## Sumber dan lisensi

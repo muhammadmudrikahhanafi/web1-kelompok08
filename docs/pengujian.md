@@ -1,5 +1,22 @@
 # Pengujian lokal CR7kos
 
+## 31 Desember 2026 · Simulasi gabungan sebelum publikasi
+
+Pengujian otomatis dengan OpenAI Codex di Chrome 159.0.8154.113 melalui HTTP lokal menggunakan data fiktif. Hasil ini hanya untuk versi gabungan pada komputer pengujian. Uji silang anggota dan uji GitHub Pages perlu dicatat terpisah.
+
+| Lingkup | Hasil lokal |
+| --- | --- |
+| Tata letak dan Console | Tujuh halaman pada 375, 768 dan 1280 px. Lebar konten sesuai layar. Tidak ditemukan galat Console atau pemuatan gagal selama skenario uji. |
+| HTML | Nu HTML Checker 26.12.22 lokal melaporkan 0 kesalahan dan 0 peringatan pada tujuh halaman. |
+| Beranda dan Tentang | Menu ponsel dapat ditutup. Enam foto, penanda aktif, panah, Esc, audio, transkrip dan tombol aturan berfungsi. |
+| Kamar dan Kontak | Filter kamar mandi luar menampilkan Hemat dan filter dalam menampilkan Nyaman serta Lega. Tautan detail Nyaman membawa pilihan ke formulir survei. Nama kosong, email tidak lengkap dan tanggal lampau ditolak. |
+| Ringkasan dan Data Penghuni | Sidebar, tema gelap, denah, pencarian bersama filter, reset dan urut diuji. A01 yang terisi dinonaktifkan. Nama Dara Widuri di A03 ditolak karena sudah terdaftar. |
+| Perubahan data | Awan Senja di A03 menambah penghuni dari 8 ke 9. Setelah dilunasi, penerimaan menjadi Rp5.250.000. Membatalkan hapus mempertahankan data. Setelah konfirmasi hapus, tersisa 8 penghuni dan penerimaan kembali ke Rp4.600.000. |
+| Laporan | Tombol cetak memanggil fungsi cetak satu kali. Hasil cetak simulasi dari mode gelap muat pada satu halaman A4. |
+| Lighthouse Mobile | Performa dan aksesibilitas [Beranda](bukti/lokal-beranda.png) 96 dan 100, [Ringkasan](bukti/lokal-ringkasan.png) 92 dan 100. |
+
+Bandingkan skor di atas dengan versi publik setelah terbit. Periksa dari ponsel tanpa login dan validasi kembali URL publik sebelum merekam.
+
 ## 29 Desember 2026 · Data penghuni dan survei
 
 Codex menjalankan pengujian otomatis di Chrome 159.0.8154.113 dengan data fiktif. Uji lintas halaman memakai salinan lokal gabungan `fitur/mudrikah-data` (6f6d98a) dan `fitur/mudrikah-survei` (310da2d). Kedua cabang tetap terpisah di Git. Bukti tampilan Data penghuni tersedia untuk [375 px](bukti/admin-data375.webp) dan [1280 px](bukti/admin-data1280.webp).
