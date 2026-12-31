@@ -4,10 +4,12 @@ Bahan belajar Tugas Akhir Pemrograman Web 1 (TIF1303), kelas 3A, Kelompok 08, te
 
 ## Mulai dari sini
 
-1. Clone [repositori kelompok](https://github.com/muhammadmudrikahhanafi/web1-kelompok08) atau ekstrak ZIP. Di VS Code, buka folder yang langsung memuat `index.html`, `admin/` dan `assets/`. Pada cabang integrasi ini, berkas tersebut berada di akar repositori.
-2. Jalankan **Open with Live Server** pada `index.html`. Alternatif jika Python tersedia, jalankan `python -m http.server 8000 --bind 127.0.0.1` di folder ini lalu buka [Beranda lokal](http://127.0.0.1:8000/).
-3. Buka **Kamar & Harga**, pilih satu tipe, lalu coba survei. Tautan **Admin** ada di bawah setiap halaman publik. Dari dashboard pilih **Situs publik** untuk kembali.
-4. Tanpa server, berkas HTML juga dapat dibuka langsung untuk melihat tata letak. Gunakan alamat HTTP yang sama di semua tab agar perubahan data dibagikan antarhalaman. Semua aset termasuk Bootstrap dan font tersedia lokal.
+1. Buka [repositori kelompok](https://github.com/muhammadmudrikahhanafi/web1-kelompok08) di VS Code. Pilih folder yang langsung berisi `index.html`, `admin/` dan `assets/`. Selama [PR #9](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9) masih ditinjau, gunakan cabang `integrasi/mudrikah-cr7kos`. Sesudah digabung, gunakan `main`.
+2. Dari Explorer VS Code, klik kanan `index.html` yang sejajar dengan `kamar.html` dan pilih **Open with Live Server**. Jika memakai port bawaan, buka [Beranda lokal](http://127.0.0.1:5500/index.html). Jika memakai Python, jalankan `python -m http.server 8000 --bind 127.0.0.1` dari folder tersebut lalu buka [port 8000](http://127.0.0.1:8000/).
+3. Klik **Bandingkan harga**. Tabel menampilkan tarif Hemat, Nyaman, dan Lega. Coba satu tipe lalu isi formulir survei. Gunakan tautan **Admin** di kaki halaman dan **Situs publik** untuk kembali.
+4. Untuk latihan dengan data awal, buka jendela penyamaran baru. Gunakan alamat dan port yang sama di semua tab uji. Font dan Bootstrap tersedia lokal.
+
+**Jika tab lama menampilkan `Cannot GET /web1-kelompok08/index.html`**, tutup tab berkas lama dan jalankan kembali Live Server dari beranda di folder utama. Pengaturan di [settings.json](.vscode/settings.json) memetakan alamat lama ke folder yang sama. Satu berkas beranda melayani kedua alamat di Live Server.
 
 Ini simulasi antarmuka. Tidak ada autentikasi, basis data, transaksi uang, atau pengiriman pesan. Hanya gunakan data fiktif. Perubahan disimpan di `localStorage` browser, tidak dibagikan ke perangkat lain. Bila penyimpanan ditolak, dashboard menampilkan peringatan dan perubahan hanya berlaku pada halaman saat ini. Untuk mengembalikan contoh, hapus hanya kunci `cr7kos-penghuni-v1` di DevTools → Application → Local Storage lalu muat ulang.
 
