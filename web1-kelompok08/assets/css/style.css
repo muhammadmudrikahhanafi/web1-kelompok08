@@ -140,9 +140,10 @@ footer { padding: 1.5rem 0; font-size: .83rem; background: #f8faff; border-top: 
 .miniatur { display: flex; gap: clamp(.45rem, .9vw, .85rem); }
 .miniatur button { flex: 1; min-width: 0; height: clamp(46px, 4.6vw, 62px); border-radius: 9px; }
 .miniatur img { height: 100%; border-radius: inherit; object-position: center 65%; }
-.miniatur button[aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--utama); }
+.miniatur button[aria-pressed="true"],
+.album button[aria-pressed="true"] { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--utama); }
 .miniatur button:hover, .album button:hover { opacity: .85; }
-.miniatur button:focus-visible { outline-offset: 5px; }
+.miniatur button:focus-visible, .album button:focus-visible { outline-offset: 5px; }
 img[src$="hemat.jpg"] { object-position: center 78%; }
 img[src$="nyaman.jpg"] { object-position: center 61%; }
 img[src$="lega.jpg"] { object-position: center 43%; }
