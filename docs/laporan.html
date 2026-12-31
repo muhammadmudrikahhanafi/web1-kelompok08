@@ -34,7 +34,7 @@
         </div>
         <h2 class="sub">Batas simulasi</h2>
         <p>Data hanya berlaku untuk periode Desember 2026 pada browser yang dipakai. Tidak ada akun, pembayaran daring, atau pengiriman formulir. Lokasi, tarif, dan penghuni adalah contoh.</p>
-        <p class="note">Dokumen ini mencatat prototipe belajar. Kontribusi, tautan publik, hasil uji silang dan refleksi pribadi perlu dilengkapi oleh kelompok berdasarkan pekerjaan sebenarnya.</p>
+        <p class="note">Semua identitas penghuni dan transaksi pada situs ini fiktif. Enam foto dari Wikimedia Commons dipakai sebagai ilustrasi. Kredit dan lisensinya tercatat pada halaman 9.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>01 / 09</strong></footer>
     </div>
@@ -157,7 +157,7 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
       <div class="isi">
         <div class="label">05 · Pengujian</div>
         <h2>Uji lokal dan hasil pengamatan</h2>
-        <p>Pengujian otomatis di Chrome 159 melalui HTTP lokal, 25 Desember 2026. Hasil ini berlaku untuk versi contoh yang diuji.</p>
+        <p>Uji otomatis di Chrome 159 pada 31 Desember 2026. Versi <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2">061ccea</a> diakses melalui HTTP lokal memakai data fiktif.</p>
         <table>
           <thead><tr><th scope="col">Pemeriksaan</th><th scope="col">Metode dan hasil</th></tr></thead>
           <tbody>
@@ -166,10 +166,10 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
             <tr><td>768 px</td><td>Ketujuh halaman tidak memiliki gulir horizontal pada dokumen. Ringkasan memakai dua kartu per baris.</td></tr>
             <tr><td>1280 px</td><td>Ketujuh halaman pas di layar. Sidebar tetap di kiri, dan ringkasan menampilkan empat kartu per baris.</td></tr>
             <tr><td>Console</td><td>Tidak terdeteksi error JavaScript atau respons HTTP 400 ke atas dalam skenario uji.</td></tr>
-            <tr><td>Papan ketik</td><td>Tab dan Enter untuk tambah dan hapus. Enter untuk pengurutan dan ubah. Escape untuk menutup menu, foto, offcanvas, dan konfirmasi hapus. Uji manual seluruh urutan Tab belum dilakukan.</td></tr>
+        <tr><td>Papan ketik</td><td>Tab dan Enter menjalankan tambah, ubah, cetak serta hapus. Esc menutup dialog. Di galeri, Esc lalu Enter membuka kembali foto terakhir yang dipilih.</td></tr>
             <tr><td>Pencarian</td><td>Tiga tunggakan awal menjadi satu saat mencari “angKAsa”. Saat status diubah ke Lunas, hasil menjadi nol. Reset mengembalikan delapan penghuni.</td></tr>
             <tr><td>Validasi</td><td>Nama ganda serta kamar terisi ditolak. Email yang tidak lengkap pada formulir survei menghasilkan pesan di halaman.</td></tr>
-            <tr><td>Penyimpanan</td><td>Data bertahan setelah reload. Katalog tab lain ikut berubah. Saat localStorage ditolak, peringatan dan delapan data awal tampil.</td></tr>
+        <tr><td>Penyimpanan</td><td>Setelah penambahan A03, data tetap ada saat halaman dimuat ulang. Simulasi 0, 8 dan 12 penghuni menghasilkan 12, 4 dan 0 kamar kosong.</td></tr>
           </tbody>
         </table>
         <h3>Uji perubahan kamar A03</h3>
@@ -182,7 +182,7 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
             <tr><td>Hapus entri uji</td><td>4</td><td>Rp4.600.000</td><td>Rp2.800.000</td></tr>
           </tbody>
         </table>
-        <p class="small">Uji ulang pada ponsel fisik dan URL publik setelah proyek tim diterbitkan. Simpan bukti W3C Validator serta hasil Lighthouse untuk versi yang akan dikumpulkan.</p>
+        <p class="small">Pemeriksaan otomatis dibantu OpenAI Codex. Uji silang oleh anggota, akses ponsel fisik dan pengujian alamat publik masih menunggu tindak lanjut.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>06 / 09</strong></footer>
     </div>
@@ -194,16 +194,19 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
       <div class="isi">
         <div class="label">05 · Bukti Lighthouse</div>
         <h2>Kinerja dan aksesibilitas seluler</h2>
-        <p>Mode mobile Lighthouse 12.8.2, server lokal. Kedua halaman melampaui ambang 80 untuk Performance dan Accessibility. Hasil pada jaringan publik dapat berbeda.</p>
-        <figure class="narrow">
-          <img src="bukti/skor-index.webp" alt="Skor Lighthouse mobile Beranda" width="1040" height="720">
-          <figcaption><strong>Beranda</strong> · Performance 94 · Accessibility 100</figcaption>
-        </figure>
-        <figure class="narrow">
-          <img src="bukti/skor-admin.webp" alt="Skor Lighthouse mobile Ringkasan" width="1040" height="720">
-          <figcaption><strong>Ringkasan</strong> · Performance 93 · Accessibility 100</figcaption>
-        </figure>
-        <p class="note">Setiap foto JPEG berukuran kurang dari 300 KB. Foto utama mendapat prioritas tinggi. Audio jadwal survei di halaman Tentang dimuat ketika pengunjung menekan tombol putar.</p>
+        <p>Chrome menjalankan Lighthouse 12.8.2 dalam mode mobile di server lokal. Kedua halaman melampaui ambang 80 untuk performa dan aksesibilitas.</p>
+        <figure><img src="bukti/lokal-beranda.png" width="1386" height="218" alt="Beranda mendapat skor performa 91 dan aksesibilitas 100"><figcaption>Beranda · Performa 91 · Aksesibilitas 100</figcaption></figure>
+        <figure><img src="bukti/lokal-ringkasan.png" width="1386" height="218" alt="Ringkasan mendapat skor performa 94 dan aksesibilitas 100"><figcaption>Ringkasan · Performa 94 · Aksesibilitas 100</figcaption></figure>
+        <h3>Perbaikan yang diuji kembali</h3>
+        <table>
+          <thead><tr><th>Bagian</th><th>Temuan dan hasil pengujian</th></tr></thead>
+          <tbody>
+            <tr><td>Galeri</td><td>Setelah berpindah ke Kamar Hemat dan menutup foto, fokus sempat kembali ke Gedung. Kini Esc diikuti Enter membuka Kamar Hemat kembali, termasuk ketika kedua tombol ditekan berurutan tanpa jeda.</td></tr>
+            <tr><td>Katalog</td><td>Filter kamar mandi luar sempat menampilkan hasil kosong. Setelah atribut data-mandi digunakan, hanya Hemat yang tampil. Pilihan dalam menghasilkan Nyaman dan Lega.</td></tr>
+            <tr><td>Dashboard</td><td>Warna teks mode gelap diperbaiki pada Ringkasan dan Data Penghuni. Pemeriksaan otomatis pada 375 dan 1280 px tidak menemukan masalah kontras pada tampilan yang diuji.</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Enam JPEG di bawah 150 KB per foto. Skor di atas berlaku pada komputer uji. Ulangi Lighthouse dan pemeriksaan HTML pada alamat GitHub Pages setelah situs terbit.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>07 / 09</strong></footer>
     </div>
@@ -214,42 +217,25 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
       </header>
       <div class="isi">
         <div class="label">06–07 · Kolaborasi dan refleksi</div>
-        <h2>Pembagian kerja kelompok</h2>
+        <h2>Pembagian kerja dan bukti kontribusi</h2>
+        <p>Riwayat cabang integrasi sampai <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2">061ccea</a> pada 31 Desember 2026. Hitungan mengecualikan merge dan mencakup unggahan awal. Tabel menunjukkan tanggung jawab serta contoh perubahan yang tercatat.</p>
         <table>
-          <thead><tr><th scope="col">Peran</th><th scope="col">Halaman publik</th><th scope="col">Dashboard</th><th scope="col">Interaksi dan tanggung jawab</th></tr></thead>
+          <thead><tr><th>Anggota</th><th>Halaman dan interaksi</th><th>Commit</th><th>Bukti</th></tr></thead>
           <tbody>
-            <tr><td>A · Ketua</td><td>Beranda, Kontak</td><td>Data penghuni</td><td>Survei, validasi, filter, modal, integrasi dan uji</td></tr>
-            <tr><td>B</td><td>Tentang</td><td>Laporan</td><td>Aturan, galeri, audio dan cetak rekap sewa</td></tr>
-            <tr><td>C</td><td>Kamar &amp; Harga</td><td>Ringkasan</td><td>Filter tipe, detail kamar, statistik dan denah</td></tr>
+            <tr><td>A · Mudrikah</td><td>Beranda, Kontak dan Data Penghuni. Validasi survei, pencarian, modal dan integrasi.</td><td>26</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/1">PR #1</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/2">PR #2</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9">PR #9</a></td></tr>
+            <tr><td>B · Asikin</td><td>Tentang dan Laporan. Aturan tinggal, galeri dan rincian sewa.</td><td>3</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/c3652ed08c4043eaa9740872f5a308409ec5fa42">c3652ed</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/6">PR #6</a></td></tr>
+            <tr><td>C · Athaya</td><td>Kamar &amp; Harga dan Ringkasan. Filter, detail kamar dan denah.</td><td>11</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/9976f3f31be271520ee5d10b2b3e37dd882c0dc1">9976f3f</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/f10e690384a22550914c5c62a8abc662f69fe8d4">f10e690</a></td></tr>
           </tbody>
         </table>
-        <h3>Bukti kontribusi di GitHub</h3>
-        <p>Per 30 Desember 2026, akun <a href="https://github.com/muhammadmudrikahhanafi">muhammadmudrikahhanafi</a> mencatat <strong>14 commit unik</strong>. Jumlah ini mencakup satu unggahan awal dan 13 commit berikutnya. Kedua pull request masih menunggu ulasan.</p>
-        <table>
-          <thead><tr><th scope="col">Anggota</th><th scope="col">Jumlah commit</th><th scope="col">Bukti pekerjaan</th><th scope="col">Pemeriksaan halaman rekan</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>A · Mudrikah</td>
-              <td>14</td>
-              <td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/7dcd859a5f9b4be0d016e5d9eb6e31fa264b3e9f">Struktur awal</a> (1)<br>
-                <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/1">PR #1 · Survei</a> (4)<br>
-                <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/2">PR #2 · Data Penghuni</a> (8)<br>
-                <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/a05bf94d6d91c97478473f9005fbe20a796c2d9b">Keputusan tim di logbook</a> (1)</td>
-              <td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/3">Issue #3 · Tentang</a><br>
-                <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/4">Issue #4 · Kamar dan Ringkasan</a><br>
-                Temuan berasal dari uji otomatis Codex.<br>Uji silang manual belum tercatat.</td>
-            </tr>
-            <tr><td>B</td><td>Belum diisi</td><td>Belum diisi</td><td>Belum diisi</td></tr>
-            <tr><td>C</td><td>Belum diisi</td><td>Belum diisi</td><td>Belum diisi</td></tr>
-          </tbody>
-        </table>
-        <p class="small">Codex membantu menulis kode untuk <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/53cca198ca4399b894b4002c8fd4654ccf3ddcfc">validasi tanggal WITA</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/6d88439b8c4634b5ba7eec92d109565599619b10">info sisa kamar</a>, <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/f7cc47183538daa3219c6830ad400b4bb80b2ef0">validasi penghuni</a> dan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/6f6d98acb5e45fe033497b715452fdffe69f77e5">sinkronisasi dua tab</a>.</p>
+        <p class="small">A mencakup 25 commit atas nama M Mudrikah Hanafi dan satu unggahan awal. Jumlah ini tidak mengukur bobot kontribusi. Pemindahan file dan perubahan spasi tidak dihitung untuk target 10 commit bermakna per orang.</p>
+        <h3>Integrasi dan uji silang</h3>
+        <p>Perubahan galeri dan cetak dari A masuk melalui <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/7">PR #7</a> dan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/8">PR #8</a>. Pada integrasi, A memakai versi penyesuaian Kamar dan Ringkasan untuk mengatasi konflik dengan berkas bersama. Catatan kendala ada di <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/3">issue #3</a> dan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/4">issue #4</a>. Ulasan mandiri anggota untuk PR #9 belum tercatat.</p>
         <h3>Refleksi individu</h3>
         <p class="refleksi"><strong>Anggota A · Mudrikah</strong> — Saya menguji formulir survei di halaman Kontak. Saat datanya lengkap, ringkasan kunjungan muncul. Saat saya mengosongkan nama atau salah menulis format email, formulir menampilkan pesan kesalahan. Setelah saya mencatat hasil uji di logbook dan melakukan commit, saya bingung melihat tulisan “Sync Changes 1↑” di VS Code. Saya lalu melakukan push dan meminta bantuan untuk memeriksa <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/d20180c511a2cb134679fd547873337421837a94">logbook di GitHub</a>. Dari situ saya belajar bahwa commit mencatat perubahan di laptop dan push mengirimkannya ke GitHub.</p>
-        <p class="refleksi"><strong>Anggota B</strong> · Belum diisi.</p>
-        <p class="refleksi"><strong>Anggota C</strong> · Belum diisi.</p>
+        <p class="refleksi"><strong>Asikin</strong> · Paragraf pribadi mengenai pekerjaan, kendala dan penyelesaiannya belum diterima.</p>
+        <p class="refleksi"><strong>Athaya</strong> · Paragraf pribadi mengenai pekerjaan, kendala dan penyelesaiannya belum diterima.</p>
         <h3>Tautan pengumpulan</h3>
-        <p><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08">Repositori Kelompok 08</a> · Lengkapi dan uji tautan GitHub Pages serta video setelah publikasi.</p>
+        <p><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08">Repositori Kelompok 08</a> · <a href="https://muhammadmudrikahhanafi.github.io/web1-kelompok08/">Alamat tujuan GitHub Pages</a> belum aktif. Video belum diunggah.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>08 / 09</strong></footer>
     </div>
@@ -261,28 +247,27 @@ targetHapus = penghuni.find(orang =&gt; orang.kamar === nomor);</pre>
       <div class="isi">
         <div class="label">08–09 · Transparansi dan referensi</div>
         <h2>Penggunaan alat bantu AI</h2>
-        <p>Saya memperkirakan <strong>OpenAI Codex</strong> membantu sekitar separuh pengerjaan prototipe, termasuk penulisan dan pengujian kode. Bantuan lainnya meliputi dokumentasi, ulasan kode, dan commit.</p>
-        <h3>Contoh pertanyaan (diringkas)</h3>
-        <p class="note">Bagaimana membuat prototipe situs kos mahasiswa yang sederhana dan sesuai modul praktikum?</p>
-        <h3>Kontribusi Mudrikah pada prototipe</h3>
-        <p>Saya memilih tema rumah kos mahasiswa dan ikut mengerjakan prototipe CR7kos. Setelah melihat rancangan awal, saya meminta agar nama SelaKos diganti menjadi CR7kos dan video tur dihapus. Saya memilih enam foto untuk memperlihatkan perbedaan antarkamar dan fasilitas kos.</p>
-        <p>Saya menguji formulir survei secara manual dengan data lengkap, nama kosong, dan format email yang salah. Hasilnya tercatat di halaman 8.</p>
-        <h3>Pendampingan anggota kelompok</h3>
-        <p>Saya memandu Asikin dan Athaya memilih branch, memeriksa perubahan di VS Code, lalu melakukan commit dan push. Dengan bantuan Codex, saya menyiapkan perbaikan berikut.</p>
-        <table>
-          <thead><tr><th scope="col">Anggota</th><th scope="col">Perbaikan kode</th><th scope="col">GitHub</th></tr></thead>
+        <p>Mudrikah memilih tema rumah kos mahasiswa dan ikut menyusun prototipe. Ia menentukan nama CR7kos, meminta tampilan sederhana tanpa video tur, memilih isi galeri, menguji formulir survei, dan membantu rekan memahami commit serta push.</p>
+        <p>Menurut perkiraan Mudrikah, sekitar separuh pekerjaan prototipe dibantu <strong>OpenAI Codex</strong>. Bantuan mencakup penulisan dan perbaikan kode, pengujian otomatis, pencarian foto berlisensi, dokumentasi serta penyiapan commit dan pull request.</p>
+        <h3>Contoh permintaan dan revisi</h3>
+        <p class="note">Bagaimana membuat prototipe kos yang mengikuti modul, dan bagaimana mengembalikan fokus ke foto terakhir setelah galeri ditutup?</p>
+        <p>Rancangan awal disesuaikan menjadi empat halaman publik dan tiga halaman admin. Video tur diganti audio jadwal dengan transkrip. Saat uji keyboard, menunggu peristiwa <em>close</em> membuat Enter kadang membuka foto awal. Perbaikan <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/b5bb7f30aaec224fbc4976b060521cef39eab162">b5bb7f3</a> memindahkan fokus saat dialog ditutup. Foto awal diganti karena izin pemakaian belum dapat dibuktikan.</p>
+        <h3>Foto ilustrasi dari Wikimedia Commons</h3>
+        <table class="sumber">
+          <thead><tr><th>Penggunaan</th><th>Judul foto dan tautan sumber</th><th>Kreator</th><th>Lisensi</th></tr></thead>
           <tbody>
-            <tr><td>Asikin</td><td>Memperbaiki penanda foto aktif di galeri dan mencocokkan transkrip dengan audio.</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/5#pullrequestreview-6557154723">PR&nbsp;#5</a></td></tr>
-            <tr><td>Athaya</td><td>Memperbaiki filter kamar mandi luar dan menghitung sisa kamar dari data penghuni.</td><td><a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/issues/4">Issue&nbsp;#4</a></td></tr>
+<tr><td>Halaman kos</td><td><a href="https://commons.wikimedia.org/wiki/File:Gedung_Asrama_SMAN_Sumsel.jpg">Gedung Asrama SMAN Sumsel</a></td><td>Zeeyaza</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+<tr><td>Kamar Hemat</td><td><a href="https://commons.wikimedia.org/wiki/File:Single_dorm_room,_UVA.jpg">Single dorm room, UVA</a></td><td>Packer1028</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
+<tr><td>Kamar Nyaman</td><td><a href="https://commons.wikimedia.org/wiki/File:Single_room_at_I-house_dorm.jpg">Single room at I-house dorm</a></td><td>Drmnh</td><td><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></td></tr>
+<tr><td>Kamar Lega</td><td><a href="https://commons.wikimedia.org/wiki/File:Singature_Hotel_Bali_-_room.jpg">Singature Hotel Bali - room</a></td><td>M</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
+<tr><td>Kamar mandi</td><td><a href="https://commons.wikimedia.org/wiki/File:Bright_bathroom_with_mirror_and_sink.jpg">Bright bathroom with mirror and sink</a></td><td>Shixart1985</td><td><a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></td></tr>
+<tr><td>Sudut dapur</td><td><a href="https://commons.wikimedia.org/wiki/File:Apartment_Kitchen_with_Sink_and_Oven.jpg">Apartment Kitchen with Sink and Oven</a></td><td>Kurt Kaiser</td><td><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></td></tr>
           </tbody>
         </table>
-        <h3>Daftar pustaka dan sumber aset</h3>
-        <p>1. Saidi. (2026). <em>Tugas Akhir Kelompok — Pemrograman Web 1 (TIF1303)</em>, bagian 5.4 dan 7.2.</p>
-        <p>2. Saidi. (2026). <em>Modul Praktikum Pertemuan 5 — Box Model, Flexbox &amp; Positioning.</em></p>
-        <p>3. Bootstrap Team. <a href="https://getbootstrap.com/docs/5.3/">Dokumentasi Bootstrap 5.3</a>. Proyek memakai versi 5.3.8 (lisensi MIT).</p>
-        <p>4. The Plus Jakarta Sans Project Authors. <a href="https://github.com/tokotype/PlusJakartaSans">Plus Jakarta Sans</a> (SIL Open Font License 1.1).</p>
-        <p>Nama berkas untuk keenam foto tercatat di <a href="https://github.com/muhammadmudrikahhanafi/web1-kelompok08/blob/51f1c1ec0d6d612fb318f79e538720efb5d65075/web1-kelompok08/README.md#asal-gambar">README.md</a>. Sumber dan izin pakai belum terverifikasi.</p>
-        <p>Logo, ikon, denah, dan peta dibuat dalam format SVG dengan bantuan Codex. Audio jadwal survei menggunakan suara sintetis Microsoft Zira Desktop.</p>
+        <p class="small">Foto gedung dipakai apa adanya. Lima foto interior diperkecil dan dikompresi. Masing-masing mempertahankan lisensi sumbernya.</p>
+        <h3>Referensi dan aset lain</h3>
+        <p class="small">Saidi. <em>Tugas Akhir Kelompok, Pemrograman Web 1 (TIF1303)</em>, bagian 3–7. Modul praktikum pertemuan 5 tentang Box Model, Flexbox dan Positioning.</p>
+        <p class="small"><a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3.8</a> (MIT) dan <a href="https://github.com/tokotype/PlusJakartaSans">Plus Jakarta Sans</a> (SIL OFL 1.1). Logo, denah, peta dan ikon berupa SVG berbantuan Codex. Audio jadwal dibuat dengan suara sintetis Microsoft Zira Desktop dan FFmpeg.</p>
       </div>
       <footer><span>Pemrograman Web 1 · TIF1303 · 3A</span><strong>09 / 09</strong></footer>
     </div>

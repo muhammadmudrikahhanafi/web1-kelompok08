@@ -1,25 +1,33 @@
 # Pengujian lokal CR7kos
 
-## 31 Desember 2026 · Simulasi gabungan sebelum publikasi
+## 31 Desember 2026 · Uji ulang cabang integrasi
 
-Pengujian otomatis dengan OpenAI Codex di Chrome 159.0.8154.113 melalui HTTP lokal menggunakan data fiktif. Hasil ini hanya untuk versi gabungan pada komputer pengujian. Uji silang anggota dan uji GitHub Pages perlu dicatat terpisah.
+Pengujian otomatis dengan OpenAI Codex di Chrome 159.0.8154.113 melalui HTTP lokal menggunakan data fiktif. Versi [061ccea](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2) diuji melalui HTTP lokal. Foto dan fokus galeri sudah diperbarui. Uji silang anggota dan uji GitHub Pages perlu dicatat terpisah.
 
 | Lingkup | Hasil lokal |
 | --- | --- |
 | Tata letak dan Console | Tujuh halaman pada 375, 768 dan 1280 px. Lebar konten sesuai layar. Tidak ditemukan galat Console atau pemuatan gagal selama skenario uji. |
-| HTML | Nu HTML Checker 26.12.22 lokal melaporkan 0 kesalahan dan 0 peringatan pada tujuh halaman. |
+| HTML | [Nu HTML Checker 26.12.22 lokal](bukti/validator.txt) melaporkan 0 kesalahan dan 0 peringatan pada tujuh halaman. |
 | Beranda dan Tentang | Menu ponsel dapat ditutup. Enam foto, penanda aktif, panah, Esc, audio, transkrip dan tombol aturan berfungsi. |
 | Kamar dan Kontak | Filter kamar mandi luar menampilkan Hemat dan filter dalam menampilkan Nyaman serta Lega. Tautan detail Nyaman membawa pilihan ke formulir survei. Nama kosong, email tidak lengkap dan tanggal lampau ditolak. |
 | Ringkasan dan Data Penghuni | Sidebar, tema gelap, denah, pencarian bersama filter, reset dan urut diuji. A01 yang terisi dinonaktifkan. Nama Dara Widuri di A03 ditolak karena sudah terdaftar. |
 | Perubahan data | Awan Senja di A03 menambah penghuni dari 8 ke 9. Setelah dilunasi, penerimaan menjadi Rp5.250.000. Membatalkan hapus mempertahankan data. Setelah konfirmasi hapus, tersisa 8 penghuni dan penerimaan kembali ke Rp4.600.000. |
 | Laporan | Tombol cetak memanggil fungsi cetak satu kali. Hasil cetak simulasi dari mode gelap muat pada satu halaman A4. |
-| Lighthouse Mobile | Performa dan aksesibilitas [Beranda](bukti/lokal-beranda.png) 96 dan 100, [Ringkasan](bukti/lokal-ringkasan.png) 92 dan 100. |
+| Lighthouse Mobile | Performa dan aksesibilitas [Beranda](bukti/lokal-beranda.png) 91 dan 100, [Ringkasan](bukti/lokal-ringkasan.png) 94 dan 100. |
+
+### Uji fokus dan akses keyboard
+
+- Buka foto Gedung di Tentang menggunakan Enter. Pindah ke Kamar Hemat menggunakan panah kanan. Tekan Esc dan Enter. Kamar Hemat kembali terbuka. Uji cepat dilakukan dengan tiga jeda di setiap lebar, masing-masing dua kali.
+- Tombol Tutup juga memindahkan fokus ke pilihan terakhir. Di Beranda fokus tetap pada tombol perbesar. Pada 375 px, Tab, Enter dan Esc menjalankan menu, sidebar, pergantian tema, pencarian dan reset.
+- Di 1280 px, alur pengurutan, tambah, peringatan duplikat, ubah, cetak dan hapus dijalankan dari papan ketik. Pembatalan hapus mempertahankan A03. Setelah konfirmasi, jumlah penghuni kembali ke delapan.
+- Halaman publik dan admin diperiksa pada 375, 768 dan 1280 px. Pemeriksaan aksesibilitas otomatis tambahan di 375 dan 1280 px juga mencakup tema gelap admin. Tidak ada pelanggaran yang dilaporkan dalam aturan yang diuji.
+- Dengan 0, 12 dan 8 penghuni fiktif, jumlah kosong berturut-turut 12, 0 dan 4. Saat semua kamar terisi, Tambah penghuni dinonaktifkan.
 
 Bandingkan skor di atas dengan versi publik setelah terbit. Periksa dari ponsel tanpa login dan validasi kembali URL publik sebelum merekam.
 
 ## 29 Desember 2026 · Data penghuni dan survei
 
-Codex menjalankan pengujian otomatis di Chrome 159.0.8154.113 dengan data fiktif. Uji lintas halaman memakai salinan lokal gabungan `fitur/mudrikah-data` (6f6d98a) dan `fitur/mudrikah-survei` (310da2d). Kedua cabang tetap terpisah di Git. Bukti tampilan Data penghuni tersedia untuk [375 px](bukti/admin-data375.webp) dan [1280 px](bukti/admin-data1280.webp).
+Codex menjalankan pengujian otomatis di Chrome 159.0.8154.113 dengan data fiktif. Uji lintas halaman memakai salinan lokal gabungan `fitur/mudrikah-data` (6f6d98a) dan `fitur/mudrikah-survei` (310da2d). Kedua cabang tetap terpisah di Git. Tangkapan layar terbaru Data Penghuni tersedia untuk [375 px](bukti/admin-data375.webp) dan [1280 px](bukti/admin-data1280.webp).
 
 | Langkah uji | Hasil |
 | --- | --- |
@@ -41,8 +49,8 @@ Pada 25 Desember 2026, pengujian otomatis dijalankan di Chrome 159.0.8154.113 me
 | Pemeriksaan | Hasil yang diamati |
 | --- | --- |
 | [Nu HTML Checker](bukti/validator.txt) versi 26.12.22, lokal | Tujuh halaman aplikasi tanpa error dan peringatan. Belum ada pemeriksaan URL terbit di validator.w3.org. |
-| [Beranda • Lighthouse mobile 12.8.2](bukti/skor-index.webp) | Performance 94, Accessibility 100 |
-| [Ringkasan • Lighthouse mobile 12.8.2](bukti/skor-admin.webp) | Performance 93, Accessibility 100 |
+| Beranda · Lighthouse mobile 12.8.2 | Performance 94, Accessibility 100 |
+| Ringkasan · Lighthouse mobile 12.8.2 | Performance 93, Accessibility 100 |
 | Chrome, lebar 375, 768, dan 1280 px | Seluruh 21 kombinasi sama lebar dengan viewport. Satu h1 dan satu aria-current aktif per halaman. Keenam foto dan dua denah berhasil dimuat. Tabel laporan memiliki area gulir internal. |
 | Console | Tidak terdeteksi error JavaScript, error console atau respons HTTP 400 ke atas dalam skenario uji. |
 | Papan ketik | Alur tambah dan hapus dengan Tab serta Enter berhasil di desktop. Enter berfungsi untuk pengurutan dan ubah. Panah kiri dan kanan mengganti foto. Escape menutup foto, menutup offcanvas dan membatalkan hapus. Belum menguji semua jalur Tab secara manual. |

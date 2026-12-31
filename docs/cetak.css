@@ -74,3 +74,8 @@ pre { background: #132848; font: 9.1pt/1.5 Consolas,monospace; color: #f6fffc; w
 .laporan .halaman:nth-child(3) .screens { max-width: 156mm; }
 .laporan .halaman:nth-child(3) table { font-size: 9pt; }
 .laporan .halaman:nth-child(8) { font-size: 9.8pt; }
+
+.laporan .sumber { font-size: 8.6pt; }
+.laporan .halaman:nth-child(7) figure { margin: 4mm auto; max-width: 150mm; }
+.laporan .halaman:nth-child(8) .refleksi { min-height: 0; padding-block: 1.8mm; }
+.laporan .halaman:nth-child(8) .isi { line-height: 1.48; }

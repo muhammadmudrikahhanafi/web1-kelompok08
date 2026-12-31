@@ -1,14 +1,14 @@
 # Logbook Kelompok 08
 
-Isi setiap minggu berdasarkan kegiatan nyata. Salin satu blok untuk setiap minggu tambahan. Hubungkan catatan dengan issue, commit, dan pull request yang sesuai.
+Catatan proyek CR7kos, kelas 3A. Ringkasan B dan C disusun dari riwayat Git. Rencana tindak lanjut perlu ditinjau pemilik tugas.
 
-## Minggu ke-1 (28–30 Desember 2026)
+## Minggu ke-1 (28–31 Desember 2026)
 
 | Anggota | Yang dikerjakan dan bukti | Kendala | Rencana minggu depan |
 | --- | --- | --- | --- |
 | A | Menguji formulir survei, memperbaiki pengelolaan data penghuni dengan bantuan Codex, serta mengajukan [PR #1](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/1) dan [PR #2](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/2). | Empat halaman di folder proyek masih kosong sehingga alur lengkap belum bisa diuji. | Uji halaman rekan, tindak lanjuti ulasan kedua PR, lalu uji ketujuh halaman setelah penggabungan. |
-| B | | | |
-| C | | | |
+| B · Asikin | Menyesuaikan halaman Tentang serta tombol aturan di [3305b37](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/3305b37e2d94620df1228bc4f5da84dc9ee2d201), memperbaiki JavaScript di [c3652ed](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/c3652ed08c4043eaa9740872f5a308409ec5fa42) dan menambahkan halaman Laporan di [7d92255](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/7d92255b37f26f467fcd53dec1053f15b1216b99). | Struktur folder dan kapitalisasi jalur aset sempat berbeda. | Periksa kembali hasil integrasi Tentang dan Laporan. |
+| C · Athaya | Menata bagian admin di [d6fb19a](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/d6fb19a0596efa58c0895ac10b94a4d158c15795), memperbaiki Kamar di [9976f3f](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/9976f3f31be271520ee5d10b2b3e37dd882c0dc1) dan melengkapi halaman melalui [f10e690](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/f10e690384a22550914c5c62a8abc662f69fe8d4). | Terdapat dua susunan folder dan filter luar tidak cocok dengan data kartu. | Cocokkan versi gabungan dengan perubahan di cabang Kamar. |
 
 ### Keputusan tim minggu ini
 
@@ -43,26 +43,14 @@ Kedua PR masih menunggu ulasan dan kedua issue masih terbuka. Uji silang manual 
 
 OpenAI Codex membantu menulis perubahan kode, menjalankan pengujian otomatis, menyusun dokumentasi dan menyiapkan commit.
 
-## Minggu ke-2 (tanggal …)
+### 31 Desember · Integrasi dan pengujian ulang
 
-| Anggota | Yang dikerjakan dan bukti | Kendala | Rencana minggu depan |
-| --- | --- | --- | --- |
-| A | | | |
-| B | | | |
-| C | | | |
+| Bukti | Temuan dan tindakan |
+| --- | --- |
+| [PR #7](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/7) dan [PR #8](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/8) | Perubahan galeri, mode gelap dan cetak dari Mudrikah masuk ke cabang Tentang dan Laporan. Keduanya masih memerlukan integrasi ke main. |
+| [PR #9](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/pull/9) | Mudrikah menyatukan cabang melalui akun sendiri dengan bantuan Codex. Riwayat Athaya dipertahankan. Untuk menyelesaikan konflik digunakan dua halaman dari paket penyesuaian Kamar dan Ringkasan serta file bersama hasil integrasi. |
+| [0d74137](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/0d74137a994c8b41ea848de8513c36c73680ed68) dan [b5bb7f3](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/b5bb7f30aaec224fbc4976b060521cef39eab162) | Fokus keyboard sempat kembali ke gedung saat Esc langsung diikuti Enter. Uji ulang menampilkan foto terakhir di tiga lebar layar. |
+| [061ccea](https://github.com/muhammadmudrikahhanafi/web1-kelompok08/commit/061ccea37463becb1c6a8ade71269dd50f1668c2) | Enam gambar dengan izin belum jelas diganti dengan foto berlisensi dari Wikimedia Commons. Sumber dicantumkan di Tentang dan README. |
+| [Hasil uji otomatis](pengujian.md) | Ketujuh halaman diuji lokal. Pengujian oleh Codex dicatat terpisah dari review anggota. |
 
-Keputusan tim minggu ini …
-
-Temuan dan tindak lanjut …
-
-## Minggu ke-3 (tanggal …)
-
-| Anggota | Yang dikerjakan dan bukti | Kendala | Rencana minggu depan |
-| --- | --- | --- | --- |
-| A | | | |
-| B | | | |
-| C | | | |
-
-Keputusan tim minggu ini …
-
-Temuan dan tindak lanjut …
+**Tindak lanjut.** Permintaan review PR #9 sudah dikirim ke Asikin dan Athaya. Perlu tinjauan langsung oleh anggota lain, pencatatan uji silang, refleksi pribadi B dan C, penggabungan ke main dan pengujian GitHub Pages sebelum perekaman.
