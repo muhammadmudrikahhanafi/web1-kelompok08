@@ -124,13 +124,6 @@ if (layarFoto) {
     tombolKanan.addEventListener("click", () => tampilkanFoto(indeks + 1));
   }
 
-  // Saat galeri Tentang ditutup, fokus mengikuti foto terakhir yang dipilih.
-  if (!fotoUtama && jumlah) {
-    layarFoto.addEventListener("close", () => {
-      if (!layarFoto.open) pilihanFoto[indeks].focus();
-    });
-  }
-
   layarFoto.addEventListener("keydown", event => {
     if (event.key === "ArrowLeft") tampilkanFoto(indeks - 1);
     if (event.key === "ArrowRight") tampilkanFoto(indeks + 1);
@@ -153,8 +146,23 @@ document.querySelectorAll("[data-buka]").forEach(tombol => {
 document.querySelectorAll("dialog").forEach(dialog => {
   const tombolTutup = dialog.querySelector(".tutup");
 
-  if (tombolTutup) {
-    tombolTutup.addEventListener("click", () => dialog.close());
+  function tutupDialog() {
+    dialog.close();
+
+    // Di Tentang, Enter harus langsung membuka foto terakhir, juga setelah Esc.
+    if (dialog === layarFoto) {
+      const aktif = document.querySelector('.album .pilih-foto[aria-pressed="true"]');
+      if (aktif) aktif.focus();
+    }
+  }
+
+  if (tombolTutup) tombolTutup.addEventListener("click", tutupDialog);
+
+  if (dialog === layarFoto) {
+    dialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      tutupDialog();
+    });
   }
 });
 
